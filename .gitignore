@@ -1,0 +1,23 @@
+# Regenerated analysis outputs and local development history
+/data/
+/audit/
+/figures/
+/history/
+/*.zip
+
+# Notebook, Python, and editor caches
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.vscode/
+
+# Local credentials and operating-system files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+Desktop.ini

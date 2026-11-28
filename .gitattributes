@@ -1,0 +1,11 @@
+# Consistent text files across Windows and Ubuntu
+*.ipynb text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Preserve original spreadsheet bytes
+*.xlsx binary
