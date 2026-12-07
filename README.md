@@ -5,14 +5,18 @@ NYIT · BUSA 630
 This project analyzes reported MTA fuel hedge positions against monthly New York
 Harbor diesel prices. The notebook includes source inspection, preparation,
 validation, exploratory figures, baseline cost comparisons, and optimization
-formulations. Computational optimization results are not yet included.
+results for 19 historical months. The optimization is a perfect-foresight
+benchmark, not an implementable trading policy or evidence of achievable savings.
 
 ## Files
 
 - `MTA_Fuel_Data_Prep_and_EDA.ipynb`: the analysis notebook, including saved tables
   and charts for reading without execution.
 - `raw/`: the three original Excel datasets listed below.
-- `requirements.txt`: Python dependencies.
+- `requirements.txt`: Python dependencies, including SciPy for the joint solve.
+- `contributions/thiha/2026-12-07/`: unchanged incoming notebook and CSV, hashes,
+  and the integration audit.
+- `tests/`: checks for the optimizer under default, constrained and fixed bounds.
 
 The sharing package excludes generated folders and development history.
 Running the notebook creates `data/` (prepared tables), `audit/` (quality and
@@ -44,7 +48,9 @@ code cell sets `PROJECT_DIR`; the default `Path('.')` uses the current working
 directory. Set it to the project folder if the notebook starts elsewhere.
 Input datasets are located in `raw/` or directly in `PROJECT_DIR`.
 
-All preparation checks must pass before generated files are published. Expected
+All preparation and optimization checks must pass before generated files are
+published together. The results CSV is `data/optimization_monthly_results.csv`;
+optimization charts are `figures/06_*.png` through `figures/08_*.png`. Expected
 counts refer to the supplied exports and stated selection rules. A changed source
 or method requires a documented review of the checks and interpretation.
 
@@ -87,5 +93,23 @@ decision model with uncertain prices.
 
 An existing local development folder may contain `history/` and `run_history.py`.
 When both are present with the saved notebook and the standard `raw/` layout,
-successful runs also preserve a dated source-and-output snapshot. They are not
+successful runs also preserve a dated source-and-output snapshot, including
+optimization results, charts and validation records. They are not
 required to execute the sharing package and are excluded from it.
+
+## Hindsight Benchmark
+
+Thiha's contribution retains the original preparation cells and solves
+`C(h) = (1-h)S + hK` within specified coverage bounds. With default bounds of
+0%–100%, it selects 0% in nine months and 100% in ten months. The equal-month
+average modeled costs are $3.1014 unhedged, $2.7218 at reported coverage,
+$2.7118 at constant 50%, and $2.2536 with perfect foresight.
+
+The difference is a per-gallon model gap, not total dollar savings. The model
+uses realized prices, treats historical average hedge prices as applicable to
+hypothetical quantities, and permits changing existing commitments. It does
+not optimize the purchase schedule or represent future price uncertainty.
+September 2026 uses a July report (two-month lead); other months use one-month leads.
+
+Run `python -m unittest discover -s tests -v` to check the optimizer. Restart the
+notebook and run all cells for full raw-input and publication validation.
