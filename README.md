@@ -113,3 +113,21 @@ September 2026 uses a July report (two-month lead); other months use one-month l
 
 Run `python -m unittest discover -s tests -v` to check the optimizer. Restart the
 notebook and run all cells for full raw-input and publication validation.
+
+## Interactive Visualization
+
+Open `MTA_Optimization_Visualization.ipynb` and run all cells after installing
+`python -m pip install -r requirements-visualization.txt`. It offers a year
+selector for four overview charts and a month selector for the cost-versus-
+coverage explanation. Saved static views remain readable without a kernel;
+live dropdowns require a Jupyter frontend with widgets enabled.
+
+`optimization_visualization.py` validates the CSV and owns chart calculations.
+It reads regenerated `data/optimization_monthly_results.csv` when present, or
+the hash-verified archived submission otherwise. An invalid generated table
+raises an error. Exports use the current selection when the export cell is run:
+`figures/09_optimization_overview.png` and
+`figures/10_optimization_month_detail.png`.
+
+All charts identify the perfect-foresight limitation and use equal-month
+per-gallon comparisons. The visualization does not change Thiha's optimizer.
