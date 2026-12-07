@@ -1,0 +1,20 @@
+{
+  "received_date": "2026-12-07",
+  "base_commit": "a77adf4",
+  "files": [
+    {
+      "file": "Optimization_MTA_Fuel_Data_Prep_and_EDA.ipynb",
+      "sha256": "34a31663b51f3f5570be5dc05567aedf9756ff7affce336dfd1e6dbeff4ce5ea"
+    },
+    {
+      "file": "optimization_monthly_results.csv",
+      "sha256": "ff5c07fd9550aec9864a17af88655054dfbaaf7e3a9a683d61caf6a80a292f6f"
+    }
+  ],
+  "original_raw_sha256": {
+    "MDFUELNYH (1).xlsx": "0349be5daa59aa0c262bb4ae33455b9fb8229c324d016d9a8f814e867330ff01",
+    "MTA_Fuel_Hedging_20261113 (1).xlsx": "aee47587cc3a0bce559d0f72abf86716f4815ebedb44cb52fae3bdd4c8d29181",
+    "MTA_Statement_of_Operations__Beginning_2019_20261113 (1).xlsx": "1bfb16bcdf62ccc7c28688b0aef1acab963733cf9df4eabda8326ee445c02567"
+  },
+  "verification": "All 20 CSV fields checked; original and integrated notebook executions reproduce supplied results; independent LP matches; 45 integrated checks pass."
+}

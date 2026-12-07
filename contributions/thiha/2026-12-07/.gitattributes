@@ -1,0 +1,3 @@
+# Preserve the incoming files byte-for-byte in Git, including line endings.
+*.ipynb -text
+*.csv -text
