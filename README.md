@@ -131,3 +131,25 @@ raises an error. Exports use the current selection when the export cell is run:
 
 All charts identify the perfect-foresight limitation and use equal-month
 per-gallon comparisons. The visualization does not change Thiha's optimizer.
+
+## Optimization Method Dashboard
+
+`MTA_Optimization_Method_Dashboard.ipynb` is the separate professor-facing
+dashboard. It shows the inputs, continuous decision variable, cost objective,
+coverage constraints and actual solution flow. Use its View filter for all
+19 months or any individual month; expand the solver table for each price,
+slope, coverage and cost. It reruns the endpoint calculation and a SciPy/HiGHS
+LP from the validated inputs and verifies both against Thiha's results.
+
+Thiha's main computation solves months separately. Its full-period cell also
+checks a joint 19-variable LP. These are equivalent because the objective is
+separable and the constraints do not link months. The coverage varies across
+months, but the model is not dynamic programming or an implementable trading
+policy. The dashboard retains those interpretation limits.
+
+Use the existing `requirements-visualization.txt`. Exported views are
+`figures/11_optimization_method_all_months.png`,
+`figures/12_optimization_method_september_2026.png`, and
+`figures/13_optimization_method_selected.png`. The last export follows the
+filter when its export cell is rerun. `optimization_method_dashboard.py`
+contains the formulation, fresh solve, verification and drawing functions.
