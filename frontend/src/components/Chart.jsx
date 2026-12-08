@@ -1,11 +1,26 @@
+import { useEffect, useState } from 'react'
 import createPlotlyComponent from 'react-plotly.js/factory'
 import Plotly from 'plotly.js-basic-dist-min'
 import { INK } from '../theme'
 
 const Plot = createPlotlyComponent(Plotly)
 
+// Chart heights are written for a ~1080px-tall window and shrink with the window height,
+// so a page's first row of charts stays above the fold on laptops and short browser windows.
+export function useHeightScale() {
+  const get = () => Math.max(0.62, Math.min(1, (window.innerHeight - 40) / 1040))
+  const [scale, setScale] = useState(get)
+  useEffect(() => {
+    const onResize = () => setScale(get())
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+  return scale
+}
+
 // Shared, recessive chart chrome: light grid, no dual axes, hover on by default.
-export default function Chart({ data, layout = {}, height = 300 }) {
+export default function Chart({ data, layout = {}, height: designHeight = 300 }) {
+  const height = Math.round(designHeight * useHeightScale())
   const base = {
     height,
     margin: { l: 48, r: 16, t: 8, b: 36 },
