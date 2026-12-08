@@ -62,8 +62,8 @@ input-only folder with CSV reading disabled.
 ## Gradio presentation
 
 The final section of the same notebook launches a local Gradio app with two
-tabs: Results over time and Optimization walkthrough. Both call the drawing
-and model functions defined earlier in that notebook. No exported CSV/PNG is
+tabs: Results over time and Optimization walkthrough. The interface uses interactive Plotly charts and native
+page elements, with the same model functions and in-memory results. No exported CSV/PNG is
 an input to the interface, and no second notebook or analysis module is used.
 
 Run All to perform the analysis and launch the app. It appears inline and prints
@@ -79,3 +79,18 @@ link is created (`share=False`); the server binds to `127.0.0.1`.
 A project-local `.venv` is configured on this computer. In VS Code, select its
 Python interpreter as the notebook kernel. For a fresh machine, create an
 environment and install `requirements.txt`. Gradio 6.33.0 was used for testing.
+
+### Interactive controls
+
+- Results: filter by year, hover for exact values, click the legend to hide/show
+  policies, and drag to zoom. Double-click a chart to reset its zoom.
+- Walkthrough: choose all months for the joint formulation or one month for its
+  actual inputs and cost curve. Move the coverage slider to evaluate a decision;
+  the trial cost and point update as the value changes. The optimum stays fixed.
+- The model's coverage bounds remain enforced in the optimization. A slider
+  choice outside those bounds is explicitly labeled infeasible.
+
+The UI charts contain interactive data, not image snapshots. Matplotlib charts
+and PNG exports are retained separately for the notebook/report. There is still
+one notebook and no CSV handoff, frontend build, or separate analysis module.
+Plotly 6.9.0 and Gradio 6.33.0 were used for testing.
