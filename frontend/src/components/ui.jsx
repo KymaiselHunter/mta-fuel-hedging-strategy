@@ -8,9 +8,10 @@ export function Kpi({ label, value, foot, color, highlight }) {
   )
 }
 
-export function Card({ title, sub, right, children, style, className = '' }) {
+export function Card({ title, sub, right, children, style, className = '', onPick, picked }) {
+  // onPick: clicking the card tells the assistant which chart the user means (it shows questions about it).
   return (
-    <div className={`card ${className}`} style={style}>
+    <div className={`card ${className}${onPick ? ' pickable' : ''}${picked ? ' picked' : ''}`} style={style} onClick={onPick}>
       {(title || right) && (
         <div className="card-head">
           <div>{title && <h3>{title}</h3>}{sub && <div className="sub">{sub}</div>}</div>

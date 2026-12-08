@@ -16,7 +16,7 @@ const SUGGEST = {
 const GREETING = {
   explore: 'Ask about anything on this page. I can see which section you’re on and keep track as you move along the timeline.',
   optimization: 'I can see which month you picked. Ask what any colored cell means, why Solver picked 0% or 100%, or how the cost formula works.',
-  result: 'This is what perfect information would have saved. Ask why the optimum is always 0% or 100%, or how constant 50% compares.',
+  result: 'This page shows what hedging cost or saved, per gallon and in dollars. Pick a range at the top, then click any chart and I’ll suggest questions about it.',
   exposure: 'This is what MTA already holds as of the latest report. Ask how exposed FY 2027 is, or why coverage falls off after 2027.',
   futures: 'These are four possible paths for diesel in FY 2027. Ask what a futures curve is, or why these scenarios were chosen.',
   risk: 'This is the decision: how many more FY 2027 gallons to hedge, and in which months. Ask what λ does, or why summer gets more.',
