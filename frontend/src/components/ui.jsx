@@ -1,0 +1,71 @@
+export function Kpi({ label, value, foot, color, highlight }) {
+  return (
+    <div className={`kpi${highlight ? ' hl' : ''}`}>
+      <div className="k-label">{color && <span className="swatch" style={{ background: color }} />}{label}</div>
+      <div className="k-value">{value}</div>
+      {foot && <div className="k-foot">{foot}</div>}
+    </div>
+  )
+}
+
+export function Card({ title, sub, right, children, style }) {
+  return (
+    <div className="card" style={style}>
+      {(title || right) && (
+        <div className="card-head">
+          <div>{title && <h3>{title}</h3>}{sub && <div className="sub">{sub}</div>}</div>
+          {right}
+        </div>
+      )}
+      {children}
+    </div>
+  )
+}
+
+export function Legend({ items }) {
+  return (
+    <div className="legend">
+      {items.map((it) => (
+        <span key={it.label}>
+          <i className={`${it.box ? 'box' : ''} ${it.dash ? 'dash' : ''}`} style={{ background: it.color, color: it.color }} />
+          {it.label}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+export function Chips({ options, value, onChange }) {
+  return (
+    <div className="chips">
+      {options.map((o) => (
+        <button key={o.value} className={`chip${o.value === value ? ' on' : ''}`} onClick={() => onChange(o.value)}>{o.label}</button>
+      ))}
+    </div>
+  )
+}
+
+export function Takeaway({ children, next, onNext }) {
+  return (
+    <div className="takeaway">
+      <div>{children}</div>
+      {next && <button className="next" onClick={onNext}>Next: {next} →</button>}
+    </div>
+  )
+}
+
+export function SectionHead({ section, total, lede, tag, right }) {
+  return (
+    <div className="head">
+      <div className="head-left">
+        <span className="bullet ink">{section.num}</span>
+        <div>
+          <div className="eyebrow">Section {section.num} of {String(total).padStart(2, '0')} · {section.era}</div>
+          <h1>{section.title}{tag}</h1>
+          <p className="lede">{lede}</p>
+        </div>
+      </div>
+      {right}
+    </div>
+  )
+}

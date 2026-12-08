@@ -21,3 +21,6 @@ venv/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# React frontend dependencies (dist/ is committed)
+/frontend/node_modules/

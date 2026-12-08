@@ -13,7 +13,7 @@ requirements installed, restart the kernel and Run All. The complete flow is:
 4. Solve and check the single-month and full-period hindsight optimization.
 5. Display the result-comparison and professor-facing explanation dashboards.
 6. Optionally export CSVs, audit records and PNGs.
-7. Launch the Gradio presentation from the same in-memory results.
+7. Launch the React dashboard from the same in-memory results.
 
 All stages use the same in-memory data. The notebook does not read generated
 CSVs or PNGs, does not run another notebook, and does not import local analysis
@@ -59,7 +59,17 @@ from tagged cells in the canonical notebook; no parallel analysis implementation
 is maintained in Python modules. Full Run All has also been checked in an
 input-only folder with CSV reading disabled.
 
-## Gradio presentation
+## React dashboard
+
+The final section of the notebook builds one results payload from the in-memory run and serves the
+prebuilt React page in `frontend/dist/` at <http://127.0.0.1:8765> (FastAPI, local only). The page follows
+the notebook left to right: Past (01 Explore the data, 02 Hindsight benchmark), Present (03 Current
+exposure) and Future (04 Possible futures, 05 Risk-aware hedging). Pages 04 and 05 are labeled
+illustrative until the scenario model is built. An assistant panel on every page calls Claude when
+`ant auth login` or `ANTHROPIC_API_KEY` is set on this computer. See `frontend/README.md`.
+Set `LAUNCH_APP = False` in the last cell for a report-only run.
+
+## Gradio presentation (previous app)
 
 The final section of the same notebook launches a local Gradio app with two
 tabs: Results over time and Optimization walkthrough. The interface uses interactive Plotly charts and native
@@ -72,7 +82,7 @@ an individual month using the relevant controls. The app captures the completed
 run in memory; rerun the analysis and final section to refresh it. Re-running
 the launch cell closes only its own previous app before opening the new one.
 
-Set `LAUNCH_DASHBOARD = False` in the final cell for a report-only run.
+The Gradio app is now off by default; set `LAUNCH_DASHBOARD = True` in its cell to open it.
 `EXPORT_FILES` controls saved outputs independently of the app. No public share
 link is created (`share=False`); the server binds to `127.0.0.1`.
 
