@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import Chart from '../components/Chart'
 import { Card, Chips, Kpi, Legend, SectionHead, Takeaway } from '../components/ui'
-import { POLICY, SCENARIO, INK, GOOD, BAD } from '../theme'
+import { POLICY, SCENARIO, INK, GOOD, BAD, rgba } from '../theme'
 import { usd, pct, mgal, monthLabel } from '../format'
 import { FY_MONTHS, SCENARIO_WEIGHTS, toyModel } from '../placeholders'
 
@@ -25,7 +25,7 @@ function Slider({ label, value, min, max, step, fmt, ends, onChange }) {
   )
 }
 
-export default function Risk({ data, section, total }) {
+export default function Risk({ data, section, total, next, onNext }) {
   const [lambda, setLambda] = useState(0.6)
   const [alpha, setAlpha] = useState(0.95)
   const [cap, setCap] = useState(0.8)
@@ -92,8 +92,8 @@ export default function Risk({ data, section, total }) {
         <Card title="Distribution of FY 2027 cost per gallon" sub="Simulated paths on the illustrative scenarios · 4,000 paths">
           <Legend items={[{ label: 'Risk-aware plan', color: POLICY.risk.color, box: true }, { label: 'Existing hedges only', color: POLICY.reported.color, box: true }, { label: `CVaR (avg of worst ${tailPct}%)`, color: INK.text, dash: true }]} />
           <Chart height={260} data={[
-            { ...bins(none.costs), type: 'bar', name: 'Existing only', marker: { color: 'rgba(46,125,225,0.45)' }, hovertemplate: '%{x:$.2f}: %{y} paths<extra>Existing only</extra>' },
-            { ...bins(best.costs), type: 'bar', name: 'Risk-aware', marker: { color: 'rgba(185,51,173,0.7)' }, hovertemplate: '%{x:$.2f}: %{y} paths<extra>Risk-aware</extra>' },
+            { ...bins(none.costs), type: 'bar', name: 'Existing only', marker: { color: rgba(POLICY.reported.color, 0.45) }, hovertemplate: '%{x:$.2f}: %{y} paths<extra>Existing only</extra>' },
+            { ...bins(best.costs), type: 'bar', name: 'Risk-aware', marker: { color: rgba(POLICY.risk.color, 0.7) }, hovertemplate: '%{x:$.2f}: %{y} paths<extra>Risk-aware</extra>' },
           ]} layout={{ barmode: 'overlay', bargap: 0.05, hovermode: 'closest', xaxis: { tickprefix: '$', tickformat: '.2f' },
             shapes: [[best.cvar, POLICY.risk.color], [none.cvar, POLICY.reported.color]].map(([v, c]) => ({ type: 'line', x0: v, x1: v, yref: 'paper', y0: 0, y1: 1, line: { color: c, dash: 'dash', width: 1.5 } })),
             annotations: [{ x: best.cvar, yref: 'paper', y: 1, text: `CVaR ${usd(best.cvar)}`, showarrow: false, xanchor: 'right', font: { size: 10, color: INK.text } },
@@ -105,7 +105,7 @@ export default function Risk({ data, section, total }) {
               type: 'scatter', mode: 'lines+markers', line: { color: POLICY.risk.color, width: 2 }, marker: { size: 6, color: POLICY.risk.color },
               hovertemplate: '+%{customdata:.0%} avg coverage<br>E %{x:$.3f} · CVaR %{y:$.3f}<extra></extra>' },
             { x: [best.E], y: [best.cvar], type: 'scatter', mode: 'markers+text', text: [`λ = ${lambda.toFixed(1)}`], textposition: 'top center', cliponaxis: false,
-              marker: { size: 14, color: POLICY.risk.color, line: { color: '#fff', width: 2 } }, hovertemplate: 'Current choice<extra></extra>' },
+              marker: { size: 14, color: POLICY.risk.color, line: { color: INK.card, width: 2 } }, hovertemplate: 'Current choice<extra></extra>' },
             { x: [none.E], y: [none.cvar], type: 'scatter', mode: 'markers+text', text: ['Existing only'], textposition: 'bottom right', cliponaxis: false,
               marker: { size: 10, color: POLICY.reported.color }, hovertemplate: 'Existing only<extra></extra>' },
           ]} layout={{ hovermode: 'closest', xaxis: { tickprefix: '$', tickformat: '.3f', nticks: 5, title: { text: 'Expected cost ($/gal)', font: { size: 11 } } }, yaxis: { tickprefix: '$', tickformat: '.2f', title: { text: 'CVaR ($/gal)', font: { size: 11 } } }, margin: { l: 56, r: 30, t: 24, b: 44 } }} />
@@ -129,8 +129,8 @@ export default function Risk({ data, section, total }) {
         </table>
         <p className="sub" style={{ marginTop: 10 }}>For a fuel buyer, a bull spike hurts when under-hedged and a bear drop hurts when over-hedged. Extra hedges give up a little in the bear case to save more in the bad cases.</p>
       </Card>
-      <Takeaway>
-        <b>Takeaway (toy model).</b> At λ = {lambda.toFixed(1)}, adding {mgal(m.newGallons)} gallons, mostly for spring and summer 2027, lifts FY 2027 coverage from {pct(m.coverageExisting)} to {pct(m.coverageAfter)}. Expected cost changes by {usd(best.E - none.E, 3)}/gal while the worst-{tailPct}% cost changes by {usd(best.cvar - none.cvar, 3)}/gal.
+      <Takeaway next={next && 'Backtest, the verdict'} onNext={onNext}>
+        <b>Takeaway (toy model).</b> At λ = {lambda.toFixed(1)}, adding {mgal(m.newGallons)} gallons, mostly for spring and summer 2027, lifts FY 2027 coverage from {pct(m.coverageExisting)} to {pct(m.coverageAfter)}. Expected cost changes by {usd(best.E - none.E, 3)}/gal while the worst-{tailPct}% cost changes by {usd(best.cvar - none.cvar, 3)}/gal. The Backtest checks whether this kind of rule would have worked on past data.
       </Takeaway>
     </>
   )

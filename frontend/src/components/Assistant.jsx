@@ -9,9 +9,23 @@ const SUGGEST = {
   exposure: ['How exposed is MTA for 2027?', 'Can the model change these positions?', 'Why does coverage fall after 2027?'],
   futures: ['What is a futures curve?', 'Why these four scenarios?', 'Why do we need a risk-aware model?'],
   risk: ['Explain CVaR simply', 'What does λ do?', 'Why add hedges for summer months?'],
+  backtest: ['Why can’t any rule reach 100%?', 'Which month hurt the risk-aware rule most?', 'What does the real model change?'],
 }
 
-export default function Assistant({ section, history, setHistory }) {
+const GREETING = {
+  explore: 'Ask about anything on this page. I can see which section you’re on and keep track as you move along the timeline.',
+  hindsight: 'I can see which month you picked. Ask why the optimum went all-in, or how MTA’s actual coverage compares.',
+  exposure: 'This is what MTA already holds as of the latest report. Ask how exposed FY 2027 is, or why coverage falls off after 2027.',
+  futures: 'These are four possible paths for diesel in FY 2027. Ask what a futures curve is, or why these scenarios were chosen.',
+  risk: 'This is the decision: how many more FY 2027 gallons to hedge, and in which months. Ask what λ does, or why summer gets more.',
+  backtest: 'This page replays a rule month by month without future prices. Ask what it saw each month, or why it can’t beat perfect foresight.',
+}
+const PLACEHOLDER = {
+  explore: 'Ask about the data…', hindsight: 'Ask about this month…', exposure: 'Ask about current exposure…',
+  futures: 'Ask about possible futures…', risk: 'Ask about risk-aware hedging…', backtest: 'Ask about the backtest…',
+}
+
+export default function Assistant({ section, context, history, setHistory }) {
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const bodyRef = useRef(null)
@@ -30,7 +44,7 @@ export default function Assistant({ section, history, setHistory }) {
     try {
       const res = await fetch('/api/chat', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ page: section.id, messages: next.filter((m) => !m.offline).map(({ role, content }) => ({ role, content })) }),
+        body: JSON.stringify({ page: section.id, context: context?.label || '', messages: next.filter((m) => !m.offline).map(({ role, content }) => ({ role, content })) }),
       })
       const data = await res.json()
       setHistory([...next, { role: 'assistant', content: data.reply, page: section.id, offline: !!data.offline }])
@@ -56,23 +70,23 @@ export default function Assistant({ section, history, setHistory }) {
           <span className="bullet yellow">AI</span>
           <div><b>Hedging assistant</b><span>Follows you through every section</span></div>
         </div>
-        <div className="ctx"><span className="bullet ink">{section.num}</span>Viewing: {section.title}</div>
+        <div className="ctx"><span className="bullet ink">{section.num}</span>Viewing: {section.id === 'hindsight' ? 'Hindsight' : section.title}{context?.label ? ` · ${context.label}` : ''}</div>
       </div>
       <div className="chat-body" ref={bodyRef}>
         {earlier > 0 && <div className="typing">Earlier this session: {earlier} question{earlier > 1 ? 's' : ''} on other pages. The assistant remembers them.</div>}
-        {history.length === 0 && <div className="msg-bot">Hi. Ask me about anything on this page. I can see which section you're on and I'll keep track of our conversation as you move along the timeline.</div>}
+        {!items.length && <div className="msg-bot">{section.id === 'hindsight' && !context ? 'This is the perfect-foresight benchmark. Ask why the optimum is always 0% or 100%, or open Month by month to pick a single month.' : GREETING[section.id]}</div>}
         {items}
         {busy && <div className="typing">Thinking…</div>}
         <div className="sugs">
-          {SUGGEST[section.id].map((s) => <button key={s} className="chip" onClick={() => ask(s)}>{s}</button>)}
+          {(context?.suggest || SUGGEST[section.id]).map((s) => <button key={s} className="chip" onClick={() => ask(s)}>{s}</button>)}
         </div>
       </div>
       <div className="chat-foot">
         <form className="input" onSubmit={(e) => { e.preventDefault(); ask(text) }}>
-          <input value={text} onChange={(e) => setText(e.target.value)} placeholder={`Ask about ${section.title.toLowerCase()}…`} />
+          <input value={text} onChange={(e) => setText(e.target.value)} placeholder={section.id !== 'hindsight' ? PLACEHOLDER[section.id] : !context ? 'Ask about the hindsight benchmark…' : context.label.startsWith('Model') ? 'Ask about the model sheet…' : PLACEHOLDER.hindsight} />
           <button className="send" disabled={busy || !text.trim()} aria-label="Send">↑</button>
         </form>
-        <div className="disclaimer">Uses only numbers from this notebook run. Sections 04–05 are illustrative until the scenario model is built.</div>
+        <div className="disclaimer">Uses only numbers from this notebook run. Sections 04–06 are partly illustrative until the scenario model and backtest are built.</div>
       </div>
     </aside>
   )

@@ -1,14 +1,34 @@
 import { SECTIONS } from '../sections'
 
 // Station positions along the track (percent), grouped by era.
-const POS = [8, 28, 50, 72, 92]
+const POS = [7, 24, 40, 56, 72, 90]
 const ERAS = [
-  { label: 'PAST', at: 18 },
-  { label: 'PRESENT', at: 50 },
-  { label: 'FUTURE', at: 82 },
+  { label: 'PAST', at: 15.5 },
+  { label: 'PRESENT', at: 40 },
+  { label: 'FUTURE', at: 64 },
+  { label: 'VERDICT', at: 90, verdict: true },
+]
+const TICKS = [32, 48, 81]
+const MODES = [
+  { value: 'auto', label: 'Auto', icon: '◐' },
+  { value: 'light', label: 'Light', icon: '☀' },
+  { value: 'dark', label: 'Dark', icon: '☾' },
 ]
 
-export default function Nav({ active, onGo, latestReport }) {
+export function ThemeToggle({ value, onChange }) {
+  return (
+    <div className="theme-toggle" role="radiogroup" aria-label="Color theme">
+      {MODES.map((m) => (
+        <button key={m.value} role="radio" aria-checked={value === m.value} className={value === m.value ? 'on' : ''}
+          title={m.value === 'auto' ? 'Follow the system setting' : `${m.label} mode`} onClick={() => onChange(m.value)}>
+          <span className="ico">{m.icon}</span>{m.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export default function Nav({ active, onGo, latestReport, theme, onTheme }) {
   return (
     <header className="nav">
       <div className="brand">
@@ -18,9 +38,8 @@ export default function Nav({ active, onGo, latestReport }) {
       <nav className="track" aria-label="Story timeline">
         <div className="rail" />
         <div className="rail-done" style={{ width: `${POS[active]}%` }} />
-        {ERAS.map((e) => <div key={e.label} className="era" style={{ left: `${e.at}%` }}>{e.label}</div>)}
-        <div className="era-tick" style={{ left: '39%' }} />
-        <div className="era-tick" style={{ left: '61%' }} />
+        {ERAS.map((e) => <div key={e.label} className={`era${e.verdict ? ' verdict' : ''}`} style={{ left: `${e.at}%` }}>{e.label}</div>)}
+        {TICKS.map((t) => <div key={t} className="era-tick" style={{ left: `${t}%` }} />)}
         {SECTIONS.map((s, i) => {
           const state = i === active ? 'active' : i < active ? 'passed' : ''
           return (
@@ -32,8 +51,11 @@ export default function Nav({ active, onGo, latestReport }) {
           )
         })}
       </nav>
-      <div className="snapshot" title="All numbers come from the notebook run that started this app">
-        <span className="live" /> Data frozen at the {latestReport} report
+      <div className="nav-right">
+        <ThemeToggle value={theme} onChange={onTheme} />
+        <div className="snapshot" title="All numbers come from the notebook run that started this app">
+          <span className="live" /> Data frozen at the {latestReport} report
+        </div>
       </div>
     </header>
   )

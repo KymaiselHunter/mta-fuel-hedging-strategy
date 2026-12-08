@@ -45,11 +45,11 @@ export function Chips({ options, value, onChange }) {
   )
 }
 
-export function Takeaway({ children, next, onNext }) {
+export function Takeaway({ children, next, onNext, label }) {
   return (
     <div className="takeaway">
       <div>{children}</div>
-      {next && <button className="next" onClick={onNext}>Next: {next} →</button>}
+      {(next || label) && <button className="next" onClick={onNext}>{label || `Next: ${next} →`}</button>}
     </div>
   )
 }
@@ -66,6 +66,26 @@ export function SectionHead({ section, total, lede, tag, right }) {
         </div>
       </div>
       {right}
+    </div>
+  )
+}
+
+export function Tabs({ options, value, onChange }) {
+  return (
+    <div className="tabs" role="tablist">
+      {options.map((o) => (
+        <button key={o.value} role="tab" aria-selected={o.value === value} className={o.value === value ? 'on' : ''} onClick={() => onChange(o.value)}>{o.label}</button>
+      ))}
+    </div>
+  )
+}
+
+// One labeled horizontal bar, scaled against `max`. Bars start at $0.
+export function HBar({ label, value, right, color, max, strong }) {
+  return (
+    <div className="hbar">
+      <div className="row"><span>{label}</span><b style={strong ? { color } : undefined}>{right}</b></div>
+      <div className="track"><div style={{ width: `${Math.max(0, Math.min(1, value / max)) * 100}%`, background: color }} /></div>
     </div>
   )
 }

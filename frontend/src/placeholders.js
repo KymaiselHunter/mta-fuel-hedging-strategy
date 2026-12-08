@@ -85,3 +85,21 @@ export function toyModel({ spot, fy, lambda = 0.6, alpha = 0.95, cap = 0.8, prem
     evenCoverage: even.map((v, t) => v / Q[t]),
   }
 }
+
+// ILLUSTRATIVE stand-in for the 06 Backtest risk-aware line, until the notebook's walk-forward
+// backtest of the real model exists. For month t it looks only at what was known before t:
+// last month's NY Harbor spot and month t's hedge price K. The wider the expected saving
+// (spot above K), the more it hedges, kept between 20% and 90%. Cost uses the same formula as
+// the hindsight benchmark: (1 - h)·S + h·K with the realized spot S.
+export const BACKTEST_RULE = { base: 0.5, slope: 0.7, lo: 0.2, hi: 0.9 }
+
+export function backtestRule(months, fredHistory) {
+  const spotBy = Object.fromEntries(fredHistory.map((r) => [r.month, r.spot]))
+  const prevMonth = (ym) => { const [y, m] = ym.split('-').map(Number); return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}` }
+  const { base, slope, lo, hi } = BACKTEST_RULE
+  return months.map((m, i) => {
+    const known = spotBy[prevMonth(m.month)] ?? (i > 0 ? months[i - 1].spot : m.hedge)
+    const h = Math.min(hi, Math.max(lo, base + slope * (known - m.hedge)))
+    return { month: m.month, known, h, cost: (1 - h) * m.spot + h * m.hedge }
+  })
+}

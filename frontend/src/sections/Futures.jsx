@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import Chart from '../components/Chart'
 import { Card, Kpi, Legend, SectionHead, Takeaway } from '../components/ui'
-import { SCENARIO, SERIES, INK, POLICY } from '../theme'
+import { SCENARIO, SERIES, INK, POLICY, rgba } from '../theme'
 import { usd, pct, monthLabel, monthLong, toDate } from '../format'
 import { FY_MONTHS, SCENARIO_WEIGHTS, futuresCurve, scenarioPaths, toyModel } from '../placeholders'
 
 const KEYS = ['bear', 'normal', 'bull', 'stagflation']
 const avg = (a) => a.reduce((s, v) => s + v, 0) / a.length
-const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})` }
 
 export default function Futures({ data, section, total, next, onNext }) {
   const last = data.explore.fred_history.at(-1)
@@ -22,14 +21,18 @@ export default function Futures({ data, section, total, next, onNext }) {
   const doNothing = toyModel({ spot, fy, lambda: 0 }).none.byScenario
   const costUnder = (key) => doNothing[key]
 
+  // Every path starts at today's real spot price (drawn as the first point).
+  const x0 = [toDate(last.month), ...x]
   const traces = []
   KEYS.filter((s) => on[s]).forEach((s) => {
     const { median, band } = paths[s]
-    traces.push({ x: [...x, ...[...x].reverse()], y: [...median.map((v, i) => v + band[i]), ...median.map((v, i) => v - band[i]).reverse()],
-      type: 'scatter', fill: 'toself', fillcolor: rgba(SCENARIO[s].color, 0.1), line: { width: 0 }, hoverinfo: 'skip', name: `${s} band` })
-    traces.push({ x, y: median, type: 'scatter', mode: 'lines', name: SCENARIO[s].label, line: { color: SCENARIO[s].color, width: 2 }, hovertemplate: '%{y:$.2f}' })
+    const hi = [spot, ...median.map((v, i) => v + band[i])], lo = [spot, ...median.map((v, i) => v - band[i])]
+    traces.push({ x: [...x0, ...[...x0].reverse()], y: [...hi, ...lo.reverse()],
+      type: 'scatter', fill: 'toself', fillcolor: rgba(SCENARIO[s].color, 0.12), line: { width: 0 }, hoverinfo: 'skip', name: `${s} band` })
+    traces.push({ x: x0, y: [spot, ...median], type: 'scatter', mode: 'lines', name: SCENARIO[s].label, line: { color: SCENARIO[s].color, width: 2 }, hovertemplate: '%{y:$.2f}' })
   })
-  traces.push({ x, y: curve, type: 'scatter', mode: 'lines+markers', name: 'Futures strip', line: { color: SERIES.spot, width: 2, dash: 'dot' }, marker: { size: 5 }, hovertemplate: '%{y:$.2f}' })
+  traces.push({ x: x0, y: [spot, ...curve], type: 'scatter', mode: 'lines', name: 'Futures strip', line: { color: SERIES.spot, width: 2, dash: 'dot' }, hovertemplate: '%{y:$.2f}' })
+  traces.push({ x: [toDate(last.month)], y: [spot], type: 'scatter', mode: 'markers', name: 'Spot today', marker: { color: SERIES.spot, size: 7 }, hovertemplate: '%{y:$.2f} (real)' })
 
   return (
     <>
@@ -52,7 +55,8 @@ export default function Futures({ data, section, total, next, onNext }) {
                 style={on[s] ? { background: SCENARIO[s].color, borderColor: SCENARIO[s].color } : {}}>{SCENARIO[s].label}</button>
             ))}
           </div>
-          <Chart height={320} data={traces} layout={{ yaxis: { tickprefix: '$', tickformat: '.2f' }, xaxis: { tickformat: '%b' } }} />
+          <Chart height={320} data={traces} layout={{ yaxis: { tickprefix: '$', tickformat: '.2f' }, xaxis: { tickformat: '%b' },
+            annotations: [{ x: toDate(last.month), y: spot, text: `Spot ${usd(spot)}`, showarrow: false, xanchor: 'left', yshift: 14, font: { size: 11, color: INK.text } }] }} />
         </Card>
         <Card title="The scenarios" sub="Assumed weights, not calibrated yet">
           {KEYS.map((s) => (
@@ -83,6 +87,7 @@ export default function Futures({ data, section, total, next, onNext }) {
             ['03', 'Part of FY 2027 is already locked', `${pct(k.fy2027_coverage)} is hedged and fixed. The decision is only how many more gallons to add, and in which months.`],
             ['04', 'Nobody knows which future comes', 'Adding hedges protects in the bull and stagflation cases but costs extra in the bear case.'],
             ['05', 'So weigh the average and the bad cases', 'Pick extra hedges that keep the expected cost low while limiting the worst 5% of outcomes (CVaR), within the budget.'],
+            ['06', 'Then test it on the past', `The Backtest replays the model on ${data.meta.first_month.slice(0, 4)}–${data.meta.last_month.slice(2, 4)} without future prices.`],
           ].map(([n, t, d]) => (
             <div key={n} style={{ display: 'flex', gap: 12, padding: '8px 0' }}>
               <span className="bullet ink" style={{ width: 26, height: 26, fontSize: 11 }}>{n}</span>

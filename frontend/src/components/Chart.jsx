@@ -14,7 +14,7 @@ export default function Chart({ data, layout = {}, height = 300 }) {
     font: { family: 'Public Sans, Helvetica, Arial, sans-serif', size: 11, color: INK.muted },
     showlegend: false,
     hovermode: 'x unified',
-    hoverlabel: { bgcolor: '#fff', bordercolor: INK.line, font: { color: INK.text, size: 12 } },
+    hoverlabel: { bgcolor: INK.card, bordercolor: INK.line, font: { color: INK.text, size: 12 } },
     xaxis: { gridcolor: 'rgba(0,0,0,0)', linecolor: INK.line, tickcolor: INK.line, ticks: 'outside', ...layout.xaxis },
     yaxis: { gridcolor: INK.grid, zeroline: false, linecolor: 'rgba(0,0,0,0)', ...layout.yaxis },
     bargap: 0.25,

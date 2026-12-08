@@ -12,6 +12,10 @@ export default function Explore({ data, section, total, next, onNext }) {
   const x = months.map((m) => toDate(m.month))
   const peak = months.reduce((a, b) => (b.spot > a.spot ? b : a))
   const helped = months.map((m) => m.hedge < m.spot)
+  const gaps = months.map((m) => m.spot - m.hedge)
+  const maxHelp = Math.max(0, ...gaps)
+  const maxCost = Math.max(0, ...gaps.map((g) => -g))
+  const firstBigHelp = months.find((m) => m.spot - m.hedge > maxCost)
 
   const priceTraces = view === 'prices' ? [
     { x, y: months.map((m) => m.spot), name: 'NY Harbor spot', type: 'scatter', mode: 'lines+markers', line: { color: SERIES.spot, width: 2 }, marker: { size: 6 }, hovertemplate: '%{y:$.2f}' },
@@ -49,7 +53,7 @@ export default function Explore({ data, section, total, next, onNext }) {
             annotations: view === 'prices' ? [{ x: toDate(peak.month), y: peak.spot, text: `Peak ${usd(peak.spot)}`, showarrow: true, arrowhead: 0, ax: -40, ay: -10, font: { size: 11, color: INK.text } }] : [],
           }} />
         </Card>
-        <Card title="When did hedging help?" sub="Green = hedge cheaper than spot that month.">
+        <Card title="When did hedging help?" sub="Green = hedge cheaper than spot that month. Darker = bigger gap.">
           <div style={{ display: 'flex', gap: 3, margin: '16px 0 6px' }}>
             {months.map((m, i) => (
               <div key={m.month} title={`${monthLong(m.month)}: spot ${usd(m.spot)}, hedge ${usd(m.hedge)}`}
@@ -66,7 +70,10 @@ export default function Explore({ data, section, total, next, onNext }) {
             <div><b style={{ color: GOOD }}>{kpis.months_hedge_helped} months</b><div className="sub">hedge price below spot → hedging saved money</div></div>
             <div><b style={{ color: BAD }}>{kpis.months_hedge_cost} months</b><div className="sub">hedge price above spot → hedging added cost</div></div>
           </div>
-          <p className="sub" style={{ marginTop: 14 }}>Darker = bigger gap between the two prices.</p>
+          <div className="note" style={{ marginTop: 16 }}>
+            The {kpis.months_hedge_cost} costly months were small (up to {usd(maxCost)}/gal). The {kpis.months_hedge_helped} helpful months were
+            {maxHelp > 2 * maxCost ? ' large' : ''} (up to {usd(maxHelp)}/gal){firstBigHelp ? `, the big ones starting ${monthLong(firstBigHelp.month)}` : ''}.
+          </div>
         </Card>
       </div>
 
@@ -79,13 +86,13 @@ export default function Explore({ data, section, total, next, onNext }) {
         <Card title="NY Harbor diesel, 20 years" sub={`FRED MDFUELNYH · ${monthLong(fred_history[0].month)} – ${monthLong(fred_history.at(-1).month)}`}
           right={<Chips value={range} onChange={setRange} options={[{ value: '1y', label: '1Y' }, { value: '5y', label: '5Y' }, { value: 'all', label: 'All' }]} />}>
           <Chart height={230} data={[{ x: hist.map((h) => toDate(h.month)), y: hist.map((h) => h.spot), type: 'scatter', mode: 'lines', line: { color: SERIES.spot, width: 1.5 }, hovertemplate: '%{y:$.2f}<extra></extra>', name: 'Spot' }]}
-            layout={{ yaxis: { tickprefix: '$' }, shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: toDate(meta.first_month), x1: toDate(meta.last_month), y0: 0, y1: 1, fillcolor: 'rgba(46,125,225,0.10)', line: { width: 0 } }],
-              annotations: [{ x: toDate(meta.first_month), yref: 'paper', y: 1, text: 'Model window', showarrow: false, xanchor: 'right', font: { size: 10, color: SERIES.hedge } }] }} />
+            layout={{ yaxis: { tickprefix: '$' }, shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: toDate(meta.first_month), x1: toDate(meta.last_month), y0: 0, y1: 1, fillcolor: INK.highlight, line: { width: 0 } }],
+              annotations: [{ x: toDate(meta.first_month), yref: 'paper', y: 1, text: 'Model window', showarrow: false, xanchor: 'right', font: { size: 10, color: INK.muted } }] }} />
         </Card>
         <Card title="Data and limitations" sub="What the data can and can't tell us">
           <div className="formula" style={{ marginBottom: 8 }}><b>MTA Fuel Hedging</b><br />{source_rows.hedge_original} snapshot rows ({source_rows.hedge_distinct} distinct) → {meta.evaluated_months} evaluated months, {data.exposure.kpis.open_positions} open positions</div>
           <div className="formula" style={{ marginBottom: 8 }}><b>FRED MDFUELNYH</b><br />{source_rows.fred_months} monthly NY Harbor ULSD prices (proxy for MTA's market price)</div>
-          <div className="formula" style={{ marginBottom: 10 }}><b>MTA Statement of Operations</b><br />{source_rows.operations.toLocaleString()} rows · fuel expense context only</div>
+          <div className="formula" style={{ marginBottom: 10 }}><b>MTA Statement of Operations</b><br />{source_rows.operations.toLocaleString()} rows · fuel expense context and budget cap</div>
           <ul className="list">
             <li>Positions are aggregate report snapshots, not individual trades.</li>
             <li>Each month uses the latest report before it.</li>

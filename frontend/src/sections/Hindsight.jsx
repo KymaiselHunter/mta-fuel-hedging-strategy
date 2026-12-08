@@ -1,12 +1,73 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Chart from '../components/Chart'
-import { Card, Chips, Kpi, Legend, SectionHead, Takeaway } from '../components/ui'
-import { POLICY, INK, GOOD, BAD } from '../theme'
+import { Card, Chips, Kpi, Legend, SectionHead, Takeaway, Tabs } from '../components/ui'
+import { POLICY, INK, GOOD, BAD, HINDSIGHT_ORDER as ORDER } from '../theme'
 import { usd, pct, monthLong, toDate } from '../format'
+import HindsightMonth from './HindsightMonth'
+import ModelSheet from './ModelSheet'
 
-const ORDER = ['unhedged', 'reported', 'constant_50', 'optimum']
+const TABS = [{ value: 'overview', label: 'Overview' }, { value: 'month', label: 'Month by month' }, { value: 'sheet', label: 'Model sheet' }]
+const LEDE = {
+  overview: 'The best possible coverage, if MTA had known prices in advance',
+  month: 'Pick any month to see what perfect foresight would have done, and why',
+  sheet: 'The optimization laid out like the class Excel models: inputs, decisions, constraints, objective',
+}
 
-export default function Hindsight({ data, section, total, next, onNext }) {
+export default function Hindsight(props) {
+  const { data, section, total, setContext } = props
+  const { months } = data.hindsight
+  const [tab, setTab] = useState(() => sessionStorage.getItem('fh-hind-tab') || 'overview')
+  // One selected month for both detail tabs (March 2026, when the spike began, if present).
+  const [sel, setSel] = useState(() => { const i = months.findIndex((m) => m.month === '2026-03'); return i >= 0 ? i : months.length - 1 })
+  const [sheetAll, setSheetAll] = useState(false)
+  const m = months[sel]
+  const label = monthLong(m.month)
+
+  useEffect(() => { sessionStorage.setItem('fh-hind-tab', tab) }, [tab])
+
+  // Tell the assistant which month is open, with month-specific suggestions.
+  useEffect(() => {
+    if (tab === 'overview') { setContext(null); return }
+    const upper = data.hindsight.bounds[1]
+    const isUpper = m.optimum_coverage === upper
+    const other = months.find((x, i) => i > sel && (x.optimum_coverage === upper) !== isUpper)
+    if (tab === 'month') {
+      setContext({ label, suggest: [`Why is ${label} a ${pct(m.optimum_coverage)} month?`, 'How much did MTA leave on the table here?',
+        other ? `Show me the next month where ${pct(other.optimum_coverage)} wins` : 'Is there any later month where the answer flips?'] })
+    } else {
+      const flip = months.find((x) => (x.optimum_coverage === upper) !== isUpper)
+      setContext({ label: `Model sheet${sheetAll ? '' : ` · ${label}`}`, suggest: ['Which cells does Solver change?',
+        flip ? `Why is ${monthLong(m.month).split(' ')[0]} ${pct(m.optimum_coverage)} but ${monthLong(flip.month).split(' ')[0]} ${pct(flip.optimum_coverage)}?` : 'Why is every month the same answer?',
+        'What would a budget constraint change?'] })
+    }
+  }, [tab, sel, sheetAll])
+  useEffect(() => () => setContext(null), [])
+
+  // Left/right arrow keys step through months on the detail tabs.
+  useEffect(() => {
+    if (tab === 'overview') return
+    const onKey = (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return
+      if (e.key === 'ArrowLeft') { setSheetAll(false); setSel((i) => Math.max(0, i - 1)) }
+      if (e.key === 'ArrowRight') { setSheetAll(false); setSel((i) => Math.min(months.length - 1, i + 1)) }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [tab])
+
+  return (
+    <>
+      <SectionHead section={section} total={total} lede={LEDE[tab]}
+        tag={<span className="tag hind">Hindsight</span>}
+        right={<Tabs options={TABS} value={tab} onChange={setTab} />} />
+      {tab === 'overview' && <Overview {...props} />}
+      {tab === 'month' && <HindsightMonth {...props} sel={sel} setSel={setSel} />}
+      {tab === 'sheet' && <ModelSheet {...props} sel={sel} setSel={(i) => { setSheetAll(false); setSel(i) }} all={sheetAll} setAll={setSheetAll} />}
+    </>
+  )
+}
+
+function Overview({ data, next, onNext }) {
   const { months, averages, bounds, months_at_upper, months_at_lower } = data.hindsight
   const [view, setView] = useState('cost')
   const x = months.map((m) => toDate(m.month))
@@ -19,7 +80,7 @@ export default function Hindsight({ data, section, total, next, onNext }) {
   const covTraces = [
     { x, y: months.map((m) => m.reported_coverage), name: 'Reported coverage', type: 'bar', marker: { color: POLICY.reported.color }, hovertemplate: '%{y:.0%}' },
     { x, y: months.map((m) => m.optimum_coverage), name: 'Hindsight optimum', type: 'scatter', mode: 'markers',
-      marker: { symbol: 'diamond', size: 11, color: POLICY.optimum.color, line: { color: '#fff', width: 2 } }, hovertemplate: '%{y:.0%}' },
+      marker: { symbol: 'diamond', size: 11, color: POLICY.optimum.color, line: { color: INK.card, width: 2 } }, hovertemplate: '%{y:.0%}' },
   ]
 
   // Teaching chart: cost is a straight line in coverage, so the cheapest point is always an end.
@@ -31,10 +92,7 @@ export default function Hindsight({ data, section, total, next, onNext }) {
 
   return (
     <>
-      <SectionHead section={section} total={total} lede="The best possible coverage, if MTA had known prices in advance"
-        tag={<span className="tag hind">Hindsight</span>}
-        right={<span className="pill">{monthLong(data.meta.first_month)} – {monthLong(data.meta.last_month)}</span>} />
-      <div className="banner hind"><b>Benchmark, not a strategy.</b> The optimum uses prices that were unknown when hedges were placed. It shows the ceiling on what hedging could have done, not savings MTA could have achieved.</div>
+      <div className="banner hind"><b>Benchmark, not a strategy.</b> The optimum uses prices that were unknown when hedges were placed. It shows the ceiling on what hedging could have done, not savings MTA could have achieved. The Month by month tab opens any single month.</div>
       <div className="kpis">
         {ORDER.map((k) => <Kpi key={k} label={POLICY[k].label} value={usd(averages[k], 4)} foot="avg cost per gallon" color={POLICY[k].color} highlight={k === 'optimum'} />)}
         <Kpi label="Reported vs optimum" value={usd(gap, 2)} foot="per gallon, hindsight gap" />
@@ -71,17 +129,17 @@ export default function Hindsight({ data, section, total, next, onNext }) {
           <div className="formula mono" style={{ marginTop: 8 }}>
             <div className="lbl">OBJECTIVE</div>min Σ<sub>t</sub> C<sub>t</sub>(h<sub>t</sub>) — no constraint links months, so each month is solved on its own
           </div>
-          <p className="sub" style={{ marginTop: 12 }}>S = realized NY Harbor spot, K = MTA's reported hedge price. Result: upper bound in {months_at_upper} months, lower bound in {months_at_lower}.</p>
+          <p className="sub" style={{ marginTop: 12 }}>S = realized NY Harbor spot, K = MTA's reported hedge price. Result: upper bound in {months_at_upper} months, lower bound in {months_at_lower}. The Model sheet tab lays this out in the class Excel format.</p>
         </Card>
         <Card title="Why the answer is always 0% or 100%" sub="Cost is a straight line in coverage, so the cheapest point is always an end">
           <Legend items={[{ label: `${monthLong(spike.month)} (spot ${usd(spike.spot)} > hedge ${usd(spike.hedge)})`, color: GOOD }, { label: `${monthLong(calm.month)} (spot ${usd(calm.spot)} < hedge ${usd(calm.hedge)})`, color: BAD }]} />
           <Chart height={210} data={[lineFor(spike, GOOD), lineFor(calm, BAD)]}
             layout={{ hovermode: 'closest', xaxis: { tickformat: '.0%', title: { text: 'Coverage h', font: { size: 11 } } }, yaxis: { tickprefix: '$', tickformat: '.2f' }, margin: { l: 48, r: 16, t: 8, b: 44 } }} />
-          <p className="sub">That all-or-nothing answer only works with perfect foresight. The realistic model in section 05 has to choose before prices are known.</p>
+          <p className="sub">That all-or-nothing answer only works with perfect foresight. A real model has to choose before prices are known.</p>
         </Card>
       </div>
       <Takeaway next={next} onNext={onNext}>
-        <b>Takeaway.</b> Perfect foresight beats MTA's reported coverage by {usd(gap)}/gal, but no real hedger can see the future. The useful question is what to do with the gallons still open.
+        <b>Takeaway.</b> Perfect foresight beats MTA's reported coverage by {usd(gap)}/gal, but no real hedger can see the future. The final Backtest station checks how close a real model gets.
       </Takeaway>
     </>
   )

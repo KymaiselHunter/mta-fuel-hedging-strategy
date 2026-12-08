@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Chart from '../components/Chart'
 import { Card, Kpi, Legend, SectionHead, Takeaway } from '../components/ui'
-import { POLICY, SERIES, INK } from '../theme'
+import { POLICY, SERIES, INK, rgba } from '../theme'
 import { usd, pct, mgal, monthLabel, monthLong, toDate } from '../format'
 
 export default function Exposure({ data, section, total, next, onNext }) {
@@ -21,7 +21,7 @@ export default function Exposure({ data, section, total, next, onNext }) {
         <Kpi label="Hedged gallons" value={mgal(kpis.hedged_gallons)} foot="all positions" color={POLICY.reported.color} />
         <Kpi label="Weighted hedge price" value={usd(kpis.weighted_hedge_price)} foot="per gallon" color={SERIES.hedge} />
         <Kpi label="Next-12-month coverage" value={pct(kpis.next12_coverage)} foot={`of ${mgal(kpis.next12_expected)} expected gal`} />
-        <Kpi label="FY 2027 open gallons" value={mgal(kpis.fy2027_open)} foot="what section 05 can still hedge" color={POLICY.risk.color} highlight />
+        <Kpi label="FY 2027 open gallons" value={mgal(kpis.fy2027_open)} foot="still open for new hedges" color={POLICY.risk.color} highlight />
       </div>
 
       <div className="grid g-2-1">
@@ -45,7 +45,7 @@ export default function Exposure({ data, section, total, next, onNext }) {
             </div>
           </Card>
           <Card title="Coverage ladder" sub={`Coverage falls from ${pct(positions[0].coverage)} to ${pct(positions.at(-1).coverage)} over ${positions.length} months`}>
-            <Chart height={150} data={[{ x, y: positions.map((p) => p.coverage), type: 'scatter', mode: 'lines', fill: 'tozeroy', fillcolor: 'rgba(46,125,225,0.12)',
+            <Chart height={150} data={[{ x, y: positions.map((p) => p.coverage), type: 'scatter', mode: 'lines', fill: 'tozeroy', fillcolor: rgba(POLICY.reported.color, 0.15),
               line: { color: POLICY.reported.color, width: 2 }, hovertemplate: '%{y:.0%}<extra></extra>' }]}
               layout={{ margin: { l: 40, r: 10, t: 6, b: 28 }, yaxis: { tickformat: '.0%', range: [0, 0.6] },
                 shapes: [{ type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 0.5, y1: 0.5, line: { color: INK.muted, dash: 'dash', width: 1 } }] }} />
