@@ -89,3 +89,8 @@ export function HBar({ label, value, right, color, max, strong }) {
     </div>
   )
 }
+
+// A small ⓘ that explains a term on hover or keyboard focus.
+export function Tip({ text }) {
+  return <span className="tip" tabIndex={0} role="note" aria-label={text} data-tip={text}>i</span>
+}

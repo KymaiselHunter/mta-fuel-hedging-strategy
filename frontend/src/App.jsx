@@ -5,13 +5,14 @@ import { SECTIONS } from './sections'
 import { monthLong } from './format'
 import { applyTheme } from './theme'
 import Explore from './sections/Explore'
-import Hindsight from './sections/Hindsight'
+import Optimization from './sections/Optimization'
+import Result from './sections/Result'
 import Exposure from './sections/Exposure'
 import Futures from './sections/Futures'
 import Risk from './sections/Risk'
 import Backtest from './sections/Backtest'
 
-const VIEWS = { explore: Explore, hindsight: Hindsight, exposure: Exposure, futures: Futures, risk: Risk, backtest: Backtest }
+const VIEWS = { explore: Explore, optimization: Optimization, result: Result, exposure: Exposure, futures: Futures, risk: Risk, backtest: Backtest }
 const THEME_KEY = 'fh-theme'
 
 // Auto follows the operating system; Light and Dark override it (remembered in this browser).

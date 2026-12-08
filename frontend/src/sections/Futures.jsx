@@ -84,10 +84,10 @@ export default function Futures({ data, section, total, next, onNext }) {
         <Card title="Why we need a risk-aware model" sub="From hindsight to a decision made before prices are known">
           {[
             ['02', 'Hindsight said 0% or 100%', 'Because it knew each month\'s price. That answer can\'t be used in advance.'],
-            ['03', 'Part of FY 2027 is already locked', `${pct(k.fy2027_coverage)} is hedged and fixed. The decision is only how many more gallons to add, and in which months.`],
-            ['04', 'Nobody knows which future comes', 'Adding hedges protects in the bull and stagflation cases but costs extra in the bear case.'],
-            ['05', 'So weigh the average and the bad cases', 'Pick extra hedges that keep the expected cost low while limiting the worst 5% of outcomes (CVaR), within the budget.'],
-            ['06', 'Then test it on the past', `The Backtest replays the model on ${data.meta.first_month.slice(0, 4)}–${data.meta.last_month.slice(2, 4)} without future prices.`],
+            ['04', 'Part of FY 2027 is already locked', `${pct(k.fy2027_coverage)} is hedged and fixed. The decision is only how many more gallons to add, and in which months.`],
+            ['05', 'Nobody knows which future comes', 'Adding hedges protects in the bull and stagflation cases but costs extra in the bear case.'],
+            ['06', 'So weigh the average and the bad cases', 'Pick extra hedges that keep the expected cost low while limiting the worst 5% of outcomes (CVaR), within the budget.'],
+            ['07', 'Then test it on the past', `The Backtest replays the model on ${data.meta.first_month.slice(0, 4)}–${data.meta.last_month.slice(2, 4)} without future prices.`],
           ].map(([n, t, d]) => (
             <div key={n} style={{ display: 'flex', gap: 12, padding: '8px 0' }}>
               <span className="bullet ink" style={{ width: 26, height: 26, fontSize: 11 }}>{n}</span>

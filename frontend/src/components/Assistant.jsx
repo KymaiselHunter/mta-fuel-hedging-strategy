@@ -5,7 +5,8 @@ import { SECTIONS } from '../sections'
 // and keeps one conversation for the whole session.
 const SUGGEST = {
   explore: ['What am I looking at on this page?', 'Why does March 2026 jump so much?', 'What does "coverage" mean?'],
-  hindsight: ['Why is the optimum always 0% or 100%?', 'Could MTA have actually saved $0.47/gal?', 'How does constant 50% compare?'],
+  optimization: ['What are the spot price and hedge price?', 'Why is every answer 0% or 100%?', 'Walk me through the cost formula'],
+  result: ['Why is the optimum always 0% or 100%?', 'Could MTA have actually saved $0.47/gal?', 'How does constant 50% compare?'],
   exposure: ['How exposed is MTA for 2027?', 'Can the model change these positions?', 'Why does coverage fall after 2027?'],
   futures: ['What is a futures curve?', 'Why these four scenarios?', 'Why do we need a risk-aware model?'],
   risk: ['Explain CVaR simply', 'What does λ do?', 'Why add hedges for summer months?'],
@@ -14,14 +15,15 @@ const SUGGEST = {
 
 const GREETING = {
   explore: 'Ask about anything on this page. I can see which section you’re on and keep track as you move along the timeline.',
-  hindsight: 'I can see which month you picked. Ask why the optimum went all-in, or how MTA’s actual coverage compares.',
+  optimization: 'I can see which month you picked. Ask what any colored cell means, why Solver picked 0% or 100%, or how the cost formula works.',
+  result: 'This is what perfect information would have saved. Ask why the optimum is always 0% or 100%, or how constant 50% compares.',
   exposure: 'This is what MTA already holds as of the latest report. Ask how exposed FY 2027 is, or why coverage falls off after 2027.',
   futures: 'These are four possible paths for diesel in FY 2027. Ask what a futures curve is, or why these scenarios were chosen.',
   risk: 'This is the decision: how many more FY 2027 gallons to hedge, and in which months. Ask what λ does, or why summer gets more.',
   backtest: 'This page replays a rule month by month without future prices. Ask what it saw each month, or why it can’t beat perfect foresight.',
 }
 const PLACEHOLDER = {
-  explore: 'Ask about the data…', hindsight: 'Ask about this month…', exposure: 'Ask about current exposure…',
+  explore: 'Ask about the data…', optimization: 'Ask about this month…', result: 'Ask about the result…', exposure: 'Ask about current exposure…',
   futures: 'Ask about possible futures…', risk: 'Ask about risk-aware hedging…', backtest: 'Ask about the backtest…',
 }
 
@@ -70,11 +72,11 @@ export default function Assistant({ section, context, history, setHistory }) {
           <span className="bullet yellow">AI</span>
           <div><b>Hedging assistant</b><span>Follows you through every section</span></div>
         </div>
-        <div className="ctx"><span className="bullet ink">{section.num}</span>Viewing: {section.id === 'hindsight' ? 'Hindsight' : section.title}{context?.label ? ` · ${context.label}` : ''}</div>
+        <div className="ctx"><span className="bullet ink">{section.num}</span>Viewing: {section.title}{context?.label ? ` · ${context.label}` : ''}</div>
       </div>
       <div className="chat-body" ref={bodyRef}>
         {earlier > 0 && <div className="typing">Earlier this session: {earlier} question{earlier > 1 ? 's' : ''} on other pages. The assistant remembers them.</div>}
-        {!items.length && <div className="msg-bot">{section.id === 'hindsight' && !context ? 'This is the perfect-foresight benchmark. Ask why the optimum is always 0% or 100%, or open Month by month to pick a single month.' : GREETING[section.id]}</div>}
+        {!items.length && <div className="msg-bot">{GREETING[section.id]}</div>}
         {items}
         {busy && <div className="typing">Thinking…</div>}
         <div className="sugs">
@@ -83,10 +85,10 @@ export default function Assistant({ section, context, history, setHistory }) {
       </div>
       <div className="chat-foot">
         <form className="input" onSubmit={(e) => { e.preventDefault(); ask(text) }}>
-          <input value={text} onChange={(e) => setText(e.target.value)} placeholder={section.id !== 'hindsight' ? PLACEHOLDER[section.id] : !context ? 'Ask about the hindsight benchmark…' : context.label.startsWith('Model') ? 'Ask about the model sheet…' : PLACEHOLDER.hindsight} />
+          <input value={text} onChange={(e) => setText(e.target.value)} placeholder={PLACEHOLDER[section.id]} />
           <button className="send" disabled={busy || !text.trim()} aria-label="Send">↑</button>
         </form>
-        <div className="disclaimer">Uses only numbers from this notebook run. Sections 04–06 are partly illustrative until the scenario model and backtest are built.</div>
+        <div className="disclaimer">Uses only numbers from this notebook run. Sections 05–07 are partly illustrative until the scenario model and backtest are built.</div>
       </div>
     </aside>
   )

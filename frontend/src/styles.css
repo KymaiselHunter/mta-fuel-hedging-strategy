@@ -361,3 +361,21 @@ table.t tr.hl td { background: var(--banner-illus-bg); }
   .chat { display: none; }
   .g-2-1, .g-1-2, .g-1-1, .g-1-1-1 { grid-template-columns: 1fr; }
 }
+
+/* ---------- Tooltips ---------- */
+.tip { position: relative; display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; margin-left: 4px;
+  font: italic 700 9.5px Georgia, serif; text-transform: none; letter-spacing: 0; color: var(--muted); border: 1px solid var(--faint); cursor: help; vertical-align: 1px; }
+.tip:hover::after, .tip:focus::after { content: attr(data-tip); position: absolute; z-index: 30; top: 20px; left: 50%; transform: translateX(-50%);
+  width: 240px; padding: 8px 10px; border-radius: 6px; background: var(--ink); color: var(--bg); font: 400 12px/1.45 'Public Sans', sans-serif;
+  text-align: left; white-space: normal; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+table.sheet th .tip { color: var(--muted); }
+
+/* ---------- 02 Optimization layout ---------- */
+.opt-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 16px; align-items: start; margin-bottom: 16px; }
+.solver-line { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; font-size: 12px; color: var(--muted); align-items: center; }
+.solver-line .cellchip { font-weight: 600; }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.vs > div { background: var(--sub); border-radius: 8px; padding: 8px 10px; font-size: 12px; color: var(--muted); }
+.vs b { display: block; font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (max-width: 1250px) { .opt-grid { grid-template-columns: 1fr; } }
+@media (max-height: 1000px) { table.sheet td { padding: 3px 8px; } }
