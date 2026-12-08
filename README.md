@@ -94,3 +94,15 @@ The UI charts contain interactive data, not image snapshots. Matplotlib charts
 and PNG exports are retained separately for the notebook/report. There is still
 one notebook and no CSV handoff, frontend build, or separate analysis module.
 Plotly 6.9.0 and Gradio 6.33.0 were used for testing.
+
+### Visual quality review
+
+The web interface and the notebook use the same policy colors, values and model.
+The web results page includes labeled average-cost comparisons alongside the time
+series, monthly coverage bounds and differences. The walkthrough includes the
+five-step solve with actual selected-month values, a shaded feasible interval,
+an annotated optimum and an independent trial-coverage marker. The notebook's
+static month views leave room around endpoint markers for readable exports.
+
+Quality checks cover the all-month view, each year, both price orderings,
+equal-price cases, fixed/restrictive bounds, and small browser windows.

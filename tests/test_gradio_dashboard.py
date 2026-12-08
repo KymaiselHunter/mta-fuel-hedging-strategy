@@ -24,19 +24,23 @@ class GradioDashboardTests(unittest.TestCase):
 
     def test_period_filters_recalculate_chart_values_and_summary(self):
         for period, count in [('all',19), ('2025',9), ('2026',10)]:
-            cards, trend, coverage, gap, table = self.callbacks['overview'](period)
+            cards, trend, coverage, gap, table, averages = self.callbacks['overview'](period)
             selected = self.data if period == 'all' else self.data.loc[self.data.fuel_month.dt.year.eq(int(period))]
             self.assertTrue(table.Months.eq(count).all())
             self.assertEqual(len(trend.data), 4)
             np.testing.assert_allclose(trend.data[3].y, selected.cost_optimized)
             np.testing.assert_allclose(coverage.data[1].y, selected.optimized_coverage)
             np.testing.assert_allclose(gap.data[0].y, selected.reported_minus_optimized)
-            self.assertIn(f'${selected.cost_optimized.mean():.3f}', cards)
+            self.assertIn(f'${selected.cost_optimized.mean():.4f}', cards)
+            np.testing.assert_allclose(averages.data[0].x,[selected[column].mean() for column,_,_,_ in self.scope['POLICIES']])
+            np.testing.assert_allclose(coverage.data[2].y,selected.lower_bound)
+            np.testing.assert_allclose(coverage.data[3].y,selected.upper_bound)
             self.assertEqual(len(trend.data[0].x), count)
 
     def test_chart_serialization_contains_interactive_data_not_images(self):
         import gradio as gr
         figures = list(self.callbacks['overview']('all')[1:4])
+        figures.append(self.callbacks['overview']('all')[5])
         figures += list(self.callbacks['method']('all')[1:3])
         figures += list(self.callbacks['method']('2026-09-01',25)[1:3])
         for figure in figures:
@@ -50,15 +54,19 @@ class GradioDashboardTests(unittest.TestCase):
 
     def test_walkthrough_preserves_all_and_month_solver_trace(self):
         for month, count in [('all',19),('2025-04-01',1),('2026-09-01',1)]:
-            cards, slope, decision, verification, table, note, slider = self.callbacks['method'](month,50)
+            cards, slope, decision, verification, table, note, slider, left_heading, right_heading = self.callbacks['method'](month,50)
             self.assertEqual(len(table), count)
             self.assertIn('Joint LP cost', verification)
             self.assertEqual(slider['interactive'], month != 'all')
             self.assertIn('Decision variable', cards)
+            self.assertIn('Follow the solution',cards)
             np.testing.assert_allclose(table['Monthly h*'], table['Joint LP h*'])
             if month == '2026-09-01':
                 self.assertEqual(table['Report used'].iloc[0], '2026-07')
                 self.assertIn('2-month lead', cards)
+                self.assertIn('-2.7860',cards)
+                self.assertIn('h* = 100%',cards)
+                self.assertIn('September 2026',left_heading)
 
     def test_trial_slider_reproduces_model_and_does_not_change_optimum(self):
         for month in ['2025-04-01','2026-09-01']:
@@ -101,7 +109,7 @@ class GradioDashboardTests(unittest.TestCase):
             callbacks['method']('2026-09-01',75)
             pd.testing.assert_frame_equal(frame,original)
             frame['cost_optimized'] = -1
-            table = callbacks['overview']('all')[-1]
+            table = callbacks['overview']('all')[4]
             value = table.loc[table['Coverage choice'].eq('Perfect foresight'),'Mean modeled USD/gallon'].iloc[0]
             self.assertAlmostEqual(value,2.253578947368421,places=6)
         finally:
@@ -114,6 +122,21 @@ class GradioDashboardTests(unittest.TestCase):
         for invalid in [-1,101,np.nan,np.inf,'50']:
             with self.subTest(value=invalid),self.assertRaises(ValueError):
                 self.callbacks['month']('2025-04-01',invalid)
+
+    def test_month_optimum_is_labeled_and_distinct_when_trial_overlaps(self):
+        for month in ['2025-04-01','2026-09-01']:
+            row=self.data.loc[self.data.fuel_month.eq(pd.Timestamp(month))].iloc[0]
+            figure,note=self.callbacks['month'](month,row.optimized_coverage*100)
+            optimum=next(trace for trace in figure.data if trace.name=='Optimum')
+            trial=next(trace for trace in figure.data if trace.name=='Your coverage')
+            self.assertNotEqual(optimum.marker.symbol,trial.marker.symbol)
+            self.assertGreater(trial.marker.size,optimum.marker.size)
+            self.assertLess(figure.layout.xaxis.range[0],optimum.x[0])
+            self.assertGreater(figure.layout.xaxis.range[1],optimum.x[0])
+            self.assertLess(figure.layout.yaxis.range[0],optimum.y[0])
+            self.assertIn(f'${row.cost_optimized:.4f}/gal',figure.layout.annotations[0].text)
+            self.assertAlmostEqual(figure.layout.shapes[0].x0,row.lower_bound)
+            self.assertAlmostEqual(figure.layout.shapes[0].x1,row.upper_bound)
 
 
 if __name__ == '__main__':
