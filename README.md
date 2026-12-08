@@ -13,6 +13,7 @@ requirements installed, restart the kernel and Run All. The complete flow is:
 4. Solve and check the single-month and full-period hindsight optimization.
 5. Display the result-comparison and professor-facing explanation dashboards.
 6. Optionally export CSVs, audit records and PNGs.
+7. Launch the Gradio presentation from the same in-memory results.
 
 All stages use the same in-memory data. The notebook does not read generated
 CSVs or PNGs, does not run another notebook, and does not import local analysis
@@ -57,3 +58,24 @@ Run `python -m unittest discover -s tests -v`. Tests read definitions directly
 from tagged cells in the canonical notebook; no parallel analysis implementation
 is maintained in Python modules. Full Run All has also been checked in an
 input-only folder with CSV reading disabled.
+
+## Gradio presentation
+
+The final section of the same notebook launches a local Gradio app with two
+tabs: Results over time and Optimization walkthrough. Both call the drawing
+and model functions defined earlier in that notebook. No exported CSV/PNG is
+an input to the interface, and no second notebook or analysis module is used.
+
+Run All to perform the analysis and launch the app. It appears inline and prints
+a localhost browser URL. Keep the kernel alive. Choose All months, a year, or
+an individual month using the relevant controls. The app captures the completed
+run in memory; rerun the analysis and final section to refresh it. Re-running
+the launch cell closes only its own previous app before opening the new one.
+
+Set `LAUNCH_DASHBOARD = False` in the final cell for a report-only run.
+`EXPORT_FILES` controls saved outputs independently of the app. No public share
+link is created (`share=False`); the server binds to `127.0.0.1`.
+
+A project-local `.venv` is configured on this computer. In VS Code, select its
+Python interpreter as the notebook kernel. For a fresh machine, create an
+environment and install `requirements.txt`. Gradio 6.33.0 was used for testing.
