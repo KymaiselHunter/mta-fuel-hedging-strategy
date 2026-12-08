@@ -53,8 +53,9 @@ export default function Risk({ data, section, total, next, onNext }) {
         <Kpi label="Budget used" value={`$${mgal(best.spend)}`} foot={`of $${budgetM.toFixed(1)}M for new hedges`} />
       </div>
 
-      <div className="grid g-1-2">
+      <div className="grid g-1-2 fill" style={{ flexGrow: 1.75 }}>
         <Card title="Assumptions" sub="Move a control and the toy model re-solves">
+          <div className="scroll">
           <Slider label="Risk aversion λ" value={lambda} min={0} max={3} step={0.1} fmt={(v) => v.toFixed(1)} ends={['0 · cost only', '3 · mostly risk']} onChange={setLambda} />
           <Slider label="CVaR level α" value={alpha} min={0.8} max={0.99} step={0.01} fmt={pct} ends={['80%', '99%']} onChange={setAlpha} />
           <Slider label="Max coverage per month" value={cap} min={0.5} max={1} step={0.05} fmt={pct} ends={['50%', '100%']} onChange={setCap} />
@@ -64,21 +65,22 @@ export default function Risk({ data, section, total, next, onNext }) {
           <div className="weights">
             {KEYS.map((s) => <div key={s} style={{ width: pct(SCENARIO_WEIGHTS[s]), background: SCENARIO[s].color }}>{pct(SCENARIO_WEIGHTS[s])}</div>)}
           </div>
-          <div style={{ marginTop: 8 }}><Legend items={KEYS.map((s) => ({ label: SCENARIO[s].label, color: SCENARIO[s].color, box: true }))} /></div>
+          <div style={{ marginTop: 6 }}><Legend items={KEYS.map((s) => ({ label: SCENARIO[s].label, color: SCENARIO[s].color, box: true }))} /></div>
+          </div>
         </Card>
-        <div style={{ display: 'grid', gap: 16 }}>
+        <div className="col">
           <Card title="Formulation" right={<span className="tag illus">Planned model</span>}>
-            <div className="grid g-1-1" style={{ marginBottom: 0, gap: 10 }}>
+            <div className="grid g-1-1-1-1 tightf" style={{ marginBottom: 0, gap: 8 }}>
               <div className="formula mono"><div className="lbl">INPUTS</div>Q<sub>t</sub> expected gallons · H<sub>t</sub>, K<sub>t</sub> existing hedges (fixed)<br />F<sub>t</sub> new-hedge price = futures + premium<br />S<sub>t,s</sub> spot in scenario s, weight p<sub>s</sub></div>
               <div className="formula mono"><div className="lbl">DECISION</div>x<sub>t</sub> ≥ 0 additional gallons for FY 2027 months, chosen <b>before</b> s is known</div>
               <div className="formula mono"><div className="lbl">OBJECTIVE</div>min E[C] + λ·CVaR<sub>α</sub>(C)<br />C<sub>s</sub> = Σ<sub>t</sub> H<sub>t</sub>K<sub>t</sub> + x<sub>t</sub>F<sub>t</sub> + (Q<sub>t</sub>−H<sub>t</sub>−x<sub>t</sub>)S<sub>t,s</sub></div>
               <div className="formula mono"><div className="lbl">CONSTRAINTS</div>H<sub>t</sub> + x<sub>t</sub> ≤ cap·Q<sub>t</sub> · Σ x<sub>t</sub>F<sub>t</sub> ≤ B<br />t ∈ FY 2027 only<br />fair test: same Σ x<sub>t</sub>, different months</div>
             </div>
           </Card>
-          <Card title="Recommended coverage, FY 2027" sub="Interior answers, not just 0% or 100%"
+          <Card className="grow" title="Recommended coverage, FY 2027"
             right={<Chips value={compare} onChange={setCompare} options={[{ value: 'risk', label: 'Risk-aware' }, { value: 'even', label: 'Same gallons, spread evenly' }, { value: 'none', label: 'Existing only' }]} />}>
             <Legend items={[{ label: 'Existing hedges (fixed, real)', color: POLICY.reported.color, box: true }, { label: 'New hedges (toy model)', color: POLICY.risk.color, box: true }]} />
-            <Chart height={240} data={[
+            <Chart fill min={72} data={[
               { x, y: fy.map((p) => p.coverage), type: 'bar', name: 'Existing', marker: { color: POLICY.reported.color }, hovertemplate: '%{y:.0%} existing' },
               { x, y: newCov, type: 'bar', name: 'New', marker: { color: POLICY.risk.color }, hovertemplate: '+%{y:.0%} new' },
             ]} layout={{ barmode: 'stack', yaxis: { tickformat: '.0%', range: [0, 1] },
@@ -88,10 +90,10 @@ export default function Risk({ data, section, total, next, onNext }) {
         </div>
       </div>
 
-      <div className="grid g-2-1">
+      <div className="grid fill" style={{ gridTemplateColumns: '1.15fr 0.9fr 1.25fr' }}>
         <Card title="Distribution of FY 2027 cost per gallon" sub="Simulated paths on the illustrative scenarios · 4,000 paths">
           <Legend items={[{ label: 'Risk-aware plan', color: POLICY.risk.color, box: true }, { label: 'Existing hedges only', color: POLICY.reported.color, box: true }, { label: `CVaR (avg of worst ${tailPct}%)`, color: INK.text, dash: true }]} />
-          <Chart height={260} data={[
+          <Chart fill min={110} data={[
             { ...bins(none.costs), type: 'bar', name: 'Existing only', marker: { color: rgba(POLICY.reported.color, 0.45) }, hovertemplate: '%{x:$.2f}: %{y} paths<extra>Existing only</extra>' },
             { ...bins(best.costs), type: 'bar', name: 'Risk-aware', marker: { color: rgba(POLICY.risk.color, 0.7) }, hovertemplate: '%{x:$.2f}: %{y} paths<extra>Risk-aware</extra>' },
           ]} layout={{ barmode: 'overlay', bargap: 0.05, hovermode: 'closest', xaxis: { tickprefix: '$', tickformat: '.2f' },
@@ -100,7 +102,7 @@ export default function Risk({ data, section, total, next, onNext }) {
               { x: none.cvar, yref: 'paper', y: 0.9, text: `${usd(none.cvar)}`, showarrow: false, xanchor: 'left', font: { size: 10, color: INK.text } }] }} />
         </Card>
         <Card title="Cost vs. risk frontier" sub="Each dot is a different amount of new hedging · down-left is better">
-          <Chart height={260} data={[
+          <Chart fill min={110} data={[
             { x: m.grid.filter((g) => g.feasible).map((g) => g.E), y: m.grid.filter((g) => g.feasible).map((g) => g.cvar), customdata: m.grid.filter((g) => g.feasible).map((g) => g.d),
               type: 'scatter', mode: 'lines+markers', line: { color: POLICY.risk.color, width: 2 }, marker: { size: 6, color: POLICY.risk.color },
               hovertemplate: '+%{customdata:.0%} avg coverage<br>E %{x:$.3f} · CVaR %{y:$.3f}<extra></extra>' },
@@ -110,16 +112,16 @@ export default function Risk({ data, section, total, next, onNext }) {
               marker: { size: 10, color: POLICY.reported.color }, hovertemplate: 'Existing only<extra></extra>' },
           ]} layout={{ hovermode: 'closest', xaxis: { tickprefix: '$', tickformat: '.3f', nticks: 5, title: { text: 'Expected cost ($/gal)', font: { size: 11 } } }, yaxis: { tickprefix: '$', tickformat: '.2f', title: { text: 'CVaR ($/gal)', font: { size: 11 } } }, margin: { l: 56, r: 30, t: 24, b: 44 } }} />
         </Card>
-      </div>
 
-      <Card title="Worst and best case by scenario" sub="FY 2027 average cost at each scenario's median path, $/gal · illustrative" style={{ marginBottom: 16 }}>
+      <Card title="Worst and best case by scenario" sub="FY 2027 avg cost at each scenario's median path, $/gal · illustrative">
+        <div className="scroll">
         <table className="t">
-          <thead><tr><th>Scenario</th><th className="num">No hedges at all</th><th className="num">Existing only</th><th className="num">Risk-aware</th><th className="num">Δ vs existing</th></tr></thead>
+          <thead><tr><th>Scenario</th><th className="num">No hedges</th><th className="num">Existing</th><th className="num">Risk-aware</th><th className="num">Δ</th></tr></thead>
           <tbody>{KEYS.map((k) => {
             const d = best.byScenario[k] - none.byScenario[k]
             return (
               <tr key={k}>
-                <td><span className="cov"><span className="swatch" style={{ background: SCENARIO[k].color }} /><b>{SCENARIO[k].label}</b> <span className="sub" style={{ margin: 0 }}>{SCENARIO[k].note}</span></span></td>
+                <td><span className="cov"><span className="swatch" style={{ background: SCENARIO[k].color }} /><b title={SCENARIO[k].note}>{SCENARIO[k].label}</b></span></td>
                 <td className="num">{usd(m.unhedged[k])}</td><td className="num">{usd(none.byScenario[k])}</td>
                 <td className="num" style={{ color: POLICY.risk.color, fontWeight: 700 }}>{usd(best.byScenario[k])}</td>
                 <td className="num" style={{ color: Math.abs(d) < 0.005 ? INK.muted : d > 0 ? BAD : GOOD, fontWeight: 700 }}>{d > 0.005 ? '+' : d < -0.005 ? '−' : ''}{usd(Math.abs(d))}</td>
@@ -127,8 +129,10 @@ export default function Risk({ data, section, total, next, onNext }) {
             )
           })}</tbody>
         </table>
-        <p className="sub" style={{ marginTop: 10 }}>For a fuel buyer, a bull spike hurts when under-hedged and a bear drop hurts when over-hedged. Extra hedges give up a little in the bear case to save more in the bad cases.</p>
+        <p className="sub" style={{ marginTop: 6 }}>A bull spike hurts when under-hedged and a bear drop hurts when over-hedged. Extra hedges give up a little in the bear case to save more in the bad cases.</p>
+        </div>
       </Card>
+      </div>
       <Takeaway next={next && 'Backtest, the verdict'} onNext={onNext}>
         <b>Takeaway (toy model).</b> At λ = {lambda.toFixed(1)}, adding {mgal(m.newGallons)} gallons, mostly for spring and summer 2027, lifts FY 2027 coverage from {pct(m.coverageExisting)} to {pct(m.coverageAfter)}. Expected cost changes by {usd(best.E - none.E, 3)}/gal while the worst-{tailPct}% cost changes by {usd(best.cvar - none.cvar, 3)}/gal. The Backtest checks whether this kind of rule would have worked on past data.
       </Takeaway>

@@ -8,9 +8,9 @@ export function Kpi({ label, value, foot, color, highlight }) {
   )
 }
 
-export function Card({ title, sub, right, children, style }) {
+export function Card({ title, sub, right, children, style, className = '' }) {
   return (
-    <div className="card" style={style}>
+    <div className={`card ${className}`} style={style}>
       {(title || right) && (
         <div className="card-head">
           <div>{title && <h3>{title}</h3>}{sub && <div className="sub">{sub}</div>}</div>

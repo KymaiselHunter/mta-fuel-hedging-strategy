@@ -19,10 +19,12 @@ export function useHeightScale() {
 }
 
 // Shared, recessive chart chrome: light grid, no dual axes, hover on by default.
-export default function Chart({ data, layout = {}, height: designHeight = 300 }) {
-  const height = Math.round(designHeight * useHeightScale())
+// `fill`: the chart takes whatever height its card has left (pages are sized to the window);
+// `height` is then only the minimum. Without `fill` it keeps a fixed, window-scaled height.
+export default function Chart({ data, layout = {}, height: designHeight = 300, fill = false, min = 120 }) {
+  const scaled = Math.round(designHeight * useHeightScale())
   const base = {
-    height,
+    ...(fill ? { autosize: true } : { height: scaled }),
     margin: { l: 48, r: 16, t: 8, b: 36 },
     paper_bgcolor: 'rgba(0,0,0,0)',
     plot_bgcolor: 'rgba(0,0,0,0)',
@@ -35,8 +37,9 @@ export default function Chart({ data, layout = {}, height: designHeight = 300 })
     bargap: 0.25,
   }
   const { xaxis, yaxis, ...rest } = layout
-  return (
+  const plot = (
     <Plot data={data} layout={{ ...base, ...rest }} config={{ displayModeBar: false, responsive: true }}
-      useResizeHandler style={{ width: '100%', height }} />
+      useResizeHandler style={{ width: '100%', height: fill ? '100%' : scaled }} />
   )
+  return fill ? <div className="chart-fill" style={{ minHeight: min }}>{plot}</div> : plot
 }

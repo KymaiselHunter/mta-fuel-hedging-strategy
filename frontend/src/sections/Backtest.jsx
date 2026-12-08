@@ -39,7 +39,8 @@ export default function Backtest({ data, section, total, onRestart }) {
         right={<span className="pill">{monthLong(months[0].month)} – {monthLong(months.at(-1).month)} · {months.length} decisions</span>} />
       <div className="banner illus"><b>Placeholder model.</b> The purple line is a stand-in rule (coverage set from last month's spot vs this month's hedge price, kept between {pct(lo)} and {pct(hi)}) until the notebook's walk-forward backtest runs. Unhedged, reported, constant 50% and perfect-foresight lines are real.</div>
 
-      <Card title="How the replay works" sub="The same loop runs once per month. Nothing from month t leaks into the decision for month t." style={{ marginBottom: 16 }}>
+      <Card title="How the replay works" sub="The same loop runs once per month. Nothing from month t leaks into the decision for month t." style={{ marginBottom: 10 }}>
+        <div className="replay">
         <div className="steps">
           {[
             ['1', 'Stand at the end of month t−1', 'Clock is frozen. Later prices are hidden.'],
@@ -50,6 +51,22 @@ export default function Backtest({ data, section, total, onRestart }) {
             <div key={n} className={`step${n === '3' ? ' hl' : ''}`}><span className="n">{n}</span><b>{t}</b><span>{d}</span></div>
           ))}
           <div className="repeat">↻ repeat</div>
+        </div>
+        <div>
+          <div className="kv-h" style={{ marginTop: 0 }}>FAIR-TEST RULES</div>
+          <ul className="checks two">
+            {[
+              [true, 'Same hedge price K and same gallons for every policy'],
+              [true, 'Decision for month t uses data up to t−1 only'],
+              [true, 'Scored on realized NY Harbor spot'],
+              [false, 'Budget cap from the operations data (notebook to-do)'],
+              [false, 'Hedges placed within the same fiscal year (notebook to-do)'],
+              [false, 'Replay the real model, not this stand-in rule'],
+            ].map(([done, t]) => (
+              <li key={t} className={done ? '' : 'todo'}><span className={`box${done ? ' on' : ''}`}>{done ? '✓' : ''}</span>{t}</li>
+            ))}
+          </ul>
+        </div>
         </div>
       </Card>
 
@@ -63,27 +80,26 @@ export default function Backtest({ data, section, total, onRestart }) {
         ))}
       </div>
 
-      <div className="grid g-2-1">
+      <div className="grid g-2-1 fill" style={{ flexGrow: 1.15 }}>
         <Card title="Monthly cost per gallon, by policy" sub="Each policy pays the same hedge price K; only the coverage choice differs.">
-          <Chart height={300} data={lineOrder.map((k) => ({ x, y: series[k], type: 'scatter', mode: 'lines', name: label(k),
+          <Chart fill min={95} data={lineOrder.map((k) => ({ x, y: series[k], type: 'scatter', mode: 'lines', name: label(k),
             line: { color: color(k), width: k === 'risk' ? 2.5 : 2, dash: k === 'optimum' ? 'dash' : undefined }, hovertemplate: '%{y:$.3f}' }))}
             layout={{ yaxis: { tickprefix: '$', tickformat: '.2f' } }} />
           <Legend items={lineOrder.map((k) => ({ label: label(k), color: color(k), dash: k === 'optimum' }))} />
         </Card>
-        <Card title="Share of the possible saving captured" sub="(unhedged − policy) ÷ (unhedged − perfect foresight)">
-          <div style={{ marginTop: 12 }}>
+        <Card className="tight-bars" title="Share of the possible saving captured" sub="0% = unhedged · 100% = perfect foresight, the ceiling">
+          <div>
             {['constant_50', 'reported', 'risk', 'optimum'].map((k) => (
               <HBar key={k} label={k === 'risk' ? 'Risk-aware (illustrative)' : ROWS.find((r) => r.k === k).label} value={captured(k)} max={1}
                 color={color(k)} strong={k === 'risk'} right={pct(captured(k))} />
             ))}
           </div>
-          <div className="note" style={{ marginTop: 14 }}>100% is the ceiling: no rule that decides before prices are known can beat perfect foresight. The bar to clear is unhedged (0%) and the static rules (~{pct((captured('constant_50') + captured('reported')) / 2)}).</div>
         </Card>
       </div>
 
-      <div className="grid g-2-1">
+      <div className="grid g-1-1 fill">
         <Card title={<>Coverage chosen each month <span className="tag illus" style={{ marginLeft: 6 }}>Illustrative</span></>} sub="Bars: risk-aware choice. Blue ticks: MTA reported. Diamonds: hindsight answer (0% or 100%).">
-          <Chart height={250} data={[
+          <Chart fill min={84} data={[
             { x, y: rule.map((r) => r.h), type: 'bar', name: 'Risk-aware (illus.)', marker: { color: color('risk') }, customdata: rule.map((r) => r.known),
               hovertemplate: '%{y:.0%} · knew last spot %{customdata:$.2f}' },
             { x, y: months.map((m) => m.reported_coverage), type: 'scatter', mode: 'markers', name: 'MTA reported', marker: { symbol: 'line-ew', size: 22, line: { color: color('reported'), width: 3 } }, hovertemplate: '%{y:.0%}' },
@@ -91,33 +107,18 @@ export default function Backtest({ data, section, total, onRestart }) {
           ]} layout={{ yaxis: { tickformat: '.0%', range: [-0.02, 1.08] } }} />
           <Legend items={[{ label: 'Risk-aware (illus.)', color: color('risk') }, { label: 'MTA reported', color: color('reported') }, { label: 'Hindsight answer', color: color('optimum') }]} />
         </Card>
-        <Card title="Fair-test rules">
-          <ul className="checks">
-            {[
-              [true, 'Same hedge price K and same gallons for every policy'],
-              [true, 'Decision for month t uses data up to t−1 only'],
-              [true, 'Scored on realized NY Harbor spot'],
-              [false, 'Budget cap from the operations data (notebook to-do)'],
-              [false, 'Hedges placed within the same fiscal year (notebook to-do)'],
-              [false, 'Replay the real model, not this stand-in rule'],
-            ].map(([done, t]) => (
-              <li key={t} className={done ? '' : 'todo'}><span className={`box${done ? ' on' : ''}`}>{done ? '✓' : ''}</span>{t}</li>
-            ))}
-          </ul>
-        </Card>
-      </div>
-
-      <Card title="Scorecard" sub="Average cost hides the tail, so the worst month and the gap to foresight are shown too." style={{ marginBottom: 16 }}>
+        <Card title="Scorecard" sub="Average cost hides the tail, so the worst month and the gap to foresight are shown too.">
+        <div className="scroll">
         <table className="t">
-          <thead><tr><th>Policy</th><th className="num">Avg $/gal</th><th className="num">Worst month</th><th className="num">Avg gap to foresight</th><th className="num">Captured</th></tr></thead>
+          <thead><tr><th>Policy</th><th className="num">Avg</th><th className="num">Worst</th><th className="num">Gap</th><th className="num">Captured</th></tr></thead>
           <tbody>
             {['unhedged', 'constant_50', 'reported', 'risk', 'optimum'].map((k) => {
               const w = worst(k)
               return (
                 <tr key={k} className={k === 'risk' ? 'hl' : ''}>
-                  <td><span className="dot8" style={{ background: color(k) }} />{k === 'risk' ? 'Risk-aware (illustrative)' : ROWS.find((r) => r.k === k).label.replace(' (backtest)', '')}</td>
+                  <td><span className="dot8" style={{ background: color(k) }} />{k === 'risk' ? 'Risk-aware (illus.)' : label(k)}</td>
                   <td className="num">{usd(avg[k], 4)}</td>
-                  <td className="num">{usd(w.v, 3)}&nbsp; ({monthLabel(w.month).replace("'", '')})</td>
+                  <td className="num"><span title={monthLong(w.month)}>{usd(w.v, 3)}</span> <span style={{ color: INK.faint }}>{monthLabel(w.month)}</span></td>
                   <td className="num">{k === 'optimum' ? '—' : `+${usd(gapToForesight(k), 3)}`}</td>
                   <td className="num">{pct(captured(k))}</td>
                 </tr>
@@ -125,7 +126,10 @@ export default function Backtest({ data, section, total, onRestart }) {
             })}
           </tbody>
         </table>
-      </Card>
+        </div>
+        </Card>
+      </div>
+
 
       <Takeaway label="Back to the start ↺" onNext={onRestart}>
         <b>Takeaway.</b> The test a real model has to pass: beat unhedged and the static rules on past data without seeing the future, and get as close to the foresight ceiling as it can. Real numbers land here once the notebook backtest runs.

@@ -47,7 +47,7 @@ export default function Futures({ data, section, total, next, onNext }) {
         <Kpi label="FY 2027 already hedged" value={pct(k.fy2027_coverage)} foot={`at ${usd(fyHedge)}/gal (real)`} color={POLICY.reported.color} highlight />
       </div>
 
-      <div className="grid g-2-1">
+      <div className="grid g-2-1 fill" style={{ flexGrow: 1.3 }}>
         <Card title="Four possible futures for FY 2027" sub="Median path and 80% band per scenario · dotted = futures strip · click a scenario to hide it">
           <div className="chips" style={{ marginBottom: 6 }}>
             {KEYS.map((s) => (
@@ -55,33 +55,34 @@ export default function Futures({ data, section, total, next, onNext }) {
                 style={on[s] ? { background: SCENARIO[s].color, borderColor: SCENARIO[s].color } : {}}>{SCENARIO[s].label}</button>
             ))}
           </div>
-          <Chart height={320} data={traces} layout={{ yaxis: { tickprefix: '$', tickformat: '.2f' }, xaxis: { tickformat: '%b' },
+          <Chart fill min={150} data={traces} layout={{ yaxis: { tickprefix: '$', tickformat: '.2f' }, xaxis: { tickformat: '%b' },
             annotations: [{ x: toDate(last.month), y: spot, text: `Spot ${usd(spot)}`, showarrow: false, xanchor: 'left', yshift: 14, font: { size: 11, color: INK.text } }] }} />
         </Card>
         <Card title="The scenarios" sub="Assumed weights, not calibrated yet">
           {KEYS.map((s) => (
-            <div key={s} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '10px 0', borderBottom: `1px solid ${INK.grid}` }}>
+            <div key={s} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '6px 0', borderBottom: `1px solid ${INK.grid}` }}>
               <span className="swatch" style={{ background: SCENARIO[s].color, width: 12, height: 12, marginTop: 3 }} />
               <div style={{ flex: 1 }}>
-                <b style={{ fontSize: 14 }}>{SCENARIO[s].label}</b>
+                <b style={{ fontSize: 13 }}>{SCENARIO[s].label}</b>
                 <div className="sub" style={{ margin: 0 }}>{SCENARIO[s].note} · avg {usd(avg(paths[s].median))}</div>
               </div>
               <b>{pct(SCENARIO_WEIGHTS[s])}</b>
             </div>
           ))}
-          <p className="sub" style={{ marginTop: 10 }}>Later: weights from history (FRED) or a model, e.g. the chance of a large price jump.</p>
+          <p className="sub" style={{ marginTop: 6 }}>Later: weights from history (FRED) or a model, e.g. the chance of a large price jump.</p>
         </Card>
       </div>
 
-      <div className="grid g-1-1">
+      <div className="grid g-1-1 fill">
         <Card title="FY 2027 cost if MTA does nothing more" sub={`Existing ${pct(k.fy2027_coverage)} coverage at ${usd(fyHedge)}, open gallons pay the scenario price`}>
-          <Chart height={230} data={[{ x: KEYS.map((s) => SCENARIO[s].label), y: KEYS.map(costUnder), type: 'bar',
+          <Chart fill min={100} data={[{ x: KEYS.map((s) => SCENARIO[s].label), y: KEYS.map(costUnder), type: 'bar',
             marker: { color: KEYS.map((s) => SCENARIO[s].color) }, text: KEYS.map((s) => usd(costUnder(s))), textposition: 'outside', cliponaxis: false,
             hovertemplate: '%{y:$.2f}/gal<extra></extra>' }]}
             layout={{ hovermode: 'closest', yaxis: { tickprefix: '$', range: [0, Math.max(...KEYS.map(costUnder)) * 1.2] } }} />
           <p className="sub">The gap between the best and worst case, {usd(Math.max(...KEYS.map(costUnder)) - Math.min(...KEYS.map(costUnder)))}/gal, is the risk the open gallons carry.</p>
         </Card>
         <Card title="Why we need a risk-aware model" sub="From hindsight to a decision made before prices are known">
+          <div className="scroll">
           {[
             ['02', 'Hindsight said 0% or 100%', 'Because it knew each month\'s price. That answer can\'t be used in advance.'],
             ['04', 'Part of FY 2027 is already locked', `${pct(k.fy2027_coverage)} is hedged and fixed. The decision is only how many more gallons to add, and in which months.`],
@@ -89,11 +90,12 @@ export default function Futures({ data, section, total, next, onNext }) {
             ['06', 'So weigh the average and the bad cases', 'Pick extra hedges that keep the expected cost low while limiting the worst 5% of outcomes (CVaR), within the budget.'],
             ['07', 'Then test it on the past', `The Backtest replays the model on ${data.meta.first_month.slice(0, 4)}–${data.meta.last_month.slice(2, 4)} without future prices.`],
           ].map(([n, t, d]) => (
-            <div key={n} style={{ display: 'flex', gap: 12, padding: '8px 0' }}>
-              <span className="bullet ink" style={{ width: 26, height: 26, fontSize: 11 }}>{n}</span>
-              <div><b style={{ fontSize: 13.5 }}>{t}</b><div className="sub" style={{ margin: '2px 0 0' }}>{d}</div></div>
+            <div key={n} style={{ display: 'flex', gap: 10, padding: '3px 0' }}>
+              <span className="bullet ink" style={{ width: 22, height: 22, fontSize: 10 }}>{n}</span>
+              <div><b style={{ fontSize: 12.5 }}>{t}</b><div className="sub" style={{ margin: '0' }}>{d}</div></div>
             </div>
           ))}
+          </div>
         </Card>
       </div>
       <Takeaway next={next} onNext={onNext}>
