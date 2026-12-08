@@ -1,7 +1,8 @@
 # Thiha optimization audit — December 7, 2026
 
 Accepted as a perfect-foresight historical benchmark. The original submission
-is preserved in this directory without byte changes. The Downloads copies
+is preserved inside `thiha_original_notebook.zip` without byte changes; it is
+provenance, not a second notebook to run or submit. The Downloads copies
 also match the two attachments retrieved from the referenced BUSA 630 chat.
 
 ## Relationship to the local project

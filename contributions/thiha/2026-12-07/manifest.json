@@ -4,7 +4,9 @@
   "files": [
     {
       "file": "Optimization_MTA_Fuel_Data_Prep_and_EDA.ipynb",
-      "sha256": "34a31663b51f3f5570be5dc05567aedf9756ff7affce336dfd1e6dbeff4ce5ea"
+      "sha256": "34a31663b51f3f5570be5dc05567aedf9756ff7affce336dfd1e6dbeff4ce5ea",
+      "archive": "thiha_original_notebook.zip",
+      "archive_member": "Optimization_MTA_Fuel_Data_Prep_and_EDA.ipynb"
     },
     {
       "file": "optimization_monthly_results.csv",
