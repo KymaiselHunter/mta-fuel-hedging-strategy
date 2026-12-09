@@ -1,138 +1,102 @@
 import Chart from '../components/Chart'
-import { Card, HBar, Legend, SectionHead, Takeaway } from '../components/ui'
-import { POLICY, INK, SERIES } from '../theme'
+import { Card, Kpi, Legend, SectionHead, Takeaway } from '../components/ui'
+import { POLICY, INK } from '../theme'
 import { usd, pct, monthLabel, monthLong, toDate } from '../format'
-import { backtestRule, BACKTEST_RULE } from '../placeholders'
+import { DIALS, backtestAt } from '../riskModel'
 
-// 06 · Backtest, the closing verdict. Unhedged, constant 50%, reported and perfect foresight are
-// real notebook values. The risk-aware line is an ILLUSTRATIVE stand-in rule (placeholders.js)
-// until the notebook's walk-forward backtest of the real model exists.
-const ROWS = [
-  { k: 'unhedged', label: 'Unhedged', foot: 'avg $/gal · floor to beat' },
-  { k: 'constant_50', label: 'Constant 50%', foot: 'avg $/gal · static rule' },
-  { k: 'reported', label: 'Reported (MTA actual)', foot: 'avg $/gal · what MTA did' },
-  { k: 'risk', label: 'Risk-aware (backtest)', foot: 'avg $/gal · no foresight · illustrative', illus: true },
-  { k: 'optimum', label: 'Perfect foresight', foot: 'avg $/gal · ceiling, unreachable' },
-]
+// 07 · Backtest. The same rule (settings from the shared strip) replayed on the past fuel months
+// with only what was known at each decision report. All numbers: risk_model.backtest_grid and
+// risk_model.backtest from the notebook (Part 6). The bear-bull band is not part of the replay.
+const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length
 
-export default function Backtest({ data, section, total, onRestart }) {
-  const { months, averages } = data.hindsight
-  const rule = backtestRule(months, data.explore.fred_history)
+export default function Backtest({ data, section, total, onRestart, model, strip }) {
+  const rm = data.risk_model
+  const months = rm.backtest.months
+  const bt = backtestAt(rm, model)
   const series = {
-    unhedged: months.map((m) => m.unhedged), constant_50: months.map((m) => m.constant_50),
-    reported: months.map((m) => m.reported), optimum: months.map((m) => m.optimum), risk: rule.map((r) => r.cost),
+    unhedged: months.map((m) => m.cost_unhedged), reported: months.map((m) => m.cost_reported),
+    optimum: months.map((m) => m.cost_optimized), risk: bt.cost,
   }
-  const avg = { ...averages, risk: series.risk.reduce((a, b) => a + b, 0) / months.length }
-  const captured = (k) => (avg.unhedged - avg[k]) / (avg.unhedged - avg.optimum)
-  const worst = (k) => { const i = series[k].reduce((b, v, j, a) => (v > a[b] ? j : b), 0); return { v: series[k][i], month: months[i].month } }
-  const gapToForesight = (k) => series[k].reduce((a, v, i) => a + v - series.optimum[i], 0) / months.length
+  const avg = Object.fromEntries(Object.entries(series).map(([k, v]) => [k, mean(v)]))
   const x = months.map((m) => toDate(m.month))
-  const color = (k) => POLICY[k].color
-  const label = (k) => (k === 'optimum' ? 'Perfect foresight' : k === 'risk' ? 'Risk-aware (illus.)' : k === 'reported' ? 'Reported' : POLICY[k].label)
-  const lineOrder = ['unhedged', 'constant_50', 'reported', 'risk', 'optimum']
-  const { lo, hi } = BACKTEST_RULE
+  const sum = Object.fromEntries(rm.backtest.summary.map((r) => [r.rule, r]))
+  const stop = sum['Stop buying at the decision report']
+  const dialRows = DIALS.map((d) => backtestAt(rm, { ...model, dial: d }))
+  const best = dialRows.reduce((a, r) => (r.avg < a.avg ? r : a), dialRows[0])
+  const spike = months.map((m, i) => [m, i]).filter(([m]) => m.month >= '2026-03')
+  const spikeCov = spike.map(([, i]) => bt.coverage[i])
+  const early = months.map((m, i) => [m, i]).filter(([m]) => m.month < '2026-03')
+  const earlyGap = mean(early.map(([m, i]) => bt.cost[i] - m.cost_reported))
+  const lines = [
+    ['unhedged', 'Unhedged', POLICY.unhedged.color, 'solid'],
+    ['reported', 'MTA reported', POLICY.constant_50.color, 'solid'],
+    ['risk', `Risk-aware (dial ${model.dial.toFixed(2)} · regret ${model.regret.toFixed(2)})`, POLICY.risk.color, 'solid'],
+    ['optimum', 'Perfect foresight', POLICY.optimum.color, 'dash'],
+  ]
 
   return (
     <>
-      <SectionHead section={section} total={total} tag={<span className="tag illus">Illustrative</span>}
-        lede={`The verdict: replay the risk-aware model on the past ${months.length} months, deciding each month with only what was known then`}
-        right={<span className="pill">{monthLong(months[0].month)} – {monthLong(months.at(-1).month)} · {months.length} decisions</span>} />
-      <div className="banner illus"><b>Placeholder model.</b> The purple line is a stand-in rule (coverage set from last month's spot vs this month's hedge price, kept between {pct(lo)} and {pct(hi)}) until the notebook's walk-forward backtest runs. Unhedged, reported, constant 50% and perfect-foresight lines are real.</div>
-
-      <Card title="How the replay works" sub="The same loop runs once per month. Nothing from month t leaks into the decision for month t." style={{ marginBottom: 10 }}>
-        <div className="replay">
-        <div className="steps">
-          {[
-            ['1', 'Stand at the end of month t−1', 'Clock is frozen. Later prices are hidden.'],
-            ['2', 'Look only at what was known', 'Past spot, futures curve, positions, budget.'],
-            ['3', 'Choose coverage for month t', 'Model picks hₜ anywhere from 0% to 100%.'],
-            ['4', 'Score with realized spot', 'Cost = (1−hₜ)·Sₜ + hₜ·Kₜ, then t → t+1.'],
-          ].map(([n, t, d]) => (
-            <div key={n} className={`step${n === '3' ? ' hl' : ''}`}><span className="n">{n}</span><b>{t}</b><span>{d}</span></div>
-          ))}
-          <div className="repeat">↻ repeat</div>
-        </div>
-        <div>
-          <div className="kv-h" style={{ marginTop: 0 }}>FAIR-TEST RULES</div>
-          <ul className="checks two">
-            {[
-              [true, 'Same hedge price K and same gallons for every policy'],
-              [true, 'Decision for month t uses data up to t−1 only'],
-              [true, 'Scored on realized NY Harbor spot'],
-              [false, 'Budget cap from the operations data (notebook to-do)'],
-              [false, 'Hedges placed within the same fiscal year (notebook to-do)'],
-              [false, 'Replay the real model, not this stand-in rule'],
-            ].map(([done, t]) => (
-              <li key={t} className={done ? '' : 'todo'}><span className={`box${done ? ' on' : ''}`}>{done ? '✓' : ''}</span>{t}</li>
-            ))}
-          </ul>
-        </div>
-        </div>
-      </Card>
-
+      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook numbers</span>}
+        lede={`The same model replayed on ${months.length} past months with only what was known at the time.`}
+        right={<span className="pill">{monthLong(months[0].month)} – {monthLong(months.at(-1).month)} · {months.length} months</span>} />
+      {strip}
       <div className="kpis">
-        {ROWS.map((r) => (
-          <div key={r.k} className={`kpi${r.illus ? ' risk' : ''}`}>
-            <div className="k-label"><span className="swatch" style={{ background: color(r.k) }} />{r.label}</div>
-            <div className="k-value">{usd(avg[r.k], 4)}</div>
-            <div className="k-foot">{r.foot}</div>
-          </div>
-        ))}
+        <Kpi label="Risk-aware rule" value={`${usd(bt.avg, 3)}/gal`} foot={`${pct(bt.avg_coverage)} average coverage`} color={POLICY.risk.color} highlight />
+        <Kpi label="MTA reported" value={`${usd(avg.reported, 3)}/gal`} foot="what actually happened" color={POLICY.constant_50.color} />
+        <Kpi label="Unhedged" value={`${usd(avg.unhedged, 3)}/gal`} foot="spot every month" color={POLICY.unhedged.color} />
+        <Kpi label="Perfect foresight" value={`${usd(avg.optimum, 3)}/gal`} foot="Part 2 ceiling · not reachable" color={POLICY.optimum.color} />
+        <Kpi label="Months beating MTA" value={`${bt.beating_mta} of ${months.length}`} foot={earlyGap > 0 ? 'paid more before 2026, won in the spike' : 'ahead before and during the 2026 spike'} />
       </div>
 
-      <div className="grid g-2-1 fill" style={{ flexGrow: 1.15 }}>
-        <Card title="Monthly cost per gallon, by policy" sub="Each policy pays the same hedge price K; only the coverage choice differs.">
-          <Chart fill min={95} data={lineOrder.map((k) => ({ x, y: series[k], type: 'scatter', mode: 'lines', name: label(k),
-            line: { color: color(k), width: k === 'risk' ? 2.5 : 2, dash: k === 'optimum' ? 'dash' : undefined }, hovertemplate: '%{y:$.3f}' }))}
+      <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.7fr) minmax(0,1fr)' }}>
+        <Card title="Cost per gallon, replayed month by month" sub="Each month decided at the MTA report ~12 months ahead (earliest report for early 2021), with only what MTA knew then">
+          <Legend items={lines.map(([, l, c, d]) => ({ label: l, color: c, dash: d === 'dash' }))} />
+          <Chart fill min={110} data={lines.map(([k, l, c, d]) => ({ x, y: series[k], type: 'scatter', mode: 'lines', name: l, line: { color: c, width: k === 'risk' ? 3 : 2, dash: d },
+            ...(k === 'risk' ? { customdata: bt.coverage, hovertemplate: '%{y:$.3f} · coverage %{customdata:.0%}' } : { hovertemplate: '%{y:$.3f}' }) }))}
             layout={{ yaxis: { tickprefix: '$', tickformat: '.2f' } }} />
-          <Legend items={lineOrder.map((k) => ({ label: label(k), color: color(k), dash: k === 'optimum' }))} />
         </Card>
-        <Card className="tight-bars" title="Share of the possible saving captured" sub="0% = unhedged · 100% = perfect foresight, the ceiling">
-          <div>
-            {['constant_50', 'reported', 'risk', 'optimum'].map((k) => (
-              <HBar key={k} label={k === 'risk' ? 'Risk-aware (illustrative)' : ROWS.find((r) => r.k === k).label} value={captured(k)} max={1}
-                color={color(k)} strong={k === 'risk'} right={pct(captured(k))} />
-            ))}
-          </div>
-        </Card>
-      </div>
-
-      <div className="grid g-1-1 fill">
-        <Card title={<>Coverage chosen each month <span className="tag illus" style={{ marginLeft: 6 }}>Illustrative</span></>} sub="Bars: risk-aware choice. Blue ticks: MTA reported. Diamonds: hindsight answer (0% or 100%).">
-          <Chart fill min={84} data={[
-            { x, y: rule.map((r) => r.h), type: 'bar', name: 'Risk-aware (illus.)', marker: { color: color('risk') }, customdata: rule.map((r) => r.known),
-              hovertemplate: '%{y:.0%} · knew last spot %{customdata:$.2f}' },
-            { x, y: months.map((m) => m.reported_coverage), type: 'scatter', mode: 'markers', name: 'MTA reported', marker: { symbol: 'line-ew', size: 22, line: { color: color('reported'), width: 3 } }, hovertemplate: '%{y:.0%}' },
-            { x, y: months.map((m) => m.optimum_coverage), type: 'scatter', mode: 'markers', name: 'Hindsight answer', marker: { symbol: 'diamond', size: 8, color: color('optimum') }, hovertemplate: '%{y:.0%}' },
-          ]} layout={{ yaxis: { tickformat: '.0%', range: [-0.02, 1.08] } }} />
-          <Legend items={[{ label: 'Risk-aware (illus.)', color: color('risk') }, { label: 'MTA reported', color: color('reported') }, { label: 'Hindsight answer', color: color('optimum') }]} />
-        </Card>
-        <Card title="Scorecard" sub="Average cost hides the tail, so the worst month and the gap to foresight are shown too.">
-        <div className="scroll">
-        <table className="t">
-          <thead><tr><th>Policy</th><th className="num">Avg</th><th className="num">Worst</th><th className="num">Gap</th><th className="num">Captured</th></tr></thead>
-          <tbody>
-            {['unhedged', 'constant_50', 'reported', 'risk', 'optimum'].map((k) => {
-              const w = worst(k)
-              return (
-                <tr key={k} className={k === 'risk' ? 'hl' : ''}>
-                  <td><span className="dot8" style={{ background: color(k) }} />{k === 'risk' ? 'Risk-aware (illus.)' : label(k)}</td>
-                  <td className="num">{usd(avg[k], 4)}</td>
-                  <td className="num"><span title={monthLong(w.month)}>{usd(w.v, 3)}</span> <span style={{ color: INK.faint }}>{monthLabel(w.month)}</span></td>
-                  <td className="num">{k === 'optimum' ? '—' : `+${usd(gapToForesight(k), 3)}`}</td>
-                  <td className="num">{pct(captured(k))}</td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
-        </div>
+        <Card title="What the replay shows" sub="At your settings · the bear–bull band is not used in the replay">
+          {/* Three short facts; the longer explanations live in the assistant's notes for this page */}
+          <dl className="facts">
+            <dt>Before the 2026 spike <span>{monthLabel(early[0][0].month)}–{monthLabel(early.at(-1)[0].month)}</span></dt>
+            <dd>{earlyGap > 0 ? `${usd(earlyGap, 3)}/gal more than MTA on average (extra hedges cost more than spot in calm months)` : `${usd(-earlyGap, 3)}/gal less than MTA on average`}</dd>
+            <dt>2026 spike <span>{monthLabel(spike[0][0].month)}–{monthLabel(spike.at(-1)[0].month)}</span></dt>
+            <dd>Coverage {pct(Math.min(...spikeCov))}–{pct(Math.max(...spikeCov))}: {usd(Math.min(...spike.map(([, i]) => bt.cost[i])))}–{usd(Math.max(...spike.map(([, i]) => bt.cost[i])))}/gal vs MTA {usd(Math.min(...spike.map(([m]) => m.cost_reported)))}–{usd(Math.max(...spike.map(([m]) => m.cost_reported)))}</dd>
+            <dt>Best dial here <span>regret {model.regret.toFixed(2)}</span></dt>
+            <dd>Dial {best.dial.toFixed(2)} ({usd(best.avg, 3)}/gal), mostly from the 2022 and 2026 spikes. Two spikes are not proof.</dd>
+          </dl>
         </Card>
       </div>
 
+      <div className="grid g-1-1 compact natural">
+        <Card title={`All rules on the ${months.length} past months`} sub={`$/gal · regret ${model.regret.toFixed(2)} for every dial · hover a row for coverage and worst month`}>
+          {/* Fewer columns so every row fits; coverage and the worst month are in each row's hover */}
+          <table className="t tight">
+            <thead><tr><th>Rule</th><th className="num">Avg</th><th className="num">Worst</th><th className="num">Beat MTA</th></tr></thead>
+            <tbody>
+              {dialRows.map((r) => (
+                <tr key={r.dial} className={r.dial === model.dial ? 'hl' : ''} title={`Average coverage ${pct(r.avg_coverage)}`}><td>Risk-aware, dial {r.dial.toFixed(2)}</td><td className="num">{usd(r.avg, 3)}</td><td className="num">{usd(r.worst, 3)}</td><td className="num">{r.beating_mta}</td></tr>
+              ))}
+              {stop && <tr title={`Average coverage ${pct(stop['avg coverage'])}`}><td>Stop at the decision report</td><td className="num">{usd(stop['avg $/gal'], 3)}</td><td className="num">{usd(stop['worst month $/gal'], 3)}</td><td className="num">{stop['months beating MTA']}</td></tr>}
+              <tr><td>MTA reported</td><td className="num">{usd(avg.reported, 3)}</td><td className="num">{usd(Math.max(...series.reported), 3)}</td><td className="num">–</td></tr>
+              <tr title="Coverage 0%"><td>Unhedged</td><td className="num">{usd(avg.unhedged, 3)}</td><td className="num">{usd(Math.max(...series.unhedged), 3)}</td><td className="num">{series.unhedged.filter((v, i) => v < series.reported[i] - 1e-12).length}</td></tr>
+              <tr title="0% or 100% each month, with hindsight"><td>Perfect foresight</td><td className="num">{usd(avg.optimum, 3)}</td><td className="num">{usd(Math.max(...series.optimum), 3)}</td><td className="num">{series.optimum.filter((v, i) => v < series.reported[i] - 1e-12).length}</td></tr>
+            </tbody>
+          </table>
+        </Card>
+        <Card title="Same rule over 2008–2026" sub="No hedge prices before Dec 2020, so a new hedge is priced at spot 12 months earlier · notebook settings">
+          <table className="t tight">
+            <thead><tr><th>Rule</th><th className="num">Avg</th><th className="num">SD</th><th className="num">Worst</th><th className="num">Cover</th></tr></thead>
+            <tbody>{rm.backtest.long_history.map((r) => (
+              <tr key={r.rule}><td>{r.rule}</td><td className="num">{usd(r['avg $/gal'], 3)}</td><td className="num">{usd(r['std $/gal'])}</td><td className="num">{usd(r['worst $/gal'], 3)}</td><td className="num">{pct(r['avg coverage'])}</td></tr>
+            ))}</tbody>
+          </table>
+          <div className="sub" style={{ marginTop: 4 }}>Over 18 years the edge mostly disappears: hedging changes when you pay more than how much.</div>
+        </Card>
+      </div>
 
       <Takeaway label="Back to the start ↺" onNext={onRestart}>
-        <b>Takeaway.</b> The test a real model has to pass: beat unhedged and the static rules on past data without seeing the future, and get as close to the foresight ceiling as it can. Real numbers land here once the notebook backtest runs.
+        <b>Takeaway.</b> Replayed without hindsight, the rule averages {usd(bt.avg)}/gal against MTA’s {usd(avg.reported)} and beats MTA in {bt.beating_mta} of {months.length} months with {pct(bt.avg_coverage)} average coverage. Perfect foresight ({usd(avg.optimum)}) stays out of reach, and two price spikes are not proof.
       </Takeaway>
     </>
   )

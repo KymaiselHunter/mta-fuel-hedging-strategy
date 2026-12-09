@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { WIP } from '../wip'
 import Chart from '../components/Chart'
 import { Card, SectionHead, Takeaway, Tip } from '../components/ui'
@@ -28,6 +28,16 @@ export default function Optimization({ data, section, total, setContext, next, o
   const paid = m.spot > m.hedge
   const nUpper = months.filter((x) => x.optimum_coverage === hi).length
   const maxAbs = Math.max(...months.map((x) => Math.abs(x.spot - x.hedge)))
+  const dense = months.length > 30
+  // [year, first column, months in that year] for the year labels under a dense picker
+  const years = months.reduce((acc, x, i) => { const y = x.month.slice(0, 4); const l = acc.at(-1); if (l && l[0] === y) l[2] += 1; else acc.push([y, i, 1]); return acc }, [])
+  const sheetRef = useRef(null)
+  // Keep the selected row visible in the model sheet (it scrolls: one row per month).
+  // Centre it in the scroller so the sticky header and objective footer never cover it.
+  useEffect(() => {
+    const box = sheetRef.current, row = box?.querySelector('tbody tr.sel')
+    if (box && row) box.scrollTop = row.offsetTop - (box.clientHeight - row.offsetHeight) / 2
+  }, [sel])
 
   // Tell the assistant which month is open; the explanations that used to sit on the page live there now.
   useEffect(() => {
@@ -65,31 +75,33 @@ export default function Optimization({ data, section, total, setContext, next, o
       <Card title="Pick a month" sub={`Bar = spot minus MTA's hedge price. Green: hedging paid, so the answer is ${pct(hi)}. Gray: spot was cheaper, so ${pct(lo)}. Benchmark, not a strategy: it uses prices nobody knew in advance.`}>
         <div className="picker">
           <button className="round" aria-label="Previous month" disabled={sel === 0} onClick={() => setSel(sel - 1)}>‹</button>
-          <div className="months" style={{ gridTemplateColumns: `repeat(${months.length}, 1fr)` }}>
+          <div className={`months${dense ? ' dense' : ''}`} style={{ gridTemplateColumns: `repeat(${months.length}, minmax(0, 1fr))` }}>
             {months.map((r, i) => {
               const g = r.spot - r.hedge
-              const [y, mo] = r.month.split('-')
+              const [, mo] = r.month.split('-')
               return (
                 <button key={r.month} className={`mcol${i === sel ? ' sel' : ''}`} onClick={() => setSel(i)}
                   title={`${monthLong(r.month)}: spot ${usd(r.spot, 3)}, hedge ${usd(r.hedge, 3)}, answer ${pct(r.optimum_coverage)}`}>
                   <div className="barzone" style={{ height: 26 }}>
-                    {i === sel && <span className="delta" style={{ color: g > 0 ? GOOD : INK.muted }}>{g > 0 ? '+' : '−'}{usd(Math.abs(g))}</span>}
                     <div className="bar" style={{ height: Math.max(2, Math.abs(g) / maxAbs * 22), background: g > 0 ? GOOD : INK.faint }} />
                   </div>
                   <div className="axis" />
                   <span className={`mdot${r.optimum_coverage === hi ? ' full' : ''}`} />
-                  <span>{SHORT[+mo - 1]}</span>
-                  <span className="yr">{i === 0 || mo === '01' ? y : ''}</span>
+                  {!dense && <span>{SHORT[+mo - 1]}</span>}
                 </button>
               )
             })}
+            {/* Many months: one year label under each year's months instead of a name under every month */}
+            {dense && years.map(([y, start, n]) => (
+              <span key={y} className="yr-span" style={{ gridColumn: `${start + 1} / span ${n}`, gridRow: 2 }}>{n >= 3 ? y : ''}</span>
+            ))}
           </div>
           <button className="round" aria-label="Next month" disabled={sel === months.length - 1} onClick={() => setSel(sel + 1)}>›</button>
         </div>
         <div className="picker-legend">
           <span><i className="o" style={{ background: GOOD }} />Answer {pct(hi)} ({nUpper} months)</span>
           <span><i className="o" style={{ border: `2px solid ${INK.faint}` }} />Answer {pct(lo)} ({months.length - nUpper} months)</span>
-          <span><i className="o" style={{ background: 'var(--accent)' }} />Selected</span>
+          <span><i className="o" style={{ background: 'var(--accent)' }} />Selected: <b>{name}</b>&nbsp;<b style={{ color: paid ? GOOD : INK.muted }}>{paid ? '+' : '−'}{usd(Math.abs(m.spot - m.hedge))}</b></span>
           <span className="kbd">Keys ← → step through months</span>
         </div>
       </Card>
@@ -97,7 +109,7 @@ export default function Optimization({ data, section, total, setContext, next, o
       <div className="grid fill opt-grid">
         <Card title={`Model sheet · all ${months.length} months`} sub="Solver changes the yellow cells to make the blue cell as small as possible, within the green rules. Click a row to select it."
           right={<div className="minilegend"><span className="cellchip c-input">Input</span><span className="cellchip c-decision">Decision</span><span className="cellchip c-constraint">Constraint</span><span className="cellchip c-objective">Objective</span><span className="cellchip c-calc">Calculated</span></div>}>
-          <div className="scroll">
+          <div className="scroll sheet-scroll" ref={sheetRef}>
           <table className="sheet">
             <thead>
               <tr>
@@ -142,16 +154,19 @@ export default function Optimization({ data, section, total, setContext, next, o
           <div className="solver-line">
             Solver: <span className="cellchip c-objective">Min</span> average cost · by changing <span className="cellchip c-decision">coverage</span> · <span className="cellchip c-calc">Simplex LP (linear)</span>
           </div>
-          <div className="kv-h">INPUTS</div>
-          <div className="kv"><div>Spot price<Tip text={TIPS.spot} /></div><div className="c-input">{usd(m.spot, 3)}</div></div>
-          <div className="kv"><div>Hedge price<Tip text={TIPS.hedge} /></div><div className="c-input">{usd(m.hedge, 3)}</div></div>
-          <div className="kv-h">DECISION VARIABLE</div>
-          <div className="kv"><div>Coverage<Tip text={TIPS.coverage} /></div><div className="c-decision">{pct(m.optimum_coverage)}</div></div>
-          <div className="kv-h">CONSTRAINTS</div>
-          <div className="kv"><div>Coverage ≥ {pct(lo)}</div><div className="c-constraint">{pct(m.optimum_coverage)} ≥ {pct(lo)}&nbsp; {OK}</div></div>
-          <div className="kv"><div>Coverage ≤ {pct(hi)}</div><div className="c-constraint">{pct(m.optimum_coverage)} ≤ {pct(hi)}&nbsp; {OK}</div></div>
-          <div className="kv-h">OBJECTIVE</div>
-          <div className="kv"><div>Cost per gallon<Tip text={TIPS.cost} /></div><div className="c-objective">{usd(m.optimum, 3)} / gal</div></div>
+          {/* The month's model in four rows, same cell colors as the sheet */}
+          <div className="selsheet">
+            <div className="role-l">Inputs</div>
+            <div>Spot<Tip text={TIPS.spot} /><b className="c-input">{usd(m.spot, 3)}</b></div>
+            <div>Hedge<Tip text={TIPS.hedge} /><b className="c-input">{usd(m.hedge, 3)}</b></div>
+            <div className="role-l">Decision</div>
+            <div>Coverage<Tip text={TIPS.coverage} /><b className="c-decision">{pct(m.optimum_coverage)}</b></div>
+            <div />
+            <div className="role-l">Constraints</div>
+            <div className="span2"><b className="c-constraint">{pct(lo)} ≤ {pct(m.optimum_coverage)} ≤ {pct(hi)}&nbsp; {OK}</b></div>
+            <div className="role-l">Objective</div>
+            <div className="span2">Cost per gallon<Tip text={TIPS.cost} /><b className="c-objective">{usd(m.optimum, 3)} / gal</b></div>
+          </div>
 
           <Chart fill min={70} data={[
             { x: hs, y: hs.map(costAt), type: 'scatter', mode: 'lines', line: { color: SERIES.spot, width: 1.5 }, name: 'Cost', hoverinfo: 'skip' },
@@ -166,7 +181,7 @@ export default function Optimization({ data, section, total, setContext, next, o
             <div>Solver ({pct(m.optimum_coverage)})<b>{usd(m.optimum, 3)}</b></div>
             <div>MTA actual ({pct(m.reported_coverage)})<b>{usd(m.reported, 3)} <span style={{ fontSize: 12, color: INK.muted, fontWeight: 500 }}>+{usd(m.reported - m.optimum, 3)}</span></b></div>
           </div>
-          <p className="sub" style={{ marginTop: 6, marginBottom: 0 }}>{paid ? `Spot was above the hedge price, so every hedged gallon saved money.` : `Spot was below the hedge price, so every hedged gallon cost extra.`}{WIP.assistant ? ' Cost is a straight line in coverage, so the cheapest answer is always an end point.' : ' Ask the assistant why the answer is always an end point.'}</p>
+          <p className="sub fine-print" style={{ marginTop: 6, marginBottom: 0 }}>{paid ? `Spot was above the hedge price, so every hedged gallon saved money.` : `Spot was below the hedge price, so every hedged gallon cost extra.`}{WIP.assistant ? ' Cost is a straight line in coverage, so the cheapest answer is always an end point.' : ' Ask the assistant why the answer is always an end point.'}</p>
         </Card>
       </div>
 

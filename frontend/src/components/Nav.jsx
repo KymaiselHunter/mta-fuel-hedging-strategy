@@ -1,15 +1,14 @@
 import { SECTIONS } from '../sections'
 
 // Station positions along the track (percent), grouped by era.
-const POS = [6, 21, 34, 49, 63, 76, 92]
+const POS = [5, 20, 34, 50, 66, 80, 94]
 const ERAS = [
-  { label: 'DATA', at: 6 },
-  { label: 'PAST', at: 27.5 },
-  { label: 'PRESENT', at: 49 },
-  { label: 'FUTURE', at: 69.5 },
-  { label: 'VERDICT', at: 92, verdict: true },
+  { label: 'DATA', at: 5 },
+  { label: 'PAST · HINDSIGHT', at: 27 },
+  { label: 'PRESENT', at: 50 },
+  { label: 'RISK-AWARE MODEL', at: 80, verdict: true },
 ]
-const TICKS = [13.5, 41.5, 56, 84]
+const TICKS = [12.5, 42, 58]
 const MODES = [
   { value: 'auto', label: 'Auto', icon: '◐' },
   { value: 'light', label: 'Light', icon: '☀' },

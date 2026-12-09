@@ -482,6 +482,215 @@ table.sheet tfoot td.ref { background: var(--card); }
 .click-hint { font-size: 11px; color: var(--muted); }
 .card-head .chips { flex-wrap: nowrap; flex-shrink: 0; }
 .card-head .chips button { white-space: nowrap; }
+
+/* ---------- Your model strip (05-07): same spot under the page title on all three ---------- */
+.model-strip { background: var(--card); border: 1.5px solid var(--illus); border-radius: 12px; padding: 9px 16px 6px; margin-bottom: 10px; }
+.ms-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.ms-head b { font-size: 14px; }
+.ms-pill { font-size: 11px; font-weight: 600; color: var(--illus); background: var(--tag-illus-bg); border-radius: 999px; padding: 2px 8px; }
+.ms-note { margin-left: auto; font-size: 11px; color: var(--faint); }
+.ms-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px 22px; }
+.ms-slider { min-width: 0; margin-bottom: 3px; }
+.ms-slider .row { display: flex; justify-content: space-between; font-size: 12px; align-items: baseline; gap: 6px; }
+.ms-slider input { width: 100%; margin: 2px 0 0; }
+.ms-slider.locked input { opacity: .5; cursor: not-allowed; }
+.ms-slider .ends { display: flex; justify-content: space-between; font-size: 10px; color: var(--faint); gap: 6px; }
+.ms-slider .new { font-style: normal; font-size: 9px; font-weight: 700; color: var(--illus); margin-left: 6px; }
+.ms-slider .lock { font-size: 9px; margin-left: 6px; color: var(--faint); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+.ms-slider .weights { margin: 5px 0 3px; height: 20px; }
+.ms-toggle { position: relative; display: block; width: 38px; height: 20px; border-radius: 999px; border: 0; background: var(--track); margin: 4px 0 2px; padding: 0; }
+.ms-toggle span { position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: left .15s; }
+.ms-toggle.on { background: var(--illus); }
+.ms-toggle.on span { left: 21px; }
+.ms-explain { margin: 0; font-size: 10.5px; color: var(--muted); line-height: 1.35; }
+.fut-list .fut { display: flex; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--grid); font-size: 12px; }
+.fut-list .fut .grow { flex: 1; min-width: 0; }
+.fut-list .fut .r { text-align: right; }
+.price-cells { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; }
+.price-cells div { background: var(--sub); border-radius: 8px; padding: 5px 0; text-align: center; font-size: 10.5px; color: var(--muted); }
+.price-cells b { display: block; font-size: 14px; color: var(--ink); }
+table.t tr.hl td { color: var(--illus); font-weight: 700; }
+.sens .big-num { font-size: 26px; }
+@media (prefers-reduced-motion: reduce) { .ms-toggle span, .track .rail-done { transition: none; } }
+/* denser tables and lists where three blocks share a page */
+.compact table.t td { padding: 3px 6px; }
+.compact table.t th { padding: 3px 6px; }
+.compact .card .sub { margin-bottom: 3px; }
+.fut-list.compact .fut { padding: 3px 0; }
+
+/* ===================================================================================
+   Responsive pass: every page fits the window with no page scroll from 1280x720 up.
+   Charts take what their card has left; tables and text take their natural height.
+   =================================================================================== */
+.head { gap: 16px; }
+.head-left { min-width: 0; flex: 1 1 auto; }
+.head > :not(.head-left) { flex: none; }
+.eyebrow { white-space: nowrap; }
+h1 { font-size: clamp(20px, 0.9vw + 11px, 26px); white-space: nowrap; }
+
+/* card header: title + controls on one row, subtitle full width underneath */
+.card-head { align-items: center; }
+.card-head h3 { display: flex; align-items: center; min-width: 0; }
+.card > .card-sub { margin: 2px 0 6px; }
+.sub-tip { display: none; }
+.grid.fill { grid-template-rows: minmax(0, 1fr); }
+.grid.natural { flex: none !important; }
+
+/* 03 Result: range presets as one dropdown row */
+.range { flex-wrap: nowrap; white-space: nowrap; }
+
+/* 02 Optimization: dense month picker (one column per month, year labels underneath) */
+.months.dense .mcol { min-width: 0; padding: 2px 0 3px; }
+.months.dense .mcol .bar { width: 66%; }
+.months.dense .mcol .axis { margin: 2px 0 3px; }
+.months.dense .mcol .mdot { width: 8px; height: 8px; border-width: 1.5px; margin-bottom: 0; }
+.months.dense .mcol.sel .mdot { width: 12px; height: 12px; margin: -2px 0 -2px; border-width: 2px; }
+.yr-span { font-size: 10px; color: var(--faint); text-align: center; border-left: 1px solid var(--line); padding-top: 1px; white-space: nowrap; }
+.picker-legend { flex-wrap: nowrap; white-space: nowrap; }
+table.sheet td:first-child { white-space: nowrap; }
+.selsheet { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 4px 8px; align-items: center; font-size: 12px; margin: 6px 0 2px; }
+.selsheet .role-l { font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.selsheet > div:not(.role-l) { display: flex; align-items: center; gap: 2px; white-space: nowrap; min-width: 0; }
+.selsheet .span2 { grid-column: span 2; }
+.selsheet b { margin-left: auto; padding: 3px 8px; border-radius: 2px; font: 600 12px 'JetBrains Mono', ui-monospace, monospace; border: 1.5px solid transparent; }
+
+/* 05-07 model strip: head on one line, notebook-locked settings as one line on shorter windows */
+.ms-head { white-space: nowrap; }
+.ms-head b { display: inline-flex; align-items: center; }
+.ms-locked { display: none; }
+.ms-locked .lock { font-size: 9px; color: var(--faint); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+.ms-locked b { color: var(--ink); }
+@media (max-width: 1700px) { .ms-note { display: none; } }
+@media (max-height: 1000px) {
+  .ms-locked-sliders { display: none; }
+  .ms-locked { display: flex; align-items: center; gap: 14px; font-size: 11px; color: var(--muted); white-space: nowrap; margin: 2px 0 1px; }
+  .model-strip { padding: 7px 14px 6px; }
+}
+
+/* tables that must show every row */
+table.t.tight { font-size: 11.5px; }
+table.t.tight th { padding: 3px 6px; }
+table.t.tight td { padding: 2px 6px; line-height: 1.3; }
+
+/* 07 Backtest: short facts instead of paragraphs */
+.facts { margin: 0; font-size: 12px; line-height: 1.35; }
+.facts dt { font-weight: 700; margin-top: 6px; }
+.facts dt:first-child { margin-top: 0; }
+.facts dt span { font-weight: 400; color: var(--faint); margin-left: 4px; font-size: 11px; }
+.facts dd { margin: 1px 0 0; color: var(--muted); }
+
+/* 01 Data: sources card */
+.sources { font-size: 11.5px; line-height: 1.4; color: var(--muted); display: flex; flex-direction: column; gap: 5px; }
+.sources b { color: var(--ink); }
+.sources .limits { font-size: 10.5px; color: var(--faint); }
+
+/* short windows (laptops at 720-820px tall): subtitles collapse into the title's ⓘ, tighter chrome */
+@media (max-height: 820px) {
+  .card > .card-sub, .fine-print { display: none; }
+  .sub-tip { display: inline-flex; }
+  .main { padding: 10px 18px; }
+  .main > .kpis, .main > .grid, .main > .banner, .main > .card, .main > .model-strip { margin-bottom: 8px; }
+  .grid, .kpis { gap: 8px; }
+  .head { margin-bottom: 8px; }
+  .head .bullet { width: 32px; height: 32px; font-size: 13px; }
+  .card { padding: 8px 12px; }
+  .card h3 { font-size: 13.5px; }
+  .kpi { padding: 6px 12px; }
+  .kpi .k-label { font-size: 11px; }
+  .kpi .k-value { font-size: 18px; }
+  .banner { padding: 5px 10px; font-size: 11.5px; }
+  .takeaway { padding: 6px 12px; font-size: 12px; line-height: 1.4; }
+  .legend { font-size: 11px; gap: 10px; }
+  .ms-slider .ends { display: none; }
+  .ms-head { margin-bottom: 2px; }
+  .sources { font-size: 11px; line-height: 1.35; gap: 3px; }
+}
+.facts { font-size: 11.5px; }
+.facts dt { margin-top: 4px; }
+@media (max-height: 820px) {
+  .sens .big-num { font-size: 20px; }
+  .sens .bar-track { margin: 4px 0 2px; }
+  .fut-list .fut .grow .sub { display: none; }
+  .fut-list .fut .r { display: flex; gap: 8px; align-items: baseline; }
+}
+@media (max-height: 1000px) {
+  table.t.tight td { padding: 1px 6px; line-height: 1.25; }
+  table.t.tight th { padding: 2px 6px; }
+}
+@media (max-height: 820px) {
+  table.t.tight { font-size: 11px; }
+  table.t.tight td { line-height: 1.2; }
+  .facts { font-size: 11px; line-height: 1.3; }
+  .facts dt { margin-top: 3px; }
+}
+.src-table { margin-bottom: 2px; }
+.src-table td.num, .src-table th.num { white-space: nowrap; }
+.src-table .src-note { font-size: 10px; color: var(--faint); }
+.src-table td:first-child { color: var(--muted); }
+.src-table th.num { text-transform: none; letter-spacing: 0; font-size: 10.5px; color: var(--ink); }
+@media (max-height: 820px) {
+  .src-table td, .src-table th { padding-top: 0; padding-bottom: 0; }
+  .sources { gap: 2px; }
+}
+@media (max-height: 820px) { .explore-top { flex-grow: 0.85 !important; } }
+/* model sheet: the whole header (titles + role row) sticks, so no row shows through above or between them */
+.sheet-scroll table.sheet thead { position: sticky; top: 0; z-index: 2; background: var(--card); }
+.sheet-scroll table.sheet thead th { position: static; }
+.sheet-scroll table.sheet tfoot { position: sticky; bottom: 0; z-index: 2; background: var(--card); }
+.sheet-scroll table.sheet tfoot td { position: static; }
+
+/* ===================================================================================
+   Dashboard filters on 01 Data and 03 Result (components/Filters.jsx).
+   The filter bar sits in the page header's right side, so it costs no page height.
+   =================================================================================== */
+.xf { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.xf-row { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.xf-hint { font-size: 10.5px; color: var(--faint); white-space: nowrap; }
+.xf-reset { font: inherit; font-size: 12px; border: 1px solid var(--line); background: var(--card); color: var(--faint); border-radius: 6px; padding: 3px 9px; cursor: default; }
+.xf-reset.live { color: var(--ink); border-color: var(--ink); font-weight: 600; cursor: pointer; }
+.xf-reset.live:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+.xf-chips { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+.xf-label { font-size: 11px; color: var(--muted); margin-right: 2px; }
+.xf-chip { display: inline-flex; align-items: center; gap: 5px; font: inherit; font-size: 11.5px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: 999px; padding: 2px 9px 2px 7px; cursor: pointer; white-space: nowrap; transition: opacity .12s, border-color .12s; }
+.xf-chip i { width: 9px; height: 9px; border-radius: 2px; background: var(--c); flex: none; }
+.xf-chip:hover { border-color: var(--c); }
+.xf-chip.on { border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); font-weight: 700; }
+.xf-chip.dim { opacity: .45; }
+/* clickable legend items (a series is a filter) */
+.legend .lg-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; color: inherit; background: none; border: 0; border-radius: 4px; padding: 0; margin: 0; cursor: pointer; }
+.legend .lg-btn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.legend .lg-btn.on { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.legend .dim { opacity: .4; }
+/* charts that take a drag (time range) or a click (filter) */
+.xf-plot .nsewdrag { cursor: crosshair !important; }
+/* tools on a card's title row: its own toggles, then the enlarge button */
+.card-tools { display: flex; align-items: center; gap: 6px; flex: none; }
+.expand { font: inherit; font-size: 14px; line-height: 1; width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--muted); cursor: pointer; padding: 0; }
+.expand:hover { color: var(--ink); border-color: var(--ink); }
+.card.expanded { box-shadow: 0 0 0 1px var(--line); }
+@media (max-height: 820px) {
+  .xf { gap: 3px; }
+  .xf-hint { display: none; }
+  .xf-chip { font-size: 11px; padding: 1px 8px 1px 6px; }
+  .xf-reset { padding: 2px 8px; font-size: 11.5px; }
+}
+.xf-plot { -webkit-user-select: none; user-select: none; }
+
+/* ⋯ "More options" menu on a view: Full screen / Spotlight */
+.more { position: relative; }
+.more-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 30; min-width: 170px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.18); padding: 4px; display: flex; flex-direction: column; }
+.more-menu button { font: inherit; font-size: 12.5px; text-align: left; white-space: pre; background: none; border: 0; color: var(--ink); padding: 7px 10px; border-radius: 6px; cursor: pointer; }
+.more-menu button:hover { background: var(--sub); }
+.expand.on { color: var(--ink); border-color: var(--ink); }
+/* Spotlight: the chosen view is raised; everything else on the page dims but stays readable and usable */
+.main.spotlighting .card:not(.spotlit), .main.spotlighting > .kpis, .main.spotlighting > .banner, .main.spotlighting > .takeaway {
+  opacity: .32; filter: grayscale(.5); transition: opacity .2s, filter .2s; }
+.main.spotlighting .card:not(.spotlit):hover { opacity: .6; }
+.card.spotlit { position: relative; z-index: 5; border-color: var(--ink); box-shadow: 0 14px 38px rgba(0,0,0,.22), 0 0 0 1px var(--ink); transform: translateY(-2px); transition: transform .2s, box-shadow .2s; }
+@media (prefers-reduced-motion: reduce) { .card.spotlit, .main.spotlighting .card { transition: none; transform: none; } }
+.win-pill { padding: 3px 9px; font-size: 12px; color: var(--ink); }
 /* Work-in-progress placeholder (preview build) */
 .wip-card { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;
   background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 32px; margin-bottom: 10px; }
