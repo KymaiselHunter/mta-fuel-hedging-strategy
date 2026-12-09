@@ -40,3 +40,9 @@ Pages 05 and 06 (and the purple line on 07) use placeholders until the scenario 
 backtest are built in the notebook; then the notebook adds those results to the payload and `placeholders.js` goes away.
 
 The navbar switch picks Auto (follows the system setting), Light or Dark; the choice is remembered in the browser.
+
+## Preview build (branch `preview/thiha-past`)
+
+This branch shows only the finished stations: 01 Data, 02 Optimization and 03 Result.
+04 Present, 05–06 Future, 07 Backtest and the hedging assistant show a "Currently working on this" card.
+Nothing was deleted: the switches live in `src/wip.js`. Set an entry to `false`, rebuild, and that page (or the assistant) comes back.

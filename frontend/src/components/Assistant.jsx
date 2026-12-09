@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { WIP, WIP_NOTES } from '../wip'
 import { SECTIONS } from '../sections'
 
 // Suggested questions per page. The assistant always knows which page is open
@@ -64,6 +65,19 @@ export default function Assistant({ section, context, history, setHistory }) {
     if (m.page !== lastPage) { items.push(<div key={`d${i}`} className="divider">{(() => { const sec = SECTIONS.find((x) => x.id === m.page); return `${sec.num} ${sec.name}` })()}</div>); lastPage = m.page }
     items.push(<div key={i} className={m.role === 'user' ? 'msg-user' : `msg-bot${m.offline ? ' offline' : ''}`}>{m.content}</div>)
   })
+
+  // Preview build: the assistant is switched off until it is ready (wip.js). The full panel below is kept.
+  if (WIP.assistant) return (
+    <aside className="chat" aria-label="Hedging assistant">
+      <div className="chat-head">
+        <div className="chat-title">
+          <span className="bullet yellow">AI</span>
+          <div><b>Hedging assistant</b><span>Coming soon</span></div>
+        </div>
+      </div>
+      <div className="wip-chat"><b>Currently working on this</b><br />{WIP_NOTES.assistant}</div>
+    </aside>
+  )
 
   return (
     <aside className="chat" aria-label="Hedging assistant">

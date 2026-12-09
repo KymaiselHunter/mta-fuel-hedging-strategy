@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { WIP } from '../wip'
 import Chart from '../components/Chart'
 import { Card, SectionHead, Takeaway, Tip } from '../components/ui'
 import { POLICY, SERIES, INK, GOOD } from '../theme'
@@ -165,7 +166,7 @@ export default function Optimization({ data, section, total, setContext, next, o
             <div>Solver ({pct(m.optimum_coverage)})<b>{usd(m.optimum, 3)}</b></div>
             <div>MTA actual ({pct(m.reported_coverage)})<b>{usd(m.reported, 3)} <span style={{ fontSize: 12, color: INK.muted, fontWeight: 500 }}>+{usd(m.reported - m.optimum, 3)}</span></b></div>
           </div>
-          <p className="sub" style={{ marginTop: 6, marginBottom: 0 }}>{paid ? `Spot was above the hedge price, so every hedged gallon saved money.` : `Spot was below the hedge price, so every hedged gallon cost extra.`} Ask the assistant why the answer is always an end point.</p>
+          <p className="sub" style={{ marginTop: 6, marginBottom: 0 }}>{paid ? `Spot was above the hedge price, so every hedged gallon saved money.` : `Spot was below the hedge price, so every hedged gallon cost extra.`}{WIP.assistant ? ' Cost is a straight line in coverage, so the cheapest answer is always an end point.' : ' Ask the assistant why the answer is always an end point.'}</p>
         </Card>
       </div>
 

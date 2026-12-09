@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { WIP } from '../wip'
 import Chart from '../components/Chart'
 import { Card, Chips, Legend, SectionHead, Takeaway } from '../components/ui'
 import { POLICY, INK, GOOD, BAD, HINDSIGHT_ORDER as ORDER } from '../theme'
@@ -62,7 +63,7 @@ export default function Result({ data, section, total, setContext, next, onNext 
   }
   useEffect(() => { setContext(pick ? questions[pick] : { label: range, suggest: questions.saved.suggest }) }, [pick, from, to])
   useEffect(() => () => setContext(null), [])
-  const pickProps = (id) => ({ onPick: () => setPick(pick === id ? null : id), picked: pick === id })
+  const pickProps = (id) => (WIP.assistant ? {} : { onPick: () => setPick(pick === id ? null : id), picked: pick === id }) // clicking a chart only matters when the assistant is on
 
   const sel = (v, set, lo, hi) => (
     <select value={v} onChange={(e) => set(+e.target.value)} aria-label={set === setFrom ? 'From month' : 'To month'}>
@@ -76,7 +77,7 @@ export default function Result({ data, section, total, setContext, next, onNext 
 
   return (
     <>
-      <SectionHead section={section} total={total} lede="What hedging cost or saved MTA, per gallon and in dollars. Click any chart for questions about it in the assistant."
+      <SectionHead section={section} total={total} lede={`What hedging cost or saved MTA, per gallon and in dollars.${WIP.assistant ? '' : ' Click any chart for questions about it in the assistant.'}`}
         tag={<span className="tag hind">Hindsight</span>}
         right={
           <div className="range">

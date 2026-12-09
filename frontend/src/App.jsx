@@ -11,6 +11,8 @@ import Exposure from './sections/Exposure'
 import Futures from './sections/Futures'
 import Risk from './sections/Risk'
 import Backtest from './sections/Backtest'
+import Wip from './components/Wip'
+import { WIP } from './wip'
 
 const VIEWS = { explore: Explore, optimization: Optimization, result: Result, exposure: Exposure, futures: Futures, risk: Risk, backtest: Backtest }
 const THEME_KEY = 'fh-theme'
@@ -54,7 +56,7 @@ export default function App() {
 
   const go = (i) => { setActive(i); setContext(null); window.location.hash = SECTIONS[i].id; window.scrollTo({ top: 0, behavior: 'smooth' }) }
   const section = SECTIONS[active]
-  const View = VIEWS[section.id]
+  const View = WIP[section.id] ? Wip : VIEWS[section.id] // preview build: unfinished stations show a placeholder (wip.js)
 
   return (
     <>
