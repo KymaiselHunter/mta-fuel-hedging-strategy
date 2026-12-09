@@ -1,57 +1,140 @@
 import { useEffect, useRef, useState } from 'react'
 import { SECTIONS } from '../sections'
+import { GuideBody } from '../guide'
+import { PAGE, qText, preparedAnswer } from '../questions'
 
-// Suggested questions per page. The assistant always knows which page is open
-// and keeps one conversation for the whole session.
-const SUGGEST = {
-  explore: ['What am I looking at on this page?', 'Why does March 2026 jump so much?', 'What does "coverage" mean?'],
-  optimization: ['What are the spot price and hedge price?', 'Why is every answer 0% or 100%?', 'Walk me through the cost formula'],
-  result: ['Why is the optimum always 0% or 100%?', 'Could MTA have actually saved $0.47/gal?', 'How does constant 50% compare?'],
-  market: ['What is a new hedge price?', 'How were bear and bull built?', 'Why is so much still open?'],
-  plan: ['Why not hedge 100%?', 'What does the regret dial do?', 'Explain CVaR simply'],
-  scenarios: ['What is a required budget?', 'Why does the plan stop short of full cover?', 'Which future hurts the plan most?'],
-  backtest: ['Why did it win in 2026?', 'Would it lose in a falling market?', 'Why can’t any rule reach perfect foresight?'],
-}
-
-const GREETING = {
-  explore: 'Ask about anything on this page. I can see which section you’re on and keep track as you move along the timeline.',
-  optimization: 'I can see which month you picked. Ask what any colored cell means, why Solver picked 0% or 100%, or how the cost formula works.',
-  result: 'This page shows what hedging cost or saved, per gallon and in dollars. Pick a range at the top, then click any chart and I’ll suggest questions about it.',
-  market: 'This is the starting point: what MTA already holds and what the market says. The model comes next, on Plan.',
-  plan: 'This is the decision: how much more of the next 12 months to hedge now. Ask why a month lands where it does, or what the regret dial does.',
-  scenarios: 'Each future on its own: what a bad year would need as a budget with your plan, and with the alternatives.',
-  backtest: 'The same rule replayed on every past month since January 2021, using only what MTA knew at the time. Perfect foresight is the ceiling.',
-}
+const SUMMARIZE = 'Summarize this dashboard'
 const PLACEHOLDER = {
   explore: 'Ask about the data…', optimization: 'Ask about this month…', result: 'Ask about the result…', market: 'Ask about the market today…',
   plan: 'Ask about the plan…', scenarios: 'Ask about the scenarios…', backtest: 'Ask about the backtest…',
 }
 
-export default function Assistant({ section, context, history, setHistory }) {
+// Messages from the assistant "arrive": a typing indicator first, then the message fades in.
+// Reduced motion: a short static "typing…" line and no fade.
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const TYPE_MS = { guide: 1300, answer: 900 }
+let nextId = Date.now() // ids stay unique across reloads of this tab
+
+// Pages whose "About this dashboard" message was already posted in this browser tab (kept with the chat itself,
+// so a reload keeps both and a new tab starts fresh).
+const SEEN_KEY = 'fh-guide-seen'
+const readSeen = () => { try { return JSON.parse(sessionStorage.getItem(SEEN_KEY)) || [] } catch { return [] } }
+
+export default function Assistant({ section, data, context, history, setHistory, slotRef }) {
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const bodyRef = useRef(null)
+  // Can the assistant reach Claude (an API key or `ant auth login` on the computer running the notebook)?
+  // null = still checking. Without it, suggested questions get prepared answers and typing is off.
+  const [ai, setAi] = useState(null)
+  const [pasted, setPasted] = useState(false) // the working key was pasted here (not from the computer's own setup)
+  useEffect(() => {
+    fetch('/api/status').then((r) => r.json()).then((s) => { setAi(!!s.ai); setPasted(!!s.pasted_key) }).catch(() => setAi(false))
+  }, [])
 
-  useEffect(() => { bodyRef.current?.scrollTo(0, bodyRef.current.scrollHeight) }, [history, busy, section.id])
+  // API key box: a password field. The key goes only to the local notebook server (127.0.0.1), which keeps it in
+  // memory for this run. The browser never stores it and the server never sends it back.
+  const [keyOpen, setKeyOpen] = useState(false)
+  const [keyMsg, setKeyMsg] = useState('')
+  const keyRef = useRef(null)
+  async function sendKey(e) {
+    e.preventDefault()
+    const key = keyRef.current?.value.trim()
+    if (!key) return
+    setKeyMsg('Checking…')
+    try {
+      const res = await fetch('/api/key', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key }) })
+      const s = await res.json()
+      setAi(!!s.ai); setPasted(!!s.pasted_key)
+      if (res.ok) { setKeyOpen(false); setKeyMsg('') } else setKeyMsg(s.error || 'That key was not accepted.')
+    } catch { setKeyMsg('The app server is not reachable.') }
+    if (keyRef.current) keyRef.current.value = '' // never kept in the page
+  }
+  async function clearKey() {
+    try { const s = await (await fetch('/api/key', { method: 'DELETE' })).json(); setAi(!!s.ai); setPasted(false) } catch { /* server gone */ }
+  }
+
+  // Add messages to the chat; the assistant's ones show "typing" first and are revealed after a moment.
+  const [revealed, setRevealed] = useState(0) // bumps on each reveal, so the scroll follows
+  function post(...msgs) {
+    const out = msgs.map((m) => (m.role === 'user' ? m : { ...m, id: nextId++, typing: true }))
+    setHistory((h) => [...h, ...out])
+    out.filter((m) => m.typing).forEach((m) => {
+      setTimeout(() => {
+        setHistory((h) => h.map((x) => (x.id === m.id ? { ...x, typing: false } : x)))
+        setRevealed((n) => n + 1)
+      }, reduced() ? 350 : TYPE_MS[m.role === 'guide' ? 'guide' : 'answer'])
+    })
+  }
+
+  // First visit to a page: post its explanation once. Later visits offer "Summarize this dashboard" instead.
+  useEffect(() => {
+    if (!data) return
+    const seen = readSeen()
+    if (seen.includes(section.id)) return
+    sessionStorage.setItem(SEEN_KEY, JSON.stringify([...seen, section.id]))
+    post({ role: 'guide', page: section.id })
+  }, [section.id, !!data])
+
+  // Follow the conversation; a newly posted page explanation is scrolled to its top so it reads from the start.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const body = bodyRef.current
+      if (!body) return
+      // (While it is still typing, follow the dots at the bottom instead.)
+      const last = history.at(-1)
+      const guide = last?.role === 'guide' && !last.typing && [...body.querySelectorAll('.msg-guide')].at(-1)
+      if (guide) body.scrollTo(0, body.scrollTop + guide.getBoundingClientRect().top - body.getBoundingClientRect().top - 34)
+      else body.scrollTo(0, body.scrollHeight)
+    })
+    return () => cancelAnimationFrame(id)
+  }, [history.length, busy, section.id, !!data, revealed])
 
   const earlier = history.filter((m) => m.role === 'user' && m.page !== section.id).length
+  // The page's takeaway is drawn in its latest explanation that has arrived (not one still typing).
+  const lastGuide = history.findLastIndex((m) => m.role === 'guide' && m.page === section.id && !m.typing)
+  const lastAnyGuide = history.findLastIndex((m) => m.role === 'guide' && m.page === section.id)
+  const guideIsLast = lastAnyGuide >= 0 && lastAnyGuide === history.length - 1
 
-  async function ask(q) {
-    const question = q.trim()
-    if (!question || busy) return
+  // One question at a time: the chat is locked while a reply is being typed or fetched.
+  const pending = busy || history.some((m) => m.typing)
+
+  function summarize() {
+    post({ role: 'user', content: SUMMARIZE, page: section.id }, { role: 'guide', page: section.id })
+  }
+
+  async function ask(item) {
+    const question = qText(item).trim()
+    if (!question || pending) return
+    if (question === SUMMARIZE) return summarize()
     const next = [...history, { role: 'user', content: question, page: section.id }]
+    // No API key: suggested questions get the prepared answer (questions.js), built from this run's numbers.
+    const prepared = () => {
+      const a = preparedAnswer(item, data)
+      return { role: 'assistant', page: section.id, prepared: true,
+        content: a || 'There is no prepared answer for that one. Add an API key below to ask your own questions.' }
+    }
+    if (!ai) { post(next.at(-1), prepared()); return }
     setHistory(next)
     setText('')
     setBusy(true)
+    // A fast reply still shows the "thinking" dots for a moment, so the answer visibly arrives.
+    const started = Date.now()
+    const beat = () => new Promise((r) => setTimeout(r, Math.max(0, (reduced() ? 350 : TYPE_MS.answer) - (Date.now() - started))))
     try {
       const res = await fetch('/api/chat', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ page: section.id, context: context?.label || '', messages: next.filter((m) => !m.offline).map(({ role, content }) => ({ role, content })) }),
+        body: JSON.stringify({ page: section.id, context: context?.label || '', messages: next.filter((m) => !m.offline && m.role !== 'guide').map(({ role, content }) => ({ role, content })) }),
       })
-      const data = await res.json()
-      setHistory([...next, { role: 'assistant', content: data.reply, page: section.id, offline: !!data.offline }])
+      const reply = await res.json()
+      await beat()
+      if (reply.ai === false) setAi(false)
+      // The key stopped working mid-session: fall back to the prepared answer when there is one.
+      setHistory((h) => [...h, reply.offline && preparedAnswer(item, data) ? prepared() : { role: 'assistant', content: reply.reply, page: section.id, offline: !!reply.offline }])
     } catch {
-      setHistory([...next, { role: 'assistant', content: 'The app server is not reachable. Rerun the notebook\'s dashboard cell.', page: section.id, offline: true }])
+      await beat()
+      setHistory((h) => [...h, preparedAnswer(item, data) ? prepared()
+        : { role: 'assistant', content: 'The app server is not reachable. Rerun the notebook\'s dashboard cell.', page: section.id, offline: true }])
     } finally {
       setBusy(false)
     }
@@ -61,34 +144,63 @@ export default function Assistant({ section, context, history, setHistory }) {
   const items = []
   let lastPage = null
   history.forEach((m, i) => {
-    if (m.page !== lastPage) { items.push(<div key={`d${i}`} className="divider">{(() => { const sec = SECTIONS.find((x) => x.id === m.page); return `${sec.num} ${sec.name}` })()}</div>); lastPage = m.page }
-    items.push(<div key={i} className={m.role === 'user' ? 'msg-user' : `msg-bot${m.offline ? ' offline' : ''}`}>{m.content}</div>)
+    const sec = SECTIONS.find((x) => x.id === m.page)
+    if (!sec) return
+    if (m.page !== lastPage) { items.push(<div key={`d${i}`} className="divider">{`${sec.num} ${sec.name}`}</div>); lastPage = m.page }
+    if (m.typing) {
+      items.push(<div key={i} className="msg-typing" aria-label="The assistant is typing"><span /><span /><span /><em>Typing</em></div>)
+    } else if (m.role === 'guide') {
+      items.push(
+        <div key={i} className="msg-guide">
+          <div className="g-title"><span className="bullet ink">{sec.num}</span>About this dashboard · {sec.name}</div>
+          <GuideBody page={m.page} data={data} slotRef={i === lastGuide ? slotRef : null} />
+        </div>)
+    } else {
+      items.push(<div key={i} className={m.role === 'user' ? 'msg-user' : `msg-bot${m.offline ? ' offline' : ''}${m.prepared ? ' prepared' : ''}`}>
+        {m.prepared && <span className="prep-tag">Prepared answer</span>}{m.content}</div>)
+    }
   })
+
+  const sugs = [...(guideIsLast ? [] : [SUMMARIZE]), ...(context?.suggest || PAGE[section.id])]
 
   return (
     <aside className="chat" aria-label="Hedging assistant">
       <div className="chat-head">
         <div className="chat-title">
           <span className="bullet yellow">AI</span>
-          <div><b>Hedging assistant</b><span>Follows you through every section</span></div>
+          <div><b>Hedging assistant</b><span>Explains each dashboard and answers questions</span></div>
         </div>
         <div className="ctx"><span className="bullet ink">{section.num}</span>Viewing: {section.title}{context?.label ? ` · ${context.label}` : ''}</div>
       </div>
       <div className="chat-body" ref={bodyRef}>
         {earlier > 0 && <div className="typing">Earlier this session: {earlier} question{earlier > 1 ? 's' : ''} on other pages. The assistant remembers them.</div>}
-        {!items.length && <div className="msg-bot">{GREETING[section.id]}</div>}
         {items}
-        {busy && <div className="typing">Thinking…</div>}
+        {busy && <div className="msg-typing" aria-label="The assistant is thinking"><span /><span /><span /><em>Thinking</em></div>}
         <div className="sugs">
-          {(context?.suggest || SUGGEST[section.id]).map((s) => <button key={s} className="chip" onClick={() => ask(s)}>{s}</button>)}
+          {sugs.map((s) => <button key={qText(s)} className={`chip${s === SUMMARIZE ? ' sum' : ''}`} disabled={pending} onClick={() => ask(s)}>{qText(s)}</button>)}
         </div>
       </div>
-      <div className="chat-foot">
+      <div className={`chat-foot${ai === false ? ' no-ai' : ''}`}>
         <form className="input" onSubmit={(e) => { e.preventDefault(); ask(text) }}>
-          <input value={text} onChange={(e) => setText(e.target.value)} placeholder={PLACEHOLDER[section.id]} />
-          <button className="send" disabled={busy || !text.trim()} aria-label="Send">↑</button>
+          {/* Grows with the question (up to ~5 lines, then scrolls). Enter sends, Shift+Enter starts a new line. */}
+          <textarea rows={1} value={text} disabled={ai === false} aria-label="Ask the assistant"
+            placeholder={ai === false ? 'No API key: custom questions off' : PLACEHOLDER[section.id]}
+            onChange={(e) => { setText(e.target.value); e.target.style.height = 'auto'; e.target.style.height = `${e.target.scrollHeight}px` }}
+            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!pending) { ask(text); e.target.style.height = 'auto' } } }} />
+          <button className="send" disabled={pending || !ai || !text.trim()} aria-label="Send">↑</button>
         </form>
-        <div className="disclaimer">Uses only numbers from this notebook run.</div>
+        {keyOpen ? (
+          <form className="key-form" onSubmit={sendKey}>
+            <input ref={keyRef} type="password" autoComplete="off" spellCheck={false} aria-label="Anthropic API key" placeholder="Paste an Anthropic API key" autoFocus />
+            <button className="key-use">Use key</button>
+            <button type="button" className="key-cancel" onClick={() => { setKeyOpen(false); setKeyMsg('') }} aria-label="Cancel">✕</button>
+            <div className="key-note">{keyMsg || 'Sent only to the notebook running on this computer and kept in its memory until it stops. Never saved or shown again.'}</div>
+          </form>
+        ) : (
+          <div className="disclaimer">{ai === false
+            ? <>No API key: the suggested questions still answer, from prepared text built from this notebook run. <button className="link" onClick={() => setKeyOpen(true)}>Add API key</button></>
+            : <>Uses only numbers from this notebook run.{pasted && <> Using the key pasted here. <button className="link" onClick={clearKey}>Remove key</button></>}</>}</div>
+        )}
       </div>
     </aside>
   )

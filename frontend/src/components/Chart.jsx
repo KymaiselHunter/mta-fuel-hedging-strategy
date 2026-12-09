@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import createPlotlyComponent from 'react-plotly.js/factory'
 import Plotly from 'plotly.js-basic-dist-min'
 import { INK } from '../theme'
@@ -27,7 +27,19 @@ export function useHeightScale() {
 //   Plotly's relayout event to the page, which applies the range to every view; double-click zooms all back out.
 // `onSelect`: clicking a mark hands the Plotly point to the page (to select a policy / month group).
 // `locked`: no zoom at all (category bar charts), so a click only selects.
-export default function Chart({ data, layout = {}, height: designHeight = 300, fill = false, min = 120, onRange, onSelect, locked }) {
+// `onClear`: a click on the chart's empty space (no mark under it, not a drag) clears the page's selection.
+export default function Chart({ data, layout = {}, height: designHeight = 300, fill = false, min = 120, onRange, onSelect, onClear, locked }) {
+  // Plotly reports a click on a mark (plotly_click) during mouseup, before the browser's click event,
+  // so a click event without a mark first means empty space. A drag (zoom) moves the mouse and is ignored.
+  const hit = useRef(false), down = useRef(null)
+  const emptyClick = onClear ? {
+    onMouseDown: (e) => { hit.current = false; down.current = [e.clientX, e.clientY] },
+    onClick: (e) => {
+      const d = down.current, moved = d && Math.hypot(e.clientX - d[0], e.clientY - d[1]) > 4
+      if (!hit.current && !moved && e.target.closest?.('.nsewdrag')) onClear()
+      hit.current = false
+    },
+  } : {}
   const scaled = Math.round(designHeight * useHeightScale())
   const linked = onRange ? { dragmode: 'zoom' } : locked ? { dragmode: false } : {}
   const lockX = locked ? { fixedrange: true } : {}
@@ -51,12 +63,13 @@ export default function Chart({ data, layout = {}, height: designHeight = 300, f
   const plot = (
     <Plot data={data} layout={{ ...base, ...rest }} config={{ displayModeBar: false, responsive: true, doubleClick: onRange ? 'autosize' : 'reset+autosize' }}
       onRelayout={onRange} onDoubleClick={onRange ? () => onRange({ 'xaxis.autorange': true }) : undefined}
-      onClick={onSelect ? (ev) => ev?.points?.[0] && onSelect(ev.points[0], ev.event) : undefined}
+      onClick={onSelect || onClear ? (ev) => { hit.current = true; if (onSelect && ev?.points?.[0]) onSelect(ev.points[0], ev.event) } : undefined}
       className={onRange || onSelect ? 'xf-plot' : undefined}
       useResizeHandler style={{ width: '100%', height: fill ? '100%' : scaled }} />
   )
   // The minimum height also shrinks with the window, so short windows don't push cards past their row.
-  return fill ? <div className="chart-fill" style={{ minHeight: `min(${min}px, ${(min / 9).toFixed(1)}vh)` }}>{plot}</div> : plot
+  return fill ? <div className="chart-fill" style={{ minHeight: `min(${min}px, ${(min / 9).toFixed(1)}vh)` }} {...emptyClick}>{plot}</div>
+    : onClear ? <div style={{ display: 'contents' }} {...emptyClick}>{plot}</div> : plot
 }
 
 // Date axes: Plotly picks the tick spacing from the chart's width (so labels never collide) and

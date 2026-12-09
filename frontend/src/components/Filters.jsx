@@ -160,5 +160,22 @@ export function FilterBar({ keys, range, children, active, onReset, hint }) {
   )
 }
 
+// Clicking a view picks it for the assistant, which then offers questions about that view.
+// Clicking anywhere off the views (page background, header), Esc, or a second click on the picked view's
+// title row un-picks it. Clicks in the assistant, the filter bar and the ⋯ menu keep the pick.
+export function useViewPick() {
+  const [pick, setPick] = useState(null)
+  useEffect(() => {
+    if (!pick) return
+    const off = (e) => { if (!e.target.closest?.('.card, .chat, .xf, .more-menu, .nav')) setPick(null) }
+    const esc = (e) => { if (e.key === 'Escape') setPick(null) }
+    document.addEventListener('click', off)
+    window.addEventListener('keydown', esc)
+    return () => { document.removeEventListener('click', off); window.removeEventListener('keydown', esc) }
+  }, [pick])
+  const props = (id) => ({ onPick: (e) => setPick(pick === id && e?.target?.closest?.('.card-head') ? null : id), picked: pick === id })
+  return { pick, props, clear: () => setPick(null) }
+}
+
 // Opacity for a highlighted / dimmed mark.
 export const DIM = 0.22

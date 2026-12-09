@@ -41,10 +41,15 @@ export default function Optimization({ data, section, total, setContext, next, o
   // Tell the assistant which month is open; the explanations that used to sit on the page live there now.
   useEffect(() => {
     const flip = months.find((x) => x.optimum_coverage !== m.optimum_coverage)
+    // Month questions carry their prepared answer (shown when the assistant has no API key).
+    const why = (x) => (x.spot > x.hedge
+      ? `spot (${usd(x.spot)}) was above MTA’s hedge price (${usd(x.hedge)}), so every hedged gallon saved ${usd(x.spot - x.hedge)} and the cheapest choice is the upper bound, ${pct(x.optimum_coverage)}`
+      : `spot (${usd(x.spot)}) was at or below MTA’s hedge price (${usd(x.hedge)}), so every hedged gallon cost ${usd(x.hedge - x.spot)} extra and the cheapest choice is the lower bound, ${pct(x.optimum_coverage)}`)
     setContext({ label: name, suggest: [
-      `Why is ${name} ${pct(m.optimum_coverage)}?`,
+      { q: `Why is ${name} ${pct(m.optimum_coverage)}?`, a: `In ${name} ${why(m)}. Cost per gallon is a straight line in coverage, so the answer is always one of the bounds.` },
       'What are the spot price and hedge price?',
-      flip ? `Why ${pct(m.optimum_coverage)} here but ${pct(flip.optimum_coverage)} in ${monthLong(flip.month)}?` : 'Why is every answer 0% or 100%?',
+      flip ? { q: `Why ${pct(m.optimum_coverage)} here but ${pct(flip.optimum_coverage)} in ${monthLong(flip.month)}?`,
+        a: `In ${name} ${why(m)}. In ${monthLong(flip.month)} ${why(flip)}. Only the sign of spot minus hedge price decides it.` } : 'Why is every answer 0% or 100%?',
     ] })
   }, [sel])
   useEffect(() => () => setContext(null), [])

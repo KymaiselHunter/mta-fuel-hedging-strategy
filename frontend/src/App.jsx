@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Nav from './components/Nav'
 import Assistant from './components/Assistant'
 import { SECTIONS } from './sections'
@@ -12,10 +12,12 @@ import Plan from './sections/Plan'
 import Scenarios from './sections/Scenarios'
 import Backtest from './sections/Backtest'
 import ModelStrip from './components/ModelStrip'
+import { GuideSlot } from './components/ui'
 import { defaultModel } from './riskModel'
 
 const VIEWS = { explore: Explore, optimization: Optimization, result: Result, market: Market, plan: Plan, scenarios: Scenarios, backtest: Backtest }
 const THEME_KEY = 'fh-theme'
+const CHAT_KEY = 'fh-chat' // the conversation survives a reload of this tab (sessionStorage), not a new tab
 
 // Auto follows the operating system; Light and Dark override it (remembered in this browser).
 function useTheme() {
@@ -38,7 +40,13 @@ export default function App() {
   const [payload, setPayload] = useState(null)
   const [error, setError] = useState(null)
   const [active, setActive] = useState(() => Math.max(0, SECTIONS.findIndex((s) => `#${s.id}` === window.location.hash)))
-  const [history, setHistory] = useState([])
+  const [history, setHistory] = useState(() => {
+    // A reload in the middle of a typing indicator shows that message straight away.
+    try { return (JSON.parse(sessionStorage.getItem(CHAT_KEY)) || []).map((m) => (m.typing ? { ...m, typing: false } : m)) } catch { return [] }
+  })
+  useEffect(() => { sessionStorage.setItem(CHAT_KEY, JSON.stringify(history)) }, [history])
+  // Where the open page draws its live takeaway: inside its latest "About this dashboard" message in the chat.
+  const [guideSlot, setGuideSlot] = useState(null)
   const [context, setContext] = useState(null) // e.g. the month picked on 02, shown to the assistant
   const [theme, mode, setTheme] = useTheme()
   // Risk-aware model settings, shared by 05 Plan, 06 Scenarios and 07 Backtest.
@@ -58,22 +66,31 @@ export default function App() {
 
   const go = (i) => { setActive(i); setContext(null); window.location.hash = SECTIONS[i].id; window.scrollTo({ top: 0, behavior: 'smooth' }) }
   const section = SECTIONS[active]
+  // The story runs left to right: a page slides in from the right going forward and from the left going back
+  // (styles.css; prefers-reduced-motion switches instantly). Between Plan, Scenarios and Backtest the
+  // "Your model" strip stays still, so the shared model reads as the same thing on all three.
+  const prev = useRef(active)
+  const [move, setMove] = useState({ dir: '', keepStrip: false })
+  if (prev.current !== active) {
+    setMove({ dir: active > prev.current ? 'fwd' : 'back', keepStrip: !!(SECTIONS[prev.current].model && section.model) })
+    prev.current = active
+  }
   const View = VIEWS[section.id]
 
   return (
     <>
       <Nav active={active} onGo={go} latestReport={payload ? monthLong(payload.meta.latest_report) : '…'} theme={theme} onTheme={setTheme} />
       <div className="shell">
-        <main className="main">
+        <main key={section.id} className={`main${move.dir ? ` slide-${move.dir}` : ''}${move.keepStrip ? ' keep-strip' : ''}`}>
           {error && <div className="loading">{error}</div>}
           {!error && !payload && <div className="loading">Loading the notebook's results…</div>}
           {payload && (
-            <View data={payload} section={section} total={SECTIONS.length} setContext={setContext} model={model}
+            <GuideSlot.Provider value={guideSlot}><View data={payload} section={section} total={SECTIONS.length} setContext={setContext} model={model}
               strip={section.model && model ? <ModelStrip rm={payload.risk_model} model={model} setModel={setModel} /> : null}
-              next={SECTIONS[active + 1]?.name} onNext={() => go(active + 1)} onRestart={() => go(0)} />
+              next={SECTIONS[active + 1]?.name} onNext={() => go(active + 1)} onRestart={() => go(0)} /></GuideSlot.Provider>
           )}
         </main>
-        <Assistant section={section} context={section.model && model ? { ...(context || {}), label: [context?.label, `dial ${model.dial.toFixed(2)} · regret ${model.regret.toFixed(2)}${model.band ? ' · band on' : ''}`].filter(Boolean).join(' · ') } : context} history={history} setHistory={setHistory} />
+        <Assistant section={section} context={section.model && model ? { ...(context || {}), label: [context?.label, `dial ${model.dial.toFixed(2)} · regret ${model.regret.toFixed(2)}${model.band ? ' · band on' : ''}`].filter(Boolean).join(' · ') } : context} history={history} setHistory={setHistory} data={payload} slotRef={setGuideSlot} />
       </div>
     </>
   )

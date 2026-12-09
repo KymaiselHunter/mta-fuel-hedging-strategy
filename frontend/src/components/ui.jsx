@@ -1,4 +1,8 @@
-import { useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
+
+// The open page's "About this dashboard" message in the assistant provides a slot; the page's takeaway is drawn there.
+export const GuideSlot = createContext(null)
 
 export function Kpi({ label, value, foot, color, highlight }) {
   return (
@@ -78,11 +82,18 @@ export function Chips({ options, value, onChange }) {
   )
 }
 
+// The page's takeaway follows its filters. It lives in the assistant's "About this dashboard" message for the page;
+// only when the assistant is hidden (narrow windows) does it fall back to a bar under the page.
 export function Takeaway({ children, next, onNext, label }) {
+  const slot = useContext(GuideSlot)
+  const btn = (next || label) && <button className="next" onClick={onNext}>{label || `Next: ${next} →`}</button>
+  if (slot) return createPortal(<><div className="g-take-text">{children}</div>{btn}</>, slot)
+  // While the chat is showing, the takeaway waits for the page's explanation to arrive there (no flash of the bar).
+  if (window.matchMedia('(min-width: 1081px)').matches) return null
   return (
     <div className="takeaway">
       <div>{children}</div>
-      {(next || label) && <button className="next" onClick={onNext}>{label || `Next: ${next} →`}</button>}
+      {btn}
     </div>
   )
 }

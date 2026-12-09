@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import Chart from '../components/Chart'
 import { Card, Chips, Legend, SectionHead, Takeaway } from '../components/ui'
-import { FilterBar, SelectChips, useMonthRange, useSelection, useViewModes, DIM } from '../components/Filters'
+import { FilterBar, SelectChips, useMonthRange, useSelection, useViewModes, useViewPick, DIM } from '../components/Filters'
 import { POLICY, INK, BAD, HINDSIGHT_ORDER as ORDER } from '../theme'
 import { usd, pct, monthLabel, toDate } from '../format'
+import { VIEW } from '../questions'
 
 // 03 · Result: what the hindsight optimization (02) is worth next to the simple rules, per gallon and in dollars.
 // All per-gallon values are notebook values. Dollars = estimated gallons (hedged ÷ reported coverage) × cost per gallon.
@@ -27,7 +28,7 @@ export default function Result({ data, section, total, setContext, next, onNext 
   const [unit, setUnit] = useState('usd')
   const [costUnit, setCostUnit] = useState('usd')
   const [covUnit, setCovUnit] = useState('pct')
-  const [pick, setPick] = useState(null)
+  const { pick, props: pickProps, clear: clearPick } = useViewPick()
   const modes = useViewModes() // full screen / spotlight (the ⋯ menu on each view)
   const focus = modes.focus
 
@@ -64,21 +65,14 @@ export default function Result({ data, section, total, setContext, next, onNext 
   // Coverage view: MTA vs perfect foresight by default; with a policy filter, the selected policies.
   const covPolicies = pol.active ? ORDER.filter((k) => pol.sel.includes(k)) : ['reported', 'optimum']
   const filtersOn = !time.isAll || pol.active
-  const resetAll = () => { time.reset(); pol.clear(); modes.clear() }
+  const resetAll = () => { time.reset(); pol.clear(); modes.clear(); clearPick() }
 
-  // What the assistant offers for each chart once it is clicked.
+  // What the assistant offers for each chart once it is clicked (questions.js VIEW.result); with no view
+  // picked, the page's own questions. The label tells the assistant the range and policies shown.
   const scope = [range, polLabel].filter(Boolean).join(' · ')
-  const questions = {
-    avg: { label: `Average cost per gallon · ${scope}`, suggest: ['Why is perfect foresight so much cheaper per gallon?', 'Why are MTA actual and constant 50% so close?', 'What does the cost per gallon include?'] },
-    total: { label: `Total fuel cost · ${scope}`, suggest: [`How are the dollars for ${range} estimated?`, 'Where do the gallon numbers come from?', 'Is this MTA’s whole fuel bill?'] },
-    saved: { label: `Saved vs not hedging · ${scope}`, suggest: [saved('reported') < 0 ? `Why did MTA’s hedging cost money in ${range}?` : `How did MTA’s hedging save money in ${range}?`, 'Was hedging a mistake if it cost money?', 'Could MTA ever capture the perfect-foresight saving?'] },
-    monthly: { label: `Monthly fuel cost · ${scope}`, suggest: ['Which month cost MTA the most?', 'Why did costs rise in 2026?', 'In which months did hedging pay off?'] },
-    hedged: { label: `How much was hedged each month · ${scope}`, suggest: ['Why does MTA hedge about half its fuel every month?', 'Why does perfect foresight hedge all or nothing?', 'How much does MTA buy in each monthly report?'] },
-  }
-  useEffect(() => { setContext(pick ? questions[pick] : { label: scope, suggest: questions.saved.suggest }) }, [pick, from, to, polLabel])
+  const viewName = { avg: 'Average cost per gallon', total: 'Total fuel cost', saved: 'Saved vs not hedging', monthly: 'Monthly fuel cost', hedged: 'How much was hedged each month' }
+  useEffect(() => { setContext(pick ? { label: `${viewName[pick]} · ${scope}`, suggest: VIEW.result[pick] } : { label: scope }) }, [pick, from, to, polLabel])
   useEffect(() => () => setContext(null), [])
-  // Clicking a view picks it for the assistant (a second click on the title row un-picks it).
-  const pickProps = (id) => ({ onPick: (e) => setPick(pick === id && e?.target?.closest?.('.card-head') ? null : id), picked: pick === id })
   const expandProps = (id) => modes.props(id)
 
   const barLayout = (max, min = 0, money = true) => ({
@@ -94,7 +88,7 @@ export default function Result({ data, section, total, setContext, next, onNext 
       sub={costUnit === 'gal' ? `Each month counts equally · ${range}` : `${(gallons / 1e6).toFixed(1)}M estimated gallons × cost per gallon · ${range}`}
       right={<span onClick={(e) => e.stopPropagation()}><Chips value={costUnit} onChange={setCostUnit} options={[{ value: 'usd', label: '$ total' }, { value: 'gal', label: '$ / gal' }]} /></span>}
       {...pickProps(costUnit === 'gal' ? 'avg' : 'total')} {...expandProps('cost')}>
-      <Chart fill locked min={110} onSelect={pickBar(ORDER)} data={[{
+      <Chart fill locked min={110} onSelect={pickBar(ORDER)} onClear={pol.clear} data={[{
         x: ORDER.map((k) => BARX[k]), y: ORDER.map((k) => (costUnit === 'gal' ? avg[k] : dollars[k])), type: 'bar',
         marker: { color: ORDER.map((k) => POLICY[k].color), opacity: ORDER.map(dimmed) },
         text: ORDER.map((k) => (costUnit === 'gal' ? usd(avg[k], 3) : musd(dollars[k]))), textposition: 'outside', cliponaxis: false,
@@ -104,7 +98,7 @@ export default function Result({ data, section, total, setContext, next, onNext 
   )
   const savedCard = (
     <Card key="saved" title="Saved vs not hedging" sub="Above zero: cheaper than buying all fuel at market price. Red below zero: cost more." {...pickProps('saved')} {...expandProps('saved')}>
-      <Chart fill locked min={110} onSelect={pickBar(HEDGED)} data={[{
+      <Chart fill locked min={110} onSelect={pickBar(HEDGED)} onClear={pol.clear} data={[{
         x: HEDGED.map((k) => BARX[k]), y: HEDGED.map(saved), type: 'bar',
         marker: { color: HEDGED.map((k) => (saved(k) >= 0 ? POLICY[k].color : BAD)), opacity: HEDGED.map(dimmed) },
         text: HEDGED.map((k) => `${saved(k) >= 0 ? 'saved' : 'cost'} ${musd(Math.abs(saved(k)))}`), textposition: 'outside', cliponaxis: false,
@@ -125,7 +119,7 @@ export default function Result({ data, section, total, setContext, next, onNext 
       {...pickProps('hedged')} {...expandProps('hedged')}>
       <Legend items={[...covPolicies.map((k) => ({ ...legendItem(k, { box: true }), label: covName[k] })),
         ...(covUnit === 'gal' ? [{ label: 'All fuel used (est.)', color: INK.muted, dash: true }] : [])]} />
-      <Chart fill min={100} onRange={time.onRelayout} onSelect={(pt) => covPolicies[pt.curveNumber] && pol.toggle(covPolicies[pt.curveNumber])} data={[
+      <Chart fill min={100} onRange={time.onRelayout} onSelect={(pt) => covPolicies[pt.curveNumber] && pol.toggle(covPolicies[pt.curveNumber])} onClear={pol.clear} data={[
         ...covPolicies.map((k) => ({
           x, y: months.map((m) => (covUnit === 'pct' ? COVERAGE[k](m) : COVERAGE[k](m) * m.gallons)),
           customdata: months.map((m) => [COVERAGE[k](m) / windowReports, (COVERAGE[k](m) / windowReports) * m.gallons, boughtWhen(m.month)]),
@@ -143,7 +137,7 @@ export default function Result({ data, section, total, setContext, next, onNext 
       right={<span onClick={(e) => e.stopPropagation()}><Chips value={unit} onChange={setUnit} options={[{ value: 'usd', label: '$ total' }, { value: 'gal', label: '$ / gal' }]} /></span>}
       {...pickProps('monthly')} {...expandProps('monthly')}>
       <Legend items={ORDER.map((k) => legendItem(k, { dash: !!POLICY[k].dash }))} />
-      <Chart fill min={100} onRange={time.onRelayout} data={shown.map((k) => ({
+      <Chart fill min={100} onRange={time.onRelayout} onClear={pol.clear} data={shown.map((k) => ({
         x, y: months.map((m) => (unit === 'usd' ? m.gallons * m[k] : m[k])), name: SHORT[k], type: 'scatter', mode: 'lines+markers', marker: { size: months.length > 36 ? 4 : 6 },
         line: { color: POLICY[k].color, width: 2, dash: POLICY[k].dash }, hovertemplate: unit === 'usd' ? '%{y:$.3s}' : '%{y:$.3f}/gal',
       }))} layout={{ yaxis: unit === 'usd' ? { tickprefix: '$', tickformat: '~s' } : { tickprefix: '$', tickformat: '.2f' } }} />

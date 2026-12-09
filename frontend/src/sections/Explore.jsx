@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react'
 import Chart from '../components/Chart'
-import { Card, Chips, Kpi, Legend, SectionHead, Takeaway, Tip } from '../components/ui'
-import { FilterBar, SelectChips, useMonthRange, useSelection, useViewModes, DIM } from '../components/Filters'
+import { Card, Chips, Kpi, Legend, SectionHead, Takeaway } from '../components/ui'
+import { FilterBar, SelectChips, useMonthRange, useSelection, useViewModes, useViewPick, DIM } from '../components/Filters'
 import { SERIES, POLICY, GOOD, BAD, INK, rgba } from '../theme'
 import { usd, pct, monthLabel, monthLong, toDate } from '../format'
+import { VIEW } from '../questions'
 
 // 01 · Data. Dashboard filters (see components/Filters): one month range for every view and KPI (drag across a
 // monthly chart, or the dropdowns), and a "hedging helped / cost" month selection that every monthly view highlights.
-export default function Explore({ data, section, total, next, onNext }) {
-  const { kpis: kpisAll, fred_history, source_rows } = data.explore
+export default function Explore({ data, section, total, setContext, next, onNext }) {
+  const { kpis: kpisAll, fred_history } = data.explore
   const allMonths = data.explore.months
   const keys = allMonths.map((m) => m.month)
   const time = useMonthRange(keys, { outside: true }) // the 20-year chart can pick a window before/after the hedge data
@@ -30,8 +31,15 @@ export default function Explore({ data, section, total, next, onNext }) {
   const kind = (m) => (m.hedge < m.spot ? 'helped' : 'cost')
   const lit = months.map((m) => (outcome.has(kind(m)) ? 1 : DIM))
   const filtersOn = !time.isAll || outcome.active
-  const resetAll = () => { time.reset(); outcome.clear(); modes.clear() }
-  const expandProps = (id, o) => modes.props(id, o)
+  // Clicking a view picks it for the assistant, which then offers questions about it (questions.js VIEW.explore),
+  // the same as on 03 Result. The label tells the assistant the months and outcome filter shown.
+  const { pick, props: pickOnly, clear: clearPick } = useViewPick()
+  const resetAll = () => { time.reset(); outcome.clear(); modes.clear(); clearPick() }
+  const expandProps = (id, o) => ({ ...modes.props(id, o), ...pickOnly(id) })
+  const viewName = { price: 'Hedge price vs spot', help: 'When did hedging help?', cov: 'Hedge coverage', fred: 'NY Harbor diesel, 20 years' }
+  const scope = [time.label, outcome.active ? `hedging ${outcome.sel.join(' + ')} months` : ''].filter(Boolean).join(' · ')
+  useEffect(() => { setContext(pick ? { label: `${viewName[pick]} · ${scope}`, suggest: VIEW.explore[pick] } : { label: scope }) }, [pick, scope])
+  useEffect(() => () => setContext(null), [])
   const none = months.length === 0 // a window with no hedge data (before Jan 2021 or after the last month)
   // Every monthly view uses the page's window, so they all line up (empty where there is no data).
   const xWin = time.xrange ? { range: time.xrange, autorange: false, type: 'date' } : {}
@@ -70,10 +78,6 @@ export default function Explore({ data, section, total, next, onNext }) {
   const byYear = months.reduce((acc, m) => { const y = m.month.slice(0, 4); (acc[y] ||= []).push(m.spot - m.hedge); return acc }, {})
   const bigYears = Object.keys(byYear).filter((y) => byYear[y].reduce((s, v) => s + v, 0) / byYear[y].length > 2 * maxCost)
   const listYears = (ys) => (ys.length > 1 ? `${ys.slice(0, -1).join(', ')} and ${ys.at(-1)}` : ys[0])
-  const src = data.explore.sources
-  const o = src?.older_reports, d = src?.open_data
-  const span = (a, b) => (a === b ? monthLabel(a) : `${monthLabel(a)}–${monthLabel(b)}`)
-  const n = (v) => v.toLocaleString()
 
   const priceTraces = view === 'prices' ? [
     { x, y: months.map((m) => m.spot), name: 'NY Harbor spot', type: 'scatter', mode: 'lines+markers', line: { color: SERIES.spot, width: 2 }, marker: { size: 6 }, hovertemplate: '%{y:$.2f}' },
@@ -95,12 +99,12 @@ export default function Explore({ data, section, total, next, onNext }) {
   const priceCard = (
     <Card key="price" title="MTA hedge price vs. NY Harbor diesel spot"
       sub={`USD per gallon · ${months.length} evaluated fuel months · hover a month for exact values`}
-      right={<Chips value={view} onChange={setView} options={[{ value: 'prices', label: 'Prices' }, { value: 'spread', label: 'Spread (spot − hedge)' }]} />}
+      right={<span onClick={(e) => e.stopPropagation()}><Chips value={view} onChange={setView} options={[{ value: 'prices', label: 'Prices' }, { value: 'spread', label: 'Spread (spot − hedge)' }]} /></span>}
       {...expandProps('price')}>
       {view === 'prices'
         ? <Legend items={[{ label: 'NY Harbor ULSD spot (FRED)', color: SERIES.spot }, { label: 'MTA avg hedge price', color: SERIES.hedge }, { label: 'Budget price', color: SERIES.budget, dash: true }]} />
         : <Legend items={[outcomeLegend('helped', 'Hedge cheaper than spot (helped)', GOOD), outcomeLegend('cost', 'Hedge dearer than spot (cost)', BAD)]} />}
-      <Chart fill min={150} data={priceTraces} onRange={time.onRelayout} onSelect={view === 'spread' ? pickMonth : undefined} layout={{
+      <Chart fill min={150} data={priceTraces} onRange={time.onRelayout} onSelect={view === 'spread' ? pickMonth : undefined} onClear={outcome.clear} layout={{
         xaxis: xWin, yaxis: { tickprefix: '$', tickformat: '.2f' },
         shapes: view === 'prices' ? bands : [],
         annotations: none ? [noData] : view === 'prices' ? [{ x: toDate(peak.month), y: peak.spot, text: `Peak ${usd(peak.spot)}`, showarrow: true, arrowhead: 0, ax: -40, ay: -10, font: { size: 11, color: INK.text } }] : [],
@@ -111,7 +115,7 @@ export default function Explore({ data, section, total, next, onNext }) {
     <Card key="help" title="When did hedging help?" sub="Bar = share of fuel MTA had locked in. Green: locked price below market, so hedging saved money. Red: it cost money. Click green or red to highlight those months everywhere."
       {...expandProps('help')}>
       <Legend items={[outcomeLegend('helped', `Hedging saved money · ${mo(kpis.months_hedge_helped)}`, GOOD), outcomeLegend('cost', `Hedging cost money · ${mo(kpis.months_hedge_cost)}`, BAD)]} />
-      <Chart fill min={90} onRange={time.onRelayout} onSelect={pickMonth} data={[{
+      <Chart fill min={90} onRange={time.onRelayout} onSelect={pickMonth} onClear={outcome.clear} data={[{
         x, y: months.map((m) => m.coverage), type: 'bar', name: 'MTA coverage', marker: { color: helped.map((h) => (h ? GOOD : BAD)), opacity: lit },
         customdata: months.map((m) => [m.hedge, m.spot, hind[m.month] ? hind[m.month].gallons * (hind[m.month].unhedged - hind[m.month].reported) : null]),
         hovertemplate: 'MTA locked in %{y:.0%}<br>Locked price %{customdata[0]:$.2f} vs market %{customdata[1]:$.2f}<br>Saved vs not hedging: %{customdata[2]:$.3s}<extra></extra>',
@@ -127,10 +131,10 @@ export default function Explore({ data, section, total, next, onNext }) {
     <Card key="cov" title={covView === 'final' ? 'Hedge coverage' : 'What MTA bought each month'} sub={covView === 'final'
         ? 'Share of each month’s fuel hedged, as of the last report before the month'
         : `Gallons added in each monthly report. Usually ~${pct(steadyShare, 1)} of each of the next 11 or so months’ fuel.`}
-      right={<Chips value={covView} onChange={setCovView} options={[{ value: 'final', label: 'Final' }, { value: 'buys', label: 'Bought' }]} />}
+      right={<span onClick={(e) => e.stopPropagation()}><Chips value={covView} onChange={setCovView} options={[{ value: 'final', label: 'Final' }, { value: 'buys', label: 'Bought' }]} /></span>}
       {...expandProps('cov')}>
       {covView === 'final' ? (
-        <Chart fill min={100} onRange={time.onRelayout} onSelect={pickMonth}
+        <Chart fill min={100} onRange={time.onRelayout} onSelect={pickMonth} onClear={outcome.clear}
           data={[{ x, y: months.map((m) => m.coverage), type: 'bar', marker: { color: POLICY.reported.color, opacity: lit }, hovertemplate: '%{y:.0%} hedged<extra></extra>', name: 'Coverage' }]}
           layout={{ hovermode: 'closest', xaxis: { nticks: 4, ...xWin }, yaxis: { tickformat: '.0%', range: [0, 1] }, shapes: [{ type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 0.5, y1: 0.5, line: { color: INK.muted, dash: 'dash', width: 1 } }],
             annotations: [{ xref: 'paper', x: 1, y: 0.5, text: '50% target', showarrow: false, yshift: 9, xanchor: 'right', font: { size: 10 } }, ...(none ? [{ ...noData, y: 0.25 }] : [])] }} />
@@ -152,41 +156,11 @@ export default function Explore({ data, section, total, next, onNext }) {
     ...(spanMonths <= 30 ? { tickformat: '%b ’%y' } : {}) }
   const fredCard = (
     <Card key="fred" title="NY Harbor diesel, 20 years" sub={`FRED MDFUELNYH · ${monthLong(fred_history[0].month)} – ${monthLong(fred_history.at(-1).month)} · yellow: months with MTA hedge data`}
-      right={<Chips value={time.isAll ? range : ''} onChange={(v) => { setRange(v); time.reset() }} options={[{ value: '1y', label: '1Y' }, { value: '5y', label: '5Y' }, { value: 'all', label: 'All' }]} />}
+      right={<span onClick={(e) => e.stopPropagation()}><Chips value={time.isAll ? range : ''} onChange={(v) => { setRange(v); time.reset() }} options={[{ value: '1y', label: '1Y' }, { value: '5y', label: '5Y' }, { value: 'all', label: 'All' }]} /></span>}
       {...expandProps('fred')}>
       <Chart fill min={100} onRange={time.onRelayout} data={[{ x: (time.isAll ? hist : fred_history).map((h) => toDate(h.month)), y: (time.isAll ? hist : fred_history).map((h) => h.spot), type: 'scatter', mode: 'lines', line: { color: SERIES.spot, width: 1.5 }, hovertemplate: '%{y:$.2f}<extra></extra>', name: 'Spot' }]}
         layout={{ xaxis: fredRange, yaxis: { tickprefix: '$' }, shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: `${prevMonth(keys[0])}-16`, x1: `${keys.at(-1)}-15`, y0: 0, y1: 1, fillcolor: INK.highlight, line: { width: 0 }, layer: 'below' }],
           annotations: [{ x: toDate(keys[0]), yref: 'paper', y: 1, text: 'Hedge data', showarrow: false, xanchor: 'left', yanchor: 'top', xshift: 2, font: { size: 10, color: INK.muted } }] }} />
-    </Card>
-  )
-  const sourcesCard = (
-    <Card key="src" title="Data and limitations" sub="Every count is computed by the notebook from the data it loaded." {...expandProps('src', { expand: false })}>
-      {/* All counts come from the payload (explore.sources); nothing is typed in here. Hover ⓘ for missing report months. */}
-      {src ? (
-        <div className="sources">
-          {/* Sources side by side: one column per hedge-position source, one row per fact */}
-          <table className="t tight src-table">
-            <thead><tr><th></th><th className="num">MTA monthly reports</th><th className="num">Open data (dips-jfpb)</th></tr></thead>
-            <tbody>
-              <tr><td>Reports · rows</td><td className="num">{o.reports} · {n(o.rows)}</td><td className="num">{d.reports} · {n(d.rows)}</td></tr>
-              <tr><td>Report months</td><td className="num">{span(o.report_first, o.report_last)}</td><td className="num">{span(d.report_first, d.report_last)}</td></tr>
-              <tr><td>Fuel months</td><td className="num">{span(o.fuel_first, o.fuel_last)}</td><td className="num">{span(d.fuel_first, d.fuel_last)}</td></tr>
-              <tr><td>Exact · rounded<Tip text="Excel reports give exact values; PDF reports and the open data are rounded to the printed digits." /></td><td className="num">{o.exact_reports} Excel · {o.rounded_reports} PDF</td><td className="num">all rounded</td></tr>
-              <tr><td>Missing months</td>
-                <td className="num">{o.missing_report_months}<Tip text={`${o.files} report files downloaded${o.replaced_by_open_data.length ? `; ${o.replaced_by_open_data.map(monthLabel).join(' and ')} use the open data instead` : ''}. ${o.missing_report_months ? `No report on MTA’s site for ${o.missing_reports.map(monthLabel).join(', ')}. ` : ''}${o.flagged_rows} rows flagged as MTA price errors are kept but not used.`} /></td>
-                <td className="num">{d.missing_report_months}{d.missing_report_months > 0 && <Tip text={`No report for ${d.missing_reports.map(monthLabel).join(', ')}. ${n(d.raw_rows)} raw rows before duplicates and conflicts.`} />}</td></tr>
-            </tbody>
-          </table>
-          <div>→ <b>{src.combined.evaluated_months} evaluated fuel months</b> ({span(src.combined.first_month, src.combined.last_month)}) · {src.combined.open_positions} open positions<Tip text="Limits: positions are report snapshots, not trades; each month uses the latest report before it; costs are $/gal proxies, not invoices." /></div>
-          <div><b>FRED</b> {src.fred.months} months of diesel prices ({span(src.fred.first, src.fred.last)}) · <b>Operations</b> {n(src.operations.rows)} rows</div>
-        </div>
-      ) : (
-        <div className="sources">
-          <div><b>MTA Fuel Hedging</b> · {source_rows.hedge_original} snapshot rows ({source_rows.hedge_distinct} distinct) → {meta.evaluated_months} evaluated months</div>
-          <div><b>FRED MDFUELNYH</b> · {source_rows.fred_months} monthly NY Harbor ULSD prices</div>
-          <div><b>MTA Statement of Operations</b> · {n(source_rows.operations)} rows</div>
-        </div>
-      )}
     </Card>
   )
   const cards = { price: priceCard, help: helpCard, cov: covCard, fred: fredCard }
@@ -213,8 +187,10 @@ export default function Explore({ data, section, total, next, onNext }) {
         <div className="grid fill">{cards[focus]}</div>
       ) : (
         <>
-          <div className="grid fill explore-top" style={{ flexGrow: 1.1, gridTemplateColumns: 'minmax(0,1.3fr) minmax(0,1fr)' }}>{priceCard}{helpCard}</div>
-          <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr)' }}>{covCard}{fredCard}{sourcesCard}</div>
+          {/* Read top-left to bottom-right, most important first: the main comparison (hedge price vs spot) is the
+              biggest view, top left; the 20-year diesel history is background context, smallest, bottom right. */}
+          <div className="grid fill explore-top" style={{ flexGrow: 1.45, gridTemplateColumns: 'minmax(0,1.45fr) minmax(0,1fr)' }}>{priceCard}{helpCard}</div>
+          <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.45fr) minmax(0,1fr)' }}>{covCard}{fredCard}</div>
         </>
       )}
       <Takeaway next={next} onNext={onNext}>
