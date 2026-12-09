@@ -45,11 +45,11 @@ export default function Backtest({ data, section, total, onRestart, model, strip
         <Kpi label="MTA reported" value={`${usd(avg.reported, 3)}/gal`} foot="what actually happened" color={POLICY.constant_50.color} />
         <Kpi label="Unhedged" value={`${usd(avg.unhedged, 3)}/gal`} foot="spot every month" color={POLICY.unhedged.color} />
         <Kpi label="Perfect foresight" value={`${usd(avg.optimum, 3)}/gal`} foot="Part 2 ceiling · not reachable" color={POLICY.optimum.color} />
-        <Kpi label="Months beating MTA" value={`${bt.beating_mta} of ${months.length}`} foot={earlyGap > 0 ? 'paid a little more in 2025, won in the 2026 spike' : 'ahead of MTA before and during the spike'} />
+        <Kpi label="Months beating MTA" value={`${bt.beating_mta} of ${months.length}`} foot={earlyGap > 0 ? 'paid a little more before 2026, won in the 2026 spike' : 'ahead of MTA before and during the 2026 spike'} />
       </div>
 
       <div className="grid fill" style={{ gridTemplateColumns: '2.2fr 1fr' }}>
-        <Card title="Cost per gallon, replayed month by month" sub="Each month decided about 12 months ahead (the Mar 2025 report for months up to Mar 2026) with only what MTA knew then">
+        <Card title="Cost per gallon, replayed month by month" sub="Each month decided at the MTA report about 12 months ahead (the earliest report for early 2021 months) with only what MTA knew then">
           <Legend items={lines.map(([, l, c, d]) => ({ label: l, color: c, dash: d === 'dash' }))} />
           <Chart fill min={110} data={lines.map(([k, l, c, d]) => ({ x, y: series[k], type: 'scatter', mode: 'lines', name: l, line: { color: c, width: k === 'risk' ? 3 : 2, dash: d },
             ...(k === 'risk' ? { customdata: bt.coverage, hovertemplate: '%{y:$.3f} · coverage %{customdata:.0%}' } : { hovertemplate: '%{y:$.3f}' }) }))}
@@ -57,12 +57,12 @@ export default function Backtest({ data, section, total, onRestart, model, strip
         </Card>
         <Card title="What the replay shows" sub="At your settings · the bear–bull band is not used in the replay">
           <div className="scroll" style={{ fontSize: 12.5, lineHeight: 1.45 }}>
-            <p style={{ margin: '0 0 10px' }}><b>Before the spike ({monthLabel(early[0][0].month)}–{monthLabel(early.at(-1)[0].month)})</b><br />
-              <span className="sub">{earlyGap > 0 ? `Paid ${usd(earlyGap, 3)}/gal more than MTA on average: extra hedges near $2.30–$2.50 while spot stayed low.` : `Paid ${usd(-earlyGap, 3)}/gal less than MTA on average.`}</span></p>
+            <p style={{ margin: '0 0 10px' }}><b>Before the 2026 spike ({monthLabel(early[0][0].month)}–{monthLabel(early.at(-1)[0].month)})</b><br />
+              <span className="sub">{earlyGap > 0 ? `Paid ${usd(earlyGap, 3)}/gal more than MTA on average: extra hedges cost more than spot in the calm months.` : `Paid ${usd(-earlyGap, 3)}/gal less than MTA on average.`}</span></p>
             <p style={{ margin: '0 0 10px' }}><b>2026 spike ({monthLabel(spike[0][0].month)}–{monthLabel(spike.at(-1)[0].month)})</b><br />
               <span className="sub">Coverage was {pct(Math.min(...spikeCov))}–{pct(Math.max(...spikeCov))}, so spike months cost {usd(Math.min(...spike.map(([, i]) => bt.cost[i])))}–{usd(Math.max(...spike.map(([, i]) => bt.cost[i])))} against {usd(Math.min(...spike.map(([m]) => m.cost_reported)))}–{usd(Math.max(...spike.map(([m]) => m.cost_reported)))} for MTA.</span></p>
             <p style={{ margin: '0 0 10px' }}><b>Best dial in this window</b><br />
-              <span className="sub">At regret {model.regret.toFixed(2)}, dial {best.dial.toFixed(2)} does best ({usd(best.avg, 3)}/gal), mostly because of the 2026 spike. One cycle is not proof.</span></p>
+              <span className="sub">At regret {model.regret.toFixed(2)}, dial {best.dial.toFixed(2)} does best ({usd(best.avg, 3)}/gal), mostly because of the 2022 and 2026 price spikes. Two spikes are not proof.</span></p>
             <p style={{ margin: 0, color: POLICY.risk.color }}><b>Your settings apply here too</b><br /><span className="sub">Move the risk or regret dial above and this replay switches to that precomputed run.</span></p>
           </div>
         </Card>
@@ -85,7 +85,7 @@ export default function Backtest({ data, section, total, onRestart, model, strip
             </table>
           </div>
         </Card>
-        <Card title="Same rule over 2008–2026" sub="No hedge prices before 2025, so a new hedge is priced at spot 12 months earlier · notebook settings">
+        <Card title="Same rule over 2008–2026" sub="No hedge prices before Dec 2020, so a new hedge is priced at spot 12 months earlier · notebook settings">
           <div className="scroll">
             <table className="t">
               <thead><tr><th>Rule</th><th className="num">Avg</th><th className="num">Spread (SD)</th><th className="num">Worst</th><th className="num">Coverage</th></tr></thead>
@@ -99,7 +99,7 @@ export default function Backtest({ data, section, total, onRestart, model, strip
       </div>
 
       <Takeaway label="Back to the start ↺" onNext={onRestart}>
-        <b>Takeaway.</b> Replayed without hindsight, the rule averages {usd(bt.avg)}/gal against MTA’s {usd(avg.reported)} and beats MTA in {bt.beating_mta} of {months.length} months with {pct(bt.avg_coverage)} average coverage. Perfect foresight ({usd(avg.optimum)}) stays out of reach, and one price spike is not proof.
+        <b>Takeaway.</b> Replayed without hindsight, the rule averages {usd(bt.avg)}/gal against MTA’s {usd(avg.reported)} and beats MTA in {bt.beating_mta} of {months.length} months with {pct(bt.avg_coverage)} average coverage. Perfect foresight ({usd(avg.optimum)}) stays out of reach, and two price spikes are not proof.
       </Takeaway>
     </>
   )

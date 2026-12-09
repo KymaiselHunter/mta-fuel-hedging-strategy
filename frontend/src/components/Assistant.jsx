@@ -20,7 +20,7 @@ const GREETING = {
   market: 'This is the starting point: what MTA already holds and what the market says. The model comes next, on Plan.',
   plan: 'This is the decision: how much more of the next 12 months to hedge now. Ask why a month lands where it does, or what the regret dial does.',
   scenarios: 'Each future on its own: what a bad year would need as a budget with your plan, and with the alternatives.',
-  backtest: 'The same rule replayed on 19 past months, using only what MTA knew at the time. Perfect foresight is the ceiling.',
+  backtest: 'The same rule replayed on every past month since January 2021, using only what MTA knew at the time. Perfect foresight is the ceiling.',
 }
 const PLACEHOLDER = {
   explore: 'Ask about the data…', optimization: 'Ask about this month…', result: 'Ask about the result…', market: 'Ask about the market today…',
