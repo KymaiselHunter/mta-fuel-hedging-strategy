@@ -7,24 +7,24 @@ const SUGGEST = {
   explore: ['What am I looking at on this page?', 'Why does March 2026 jump so much?', 'What does "coverage" mean?'],
   optimization: ['What are the spot price and hedge price?', 'Why is every answer 0% or 100%?', 'Walk me through the cost formula'],
   result: ['Why is the optimum always 0% or 100%?', 'Could MTA have actually saved $0.47/gal?', 'How does constant 50% compare?'],
-  exposure: ['How exposed is MTA for 2027?', 'Can the model change these positions?', 'Why does coverage fall after 2027?'],
-  futures: ['What is a futures curve?', 'Why these four scenarios?', 'Why do we need a risk-aware model?'],
-  risk: ['Explain CVaR simply', 'What does λ do?', 'Why add hedges for summer months?'],
-  backtest: ['Why can’t any rule reach 100%?', 'Which month hurt the risk-aware rule most?', 'What does the real model change?'],
+  market: ['What is a new hedge price?', 'How were bear and bull built?', 'Why is so much still open?'],
+  plan: ['Why not hedge 100%?', 'What does the regret dial do?', 'Explain CVaR simply'],
+  scenarios: ['What is a required budget?', 'Why does the plan stop short of full cover?', 'Which future hurts the plan most?'],
+  backtest: ['Why did it win in 2026?', 'Would it lose in a falling market?', 'Why can’t any rule reach perfect foresight?'],
 }
 
 const GREETING = {
   explore: 'Ask about anything on this page. I can see which section you’re on and keep track as you move along the timeline.',
   optimization: 'I can see which month you picked. Ask what any colored cell means, why Solver picked 0% or 100%, or how the cost formula works.',
   result: 'This page shows what hedging cost or saved, per gallon and in dollars. Pick a range at the top, then click any chart and I’ll suggest questions about it.',
-  exposure: 'This is what MTA already holds as of the latest report. Ask how exposed FY 2027 is, or why coverage falls off after 2027.',
-  futures: 'These are four possible paths for diesel in FY 2027. Ask what a futures curve is, or why these scenarios were chosen.',
-  risk: 'This is the decision: how many more FY 2027 gallons to hedge, and in which months. Ask what λ does, or why summer gets more.',
-  backtest: 'This page replays a rule month by month without future prices. Ask what it saw each month, or why it can’t beat perfect foresight.',
+  market: 'This is the starting point: what MTA already holds and what the market says. The model comes next, on Plan.',
+  plan: 'This is the decision: how much more of the next 12 months to hedge now. Ask why a month lands where it does, or what the regret dial does.',
+  scenarios: 'Each future on its own: what a bad year would need as a budget with your plan, and with the alternatives.',
+  backtest: 'The same rule replayed on 19 past months, using only what MTA knew at the time. Perfect foresight is the ceiling.',
 }
 const PLACEHOLDER = {
-  explore: 'Ask about the data…', optimization: 'Ask about this month…', result: 'Ask about the result…', exposure: 'Ask about current exposure…',
-  futures: 'Ask about possible futures…', risk: 'Ask about risk-aware hedging…', backtest: 'Ask about the backtest…',
+  explore: 'Ask about the data…', optimization: 'Ask about this month…', result: 'Ask about the result…', market: 'Ask about the market today…',
+  plan: 'Ask about the plan…', scenarios: 'Ask about the scenarios…', backtest: 'Ask about the backtest…',
 }
 
 export default function Assistant({ section, context, history, setHistory }) {
@@ -88,7 +88,7 @@ export default function Assistant({ section, context, history, setHistory }) {
           <input value={text} onChange={(e) => setText(e.target.value)} placeholder={PLACEHOLDER[section.id]} />
           <button className="send" disabled={busy || !text.trim()} aria-label="Send">↑</button>
         </form>
-        <div className="disclaimer">Uses only numbers from this notebook run. Sections 05–07 are partly illustrative until the scenario model and backtest are built.</div>
+        <div className="disclaimer">Uses only numbers from this notebook run.</div>
       </div>
     </aside>
   )

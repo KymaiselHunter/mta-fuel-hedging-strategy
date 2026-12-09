@@ -482,3 +482,33 @@ table.sheet tfoot td.ref { background: var(--card); }
 .click-hint { font-size: 11px; color: var(--muted); }
 .card-head .chips { flex-wrap: nowrap; flex-shrink: 0; }
 .card-head .chips button { white-space: nowrap; }
+
+/* ---------- Your model strip (05-07): same spot under the page title on all three ---------- */
+.model-strip { background: var(--card); border: 1.5px solid var(--illus); border-radius: 12px; padding: 9px 16px 6px; margin-bottom: 10px; }
+.ms-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.ms-head b { font-size: 14px; }
+.ms-pill { font-size: 11px; font-weight: 600; color: var(--illus); background: var(--tag-illus-bg); border-radius: 999px; padding: 2px 8px; }
+.ms-note { margin-left: auto; font-size: 11px; color: var(--faint); }
+.ms-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px 22px; }
+.ms-slider { min-width: 0; margin-bottom: 3px; }
+.ms-slider .row { display: flex; justify-content: space-between; font-size: 12px; align-items: baseline; gap: 6px; }
+.ms-slider input { width: 100%; margin: 2px 0 0; }
+.ms-slider.locked input { opacity: .5; cursor: not-allowed; }
+.ms-slider .ends { display: flex; justify-content: space-between; font-size: 10px; color: var(--faint); gap: 6px; }
+.ms-slider .new { font-style: normal; font-size: 9px; font-weight: 700; color: var(--illus); margin-left: 6px; }
+.ms-slider .lock { font-size: 9px; margin-left: 6px; color: var(--faint); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+.ms-slider .weights { margin: 5px 0 3px; height: 20px; }
+.ms-toggle { position: relative; display: block; width: 38px; height: 20px; border-radius: 999px; border: 0; background: var(--track); margin: 4px 0 2px; padding: 0; }
+.ms-toggle span { position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: left .15s; }
+.ms-toggle.on { background: var(--illus); }
+.ms-toggle.on span { left: 21px; }
+.ms-explain { margin: 0; font-size: 10.5px; color: var(--muted); line-height: 1.35; }
+.fut-list .fut { display: flex; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--grid); font-size: 12px; }
+.fut-list .fut .grow { flex: 1; min-width: 0; }
+.fut-list .fut .r { text-align: right; }
+.price-cells { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; }
+.price-cells div { background: var(--sub); border-radius: 8px; padding: 5px 0; text-align: center; font-size: 10.5px; color: var(--muted); }
+.price-cells b { display: block; font-size: 14px; color: var(--ink); }
+table.t tr.hl td { color: var(--illus); font-weight: 700; }
+.sens .big-num { font-size: 26px; }
+@media (prefers-reduced-motion: reduce) { .ms-toggle span, .track .rail-done { transition: none; } }

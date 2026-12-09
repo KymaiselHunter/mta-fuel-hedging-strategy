@@ -7,12 +7,14 @@ import { applyTheme } from './theme'
 import Explore from './sections/Explore'
 import Optimization from './sections/Optimization'
 import Result from './sections/Result'
-import Exposure from './sections/Exposure'
-import Futures from './sections/Futures'
-import Risk from './sections/Risk'
+import Market from './sections/Market'
+import Plan from './sections/Plan'
+import Scenarios from './sections/Scenarios'
 import Backtest from './sections/Backtest'
+import ModelStrip from './components/ModelStrip'
+import { defaultModel } from './riskModel'
 
-const VIEWS = { explore: Explore, optimization: Optimization, result: Result, exposure: Exposure, futures: Futures, risk: Risk, backtest: Backtest }
+const VIEWS = { explore: Explore, optimization: Optimization, result: Result, market: Market, plan: Plan, scenarios: Scenarios, backtest: Backtest }
 const THEME_KEY = 'fh-theme'
 
 // Auto follows the operating system; Light and Dark override it (remembered in this browser).
@@ -39,10 +41,12 @@ export default function App() {
   const [history, setHistory] = useState([])
   const [context, setContext] = useState(null) // e.g. the month picked on 02, shown to the assistant
   const [theme, mode, setTheme] = useTheme()
+  // Risk-aware model settings, shared by 05 Plan, 06 Scenarios and 07 Backtest.
+  const [model, setModel] = useState(null)
 
   useEffect(() => {
     fetch('/api/payload').then((r) => { if (!r.ok) throw new Error(r.status); return r.json() })
-      .then(setPayload).catch(() => setError('Could not load results. Run the notebook (Run All) and open the link it prints.'))
+      .then((p) => { setPayload(p); if (p.risk_model) setModel(defaultModel(p.risk_model)) }).catch(() => setError('Could not load results. Run the notebook (Run All) and open the link it prints.'))
   }, [])
 
   // Follow the address bar too (back/forward, or a typed #section).
@@ -64,11 +68,12 @@ export default function App() {
           {error && <div className="loading">{error}</div>}
           {!error && !payload && <div className="loading">Loading the notebook's results…</div>}
           {payload && (
-            <View data={payload} section={section} total={SECTIONS.length} setContext={setContext}
+            <View data={payload} section={section} total={SECTIONS.length} setContext={setContext} model={model}
+              strip={section.model && model ? <ModelStrip rm={payload.risk_model} model={model} setModel={setModel} /> : null}
               next={SECTIONS[active + 1]?.name} onNext={() => go(active + 1)} onRestart={() => go(0)} />
           )}
         </main>
-        <Assistant section={section} context={context} history={history} setHistory={setHistory} />
+        <Assistant section={section} context={section.model && model ? { ...(context || {}), label: [context?.label, `dial ${model.dial.toFixed(2)} · regret ${model.regret.toFixed(2)}${model.band ? ' · band on' : ''}`].filter(Boolean).join(' · ') } : context} history={history} setHistory={setHistory} />
       </div>
     </>
   )
