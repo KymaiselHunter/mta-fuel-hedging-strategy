@@ -1,0 +1,967 @@
+doc_id,source_url,file_type,meeting_label,report_month,as_of_date,fuel_month,gallons_hedged,pct_hedged,avg_hedge_price,forecast_price,forecast_header,forecast_basis,precision,label_note,month_label_inferred
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2020-12-01,2620591.0,52.85391101458744,1.9182130004262394,1.84,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2021-01-01,2662196.0,48.29533676886324,1.9043743562081834,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2021-02-01,2703685.0,49.999982088730036,1.8663197223419148,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2021-03-01,2851182.0,49.99999202674228,1.8125257073732928,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2021-04-01,2763744.0,49.99999483216377,1.7377233197068906,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2021-05-01,2995075.0,49.999999794923475,1.6811907261754715,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2021-06-01,2852867.0,49.99998751577046,1.6354549433604861,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2021-07-01,3141480.0,49.99998712197842,1.592913284280021,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2021-08-01,3009763.0,49.99999234019116,1.5693553400051767,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2021-09-01,2854250.0,49.99999872142007,1.5272203732679337,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2021-10-01,2854323.0,49.999999709279244,1.4844072888737536,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2021-11-01,2659407.0,49.99998384084604,1.4496856829360834,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2021-12-01,2272481.0,45.83298521453393,1.4080459291408818,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2022-01-01,2296765.0,41.6659927195211,1.3770856860410183,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2022-02-01,2027710.0,37.49899255317789,1.3446440641906388,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2022-03-01,1900712.0,33.33199523746059,1.3443323086296084,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2022-04-01,1612092.0,29.164999243407703,1.3677999996278125,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2022-05-01,1497417.0,24.99798826170127,1.385085998422617,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2022-06-01,1188561.0,20.830986920081326,1.3883939116292727,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2022-07-01,1046991.9999999999,16.663988475754874,1.380487123110778,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2022-08-01,752260.0,12.496995357386014,1.3626821617525855,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2022-09-01,475518.0,8.32999891110177,1.386786155308527,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26751,https://www.mta.info/document/26751,xlsx,Nov2020,2020-12-01,,2022-10-01,237650.0,4.162983632514685,1.4615,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2021-01-01,2662196.0,48.29533676886324,1.9043743562081834,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2021-02-01,2703685.0,49.999982088730036,1.8663197223419148,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2021-03-01,2851182.0,49.99999202674228,1.8125257073732928,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2021-04-01,2763744.0,49.99999483216377,1.7377233197068906,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2021-05-01,2995075.0,49.999999794923475,1.6811907261754715,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2021-06-01,2852867.0,49.99998751577046,1.6354549433604861,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2021-07-01,3141480.0,49.99998712197842,1.592913284280021,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2021-08-01,3009763.0,49.99999234019116,1.5693553400051767,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2021-09-01,2854250.0,49.99999872142007,1.5272203732679337,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2021-10-01,2854323.0,49.999999709279244,1.4844072888737536,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2021-11-01,2659407.0,49.99998384084604,1.4496856829360834,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2021-12-01,2479089.0,49.99999977228135,1.418667988563541,1.82,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2022-01-01,2526463.0,45.83298202651966,1.3914882128493469,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2022-02-01,2253035.0,41.66598906502861,1.363731479049371,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2022-03-01,2138329.0,37.49898566648912,1.3655753883055413,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2022-04-01,1842422.0,33.331991124599405,1.3887649800100084,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2022-05-01,1747027.0,29.164995748595874,1.4065767017338595,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2022-06-01,1426319.0,24.997987005179773,1.4129155294152291,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2022-07-01,1308803.0,20.830988306532817,1.411495667797216,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2022-08-01,1003093.0,16.663983947074694,1.405896915340851,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2022-09-01,713391.0,12.496995388586349,1.436373279870366,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2022-10-01,475530.0,8.3299962414042,1.4985178958215046,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+26721,https://www.mta.info/document/26721,xlsx,Dec2020,2021-01-01,,2022-11-01,221422.0,4.162994390105694,1.5355,1.81,2020 Adopted Budget (February Plan) Forecasted Commodity Price,2020,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2021-03-01,2851182.0,49.99999202674228,1.8125257073732928,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2021-04-01,2763744.0,49.99999483216377,1.7377233197068906,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2021-05-01,2995075.0,49.999999794923475,1.6811907261754715,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2021-06-01,2852867.0,49.99998751577046,1.6354549433604861,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2021-07-01,3141480.0,49.99998712197842,1.592913284280021,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2021-08-01,3009763.0,49.99999234019116,1.5693553400051767,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2021-09-01,2854250.0,49.99999872142007,1.5272203732679337,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2021-10-01,2854323.0,49.999999709279244,1.4844072888737536,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2021-11-01,2659407.0,49.99998384084604,1.4496856829360834,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2021-12-01,2479089.0,49.99999977228135,1.418667988563541,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2022-01-01,2756162.0,49.99998947468317,1.4092906547583197,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2022-02-01,2703685.0,49.999982088730036,1.4189139536965287,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2022-03-01,2613564.0,45.83298406112996,1.4254396076774856,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2022-04-01,2303083.0,41.66599297838159,1.449977922853844,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2022-05-01,2246246.0,37.498994028312374,1.4706331926244942,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2022-06-01,1901835.0,33.33198717537667,1.4833951324904633,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2022-07-01,1832425.0,29.164987968088703,1.4924508943612969,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2022-08-01,1504761.0,24.9979943516544,1.502213494966975,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2022-09-01,1189137.0,20.830988343555507,1.5397637877721404,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2022-10-01,951288.0,16.66398642460606,1.5966824698724258,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2022-11-01,664692.0,12.496992472058484,1.6417340317019011,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2022-12-01,413016.0,8.329995375699927,1.6948434365738858,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+33681,https://www.mta.info/document/33681,xlsx,Feb2021,2021-03-01,,2023-01-01,229478.0,4.162998250709263,1.7845,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2021-06-01,2852867.0,49.99998751577046,1.6354549433604861,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2021-07-01,3141480.0,49.99998712197842,1.592913284280021,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2021-08-01,3009763.0,49.99999234019116,1.5693553400051767,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2021-09-01,2854250.0,49.99999872142007,1.5272203732679337,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2021-10-01,2854323.0,49.999999709279244,1.4844072888737536,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2021-11-01,2659407.0,49.99998384084604,1.4496856829360834,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2021-12-01,2479089.0,49.99999977228135,1.418667988563541,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2022-01-01,2756162.0,49.99998947468317,1.4092906547583197,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2022-02-01,2703685.0,49.999982088730036,1.4189139536965287,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2022-03-01,2851182.0,49.99999202674228,1.4572555846662893,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2022-04-01,2763744.0,49.99999483216377,1.5202539368696955,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2022-05-01,2995075.0,49.999999794923475,1.5857091946612354,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2022-06-01,2615109.0,45.83298743067201,1.6054526019374336,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2022-07-01,2617858.0,41.665987460422535,1.6239982878368495,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2022-08-01,2257262.0,37.49899334592278,1.6451242508401773,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2022-09-01,1902757.0,33.3319952937455,1.6864575741411014,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2022-10-01,1664926.0,29.16498921669743,1.739938209806322,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2022-11-01,1329597.0,24.99798959498767,1.7863401778884878,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2022-12-01,1032837.9999999999,20.83099871154425,1.8365047327848125,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2023-01-01,918573.0,16.663984312869907,1.8943263427076562,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2023-02-01,675759.0,12.496994988801623,1.930939730140479,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2023-03-01,475006.0,8.32998251695428,1.9927772396559202,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+42426,https://www.mta.info/document/42426,xlsx,May2021,2021-06-01,,2023-04-01,230109.0,4.162993682061137,2.0495,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2021-07-01,3141480.0,49.99998712197842,1.592913284280021,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2021-08-01,3009763.0,49.99999234019116,1.5693553400051767,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2021-09-01,2854250.0,49.99999872142007,1.5272203732679337,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2021-10-01,2854323.0,49.999999709279244,1.4844072888737536,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2021-11-01,2659407.0,49.99998384084604,1.4496856829360834,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2021-12-01,2479089.0,49.99999977228135,1.418667988563541,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2022-01-01,2756162.0,49.99998947468317,1.4092906547583197,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2022-02-01,2703685.0,49.999982088730036,1.4189139536965287,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2022-03-01,2851182.0,49.99999202674228,1.4572555846662893,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2022-04-01,2763744.0,49.99999483216377,1.5202539368696955,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2022-05-01,2995075.0,49.999999794923475,1.5857091946612354,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2022-06-01,2852867.0,49.99998751577046,1.6434179323466536,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2022-07-01,2879669.0,45.832987291200475,1.6637291927648628,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2022-08-01,2508096.0,41.665998548212634,1.6867158716014057,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2022-09-01,2140630.0,37.498991771230074,1.7280778123262779,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2022-10-01,1902805.0,33.33198430829836,1.7800757213166876,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2022-11-01,1551232.0,29.16498863596406,1.8255826829900361,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2022-12-01,1239445.0,24.9979931005927,1.8739265576124802,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2023-01-01,1148272.0,20.83099176103342,1.927667547932894,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2023-02-01,901084.0,16.663991500652337,1.9634625918338355,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2023-03-01,712624.0,12.496990482566595,2.0155254994218548,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2023-04-01,460439.0,8.32998556325284,2.0552527598661277,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+43886,https://www.mta.info/document/43886,xlsx,Jun2021,2021-07-01,,2023-05-01,249369.0,4.162984215373663,2.0609999999999995,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2021-09-01,2854250.0,49.99999872142007,1.5272203732679337,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2021-10-01,2854323.0,49.999999709279244,1.4844072888737536,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2021-11-01,2659407.0,49.99998384084604,1.4496856829360834,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2021-12-01,2479089.0,49.99999977228135,1.418667988563541,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2022-01-01,2756162.0,49.99998947468317,1.4092906547583197,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2022-02-01,2703685.0,49.999982088730036,1.4189139536965287,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2022-03-01,2851182.0,49.99999202674228,1.4572555846662893,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2022-04-01,2763744.0,49.99999483216377,1.5202539368696955,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2022-05-01,2995075.0,49.999999794923475,1.5857091946612354,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2022-06-01,2852867.0,49.99998751577046,1.6434179323466536,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2022-07-01,3141480.0,49.99998712197842,1.525073971758534,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2022-08-01,3009763.0,49.99999234019116,1.4055742364764268,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2022-09-01,2616376.0,45.83298472619923,1.4138545864203005,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2022-10-01,2378564.0,41.665992008788805,1.4240260017809065,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2022-11-01,1994502.0,37.49898671791686,1.4198543177695484,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2022-12-01,1652659.0,33.331981878689604,1.4053890743341488,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2023-01-01,1607669.0,29.1649885161955,1.376829851542824,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2023-02-01,1351734.0,24.99798452435376,1.308870477549577,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2023-03-01,1187859.0,20.830988877207435,1.2091602147224545,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2023-04-01,921100.0,16.663987417035028,1.027378705352296,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2023-05-01,748589.0,12.496999189162866,0.6865576558031176,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2023-06-01,475287.0,8.329986664785984,0.0,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+51956,https://www.mta.info/document/51956,xlsx,Jul2021,2021-09-01,,2023-07-01,261559.0,4.162988983421047,0.0,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2021-10-01,2854323.0,49.999999709279244,1.4844072888737536,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2021-11-01,2659407.0,49.99998384084604,1.4496856829360834,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2021-12-01,2479089.0,49.99999977228135,1.418667988563541,1.36,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2022-01-01,2756162.0,49.99998947468317,1.4092906547583197,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2022-02-01,2703685.0,49.999982088730036,1.4189139536965287,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2022-03-01,2851182.0,49.99999202674228,1.4572555846662893,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2022-04-01,2763744.0,49.99999483216377,1.5202539368696955,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2022-05-01,2995075.0,49.999999794923475,1.5857091946612354,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2022-06-01,2852867.0,49.99998751577046,1.6434179323466536,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2022-07-01,3141480.0,49.99998712197842,1.6959626788329067,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2022-08-01,3009763.0,49.99999234019116,1.7460179323754061,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2022-09-01,2854250.0,49.99999872142007,1.815307078567049,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2022-10-01,2616443.0,45.83298710038973,1.861053076447681,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2022-11-01,2216137.0,41.66598575889325,1.9010051264881187,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2022-12-01,1859267.0,37.498996436437025,1.941613874930282,1.46,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2023-01-01,1837368.0,33.33199596435901,1.983661484906671,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2023-02-01,1577060.0,29.164999529476464,2.0121139427161934,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2023-03-01,1425477.0,24.99799684281975,2.046251048035149,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2023-04-01,1151431.0,20.830997389625512,2.0682836565108977,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2023-05-01,998198.0,16.663989981984766,2.072977818128267,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2023-06-01,713045.0,12.496986749884433,2.0769751666444614,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2023-07-01,523370.0,8.329988814198991,2.09022681926744,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+58566,https://www.mta.info/document/58566,xlsx,Sep2021,2021-10-01,,2023-08-01,250591.99999999997,4.162984952806312,2.1459,1.54,2021 Adopted Budget (February Plan) Forecasted Commodity Price,2021,exact,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2021-11-01,2659407.0,50.0,1.45,1.36,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2021-12-01,2479089.0,50.0,1.42,1.36,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2022-01-01,2756162.0,50.0,1.41,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2022-02-01,2703685.0,50.0,1.42,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2022-03-01,2851182.0,50.0,1.46,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2022-04-01,2763744.0,50.0,1.52,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2022-05-01,2995075.0,50.0,1.59,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2022-06-01,2852867.0,50.0,1.64,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2022-07-01,3141480.0,50.0,1.7,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2022-08-01,3009763.0,50.0,1.75,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2022-09-01,2854250.0,50.0,1.82,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2022-10-01,2854323.0,50.0,1.9,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2022-11-01,2437772.0,46.0,1.94,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2022-12-01,2065874.0,42.0,1.98,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2023-01-01,2067066.0,37.0,2.02,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2023-02-01,1802385.0,33.0,2.05,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2023-03-01,1663094.0,29.0,2.08,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2023-04-01,1381761.0,25.0,2.1,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2023-05-01,1247808.0,21.0,2.12,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2023-06-01,950803.0,17.0,2.13,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2023-07-01,785181.0,12.0,2.16,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2023-08-01,501426.0,8.0,2.22,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+64016,https://www.mta.info/document/64016,pdf,Oct2021,2021-11-01,2021-10-27,2023-09-01,237644.0,4.0,2.29,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2021-12-01,2479089.0,50.0,1.42,1.36,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2022-01-01,2756162.0,50.0,1.41,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2022-02-01,2703685.0,50.0,1.42,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2022-03-01,2851182.0,50.0,1.46,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2022-04-01,2763744.0,50.0,1.52,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2022-05-01,2995075.0,50.0,1.59,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2022-06-01,2852867.0,50.0,1.64,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2022-07-01,3141480.0,50.0,1.7,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2022-08-01,3009763.0,50.0,1.75,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2022-09-01,2854250.0,50.0,1.82,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2022-10-01,2854323.0,50.0,1.9,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2022-11-01,2659407.0,50.0,1.94,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2022-12-01,2272481.0,46.0,1.98,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2023-01-01,2296765.0,42.0,2.02,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2023-02-01,2027710.0,37.0,2.04,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2023-03-01,1900712.0,33.0,2.07,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2023-04-01,1612092.0,29.0,2.09,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2023-05-01,1497417.0,25.0,2.1,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2023-06-01,1188561.0,21.0,2.11,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2023-07-01,1046992.0,17.0,2.12,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2023-08-01,752260.0,12.0,2.15,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2023-09-01,475518.0,8.0,2.15,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+68116,https://www.mta.info/document/68116,pdf,Nov2021,2021-12-01,2021-11-29,2023-10-01,237650.0,4.0,2.01,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2022-01-01,2756162.0,50.0,1.41,1.36,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2022-02-01,2703685.0,50.0,1.42,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2022-03-01,2851182.0,50.0,1.46,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2022-04-01,2763744.0,50.0,1.52,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2022-05-01,2995075.0,50.0,1.59,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2022-06-01,2852867.0,50.0,1.64,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2022-07-01,3141480.0,50.0,1.7,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2022-08-01,3009763.0,50.0,1.75,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2022-09-01,2854250.0,50.0,1.82,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2022-10-01,2854323.0,50.0,1.9,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2022-11-01,2659407.0,50.0,1.94,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2022-12-01,2479089.0,50.0,2.0,1.46,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2023-01-01,2526463.0,46.0,2.04,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2023-02-01,2253035.0,42.0,2.06,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2023-03-01,2138329.0,37.0,2.09,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2023-04-01,1842422.0,33.0,2.11,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2023-05-01,1747027.0,29.0,2.12,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2023-06-01,1426319.0,25.0,2.13,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2023-07-01,1308803.0,21.0,2.14,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2023-08-01,1003093.0,17.0,2.17,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2023-09-01,713391.0,12.0,2.17,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2023-10-01,475530.0,8.0,2.12,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+71966,https://www.mta.info/document/71966,pdf,Dec2021,2022-01-01,2022-01-11,2023-11-01,221422.0,4.0,2.22,1.54,2021 Adopted Budget forecast,2021,rounded,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2022-02-01,2703685.0,49.999982088730036,1.4189139536965287,2.09,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2022-03-01,2851182.0,49.99999202674228,1.4572555846662893,2.09,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2022-04-01,2763744.0,49.99999483216377,1.5202539368696955,2.09,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2022-05-01,2995075.0,49.999999794923475,1.5857091946612354,2.09,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2022-06-01,2852867.0,49.99998751577046,1.6434179323466536,2.09,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2022-07-01,3141480.0,49.99998712197842,1.6959626788329067,2.09,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2022-08-01,3009763.0,49.99999234019116,1.7460179323754061,2.09,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2022-09-01,2854250.0,49.99999872142007,1.815307078567049,2.09,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2022-10-01,2854323.0,49.999999709279244,1.8966266069046844,2.09,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2022-11-01,2659407.0,49.99998384084604,1.9423325818500137,2.09,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2022-12-01,2479089.0,49.99999977228135,1.9995984134897942,2.09,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2023-01-01,2756162.0,49.99998947468317,2.062622266942219,2.03,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2023-02-01,2478360.0,45.83298557687932,2.087906356219435,2.03,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2023-03-01,2375947.0,41.66599363210143,2.115967289000975,2.03,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2023-04-01,2072752.0,37.4989830057911,2.135953564102218,2.03,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2023-05-01,1996636.0,33.33198654141778,2.1467603116441856,2.03,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2023-06-01,1664077.0,29.16498709027822,2.159014931099943,2.03,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2023-07-01,1570614.0,24.997988137310763,2.1771062103737777,2.03,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2023-08-01,1253927.0,20.830989149364544,2.205611508086196,2.03,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2023-09-01,951264.0,16.663991866070926,2.220508559348404,2.03,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2023-10-01,713409.0,12.496991333005129,2.198127069465061,2.03,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2023-11-01,443057.0,8.32999343108209,2.292133364104393,2.03,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+76616,https://www.mta.info/document/76616,xlsx,Jan2022,2022-02-01,,2023-12-01,206408.0,4.162980817952501,2.3615,2.03,2022 Adopted Budget (February Plan) Forecasted Commodity Price,2022,exact,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2022-03-01,2851182.0,50.0,1.46,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2022-04-01,2763744.0,50.0,1.52,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2022-05-01,2995075.0,50.0,1.59,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2022-06-01,2852867.0,50.0,1.64,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2022-07-01,3141480.0,50.0,1.7,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2022-08-01,3009763.0,50.0,1.75,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2022-09-01,2854250.0,50.0,1.82,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2022-10-01,2854323.0,50.0,1.9,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2022-11-01,2659407.0,50.0,1.94,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2022-12-01,2479089.0,50.0,2.0,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2023-01-01,2756162.0,50.0,2.06,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2023-02-01,2703685.0,50.0,2.12,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2023-03-01,2613564.0,46.0,2.15,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2023-04-01,2303083.0,42.0,2.17,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2023-05-01,2246246.0,37.0,2.19,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2023-06-01,1901835.0,33.0,2.2,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2023-07-01,1832425.0,29.0,2.22,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2023-08-01,1504761.0,25.0,2.25,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2023-09-01,1189137.0,21.0,2.28,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2023-10-01,951288.0,17.0,2.27,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2023-11-01,664692.0,12.0,2.36,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2023-12-01,413016.0,8.0,2.43,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+79031,https://www.mta.info/document/79031,pdf,Feb2022,2022-03-01,2022-03-11,2024-01-01,229478.0,4.0,2.5,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2022-04-01,2763744.0,50.0,1.52,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2022-05-01,2995075.0,50.0,1.59,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2022-06-01,2852867.0,50.0,1.64,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2022-07-01,3141480.0,50.0,1.7,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2022-08-01,3009763.0,50.0,1.75,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2022-09-01,2854250.0,50.0,1.82,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2022-10-01,2854323.0,50.0,1.9,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2022-11-01,2659407.0,50.0,1.94,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2022-12-01,2479089.0,50.0,2.0,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2023-01-01,2756162.0,50.0,2.06,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2023-02-01,2703685.0,50.0,2.12,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2023-03-01,2851182.0,50.0,2.2,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2023-04-01,2533413.0,46.0,2.22,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2023-05-01,2495855.0,42.0,2.24,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2023-06-01,2139593.0,37.0,2.26,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2023-07-01,2094236.0,33.0,2.29,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2023-08-01,1755595.0,29.0,2.33,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2023-09-01,1427010.0,25.0,2.36,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2023-10-01,1189168.0,21.0,2.37,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2023-11-01,886327.0,17.0,2.46,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2023-12-01,619623.0,12.0,2.54,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2024-01-01,459176.0,8.0,2.62,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+85486,https://www.mta.info/document/85486,pdf,Mar2022,2022-04-01,2022-04-14,2024-02-01,225108.0,4.0,2.75,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2022-05-01,2995075.0,50.0,1.59,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2022-06-01,2852867.0,50.0,1.64,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2022-07-01,3141480.0,50.0,1.7,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2022-08-01,3009763.0,50.0,1.75,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2022-09-01,2854250.0,50.0,1.82,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2022-10-01,2854323.0,50.0,1.9,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2022-11-01,2659407.0,50.0,1.94,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2022-12-01,2479089.0,50.0,2.0,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2023-01-01,2756162.0,50.0,2.06,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2023-02-01,2703685.0,50.0,2.12,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2023-03-01,2851182.0,50.0,2.2,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2023-04-01,2763744.0,50.0,2.28,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2023-05-01,2745465.0,46.0,2.3,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2023-06-01,2377351.0,42.0,2.32,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2023-07-01,2356047.0,37.0,2.35,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2023-08-01,2006428.0,33.0,2.39,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2023-09-01,1664884.0,29.0,2.43,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2023-10-01,1427047.0,25.0,2.45,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2023-11-01,1107962.0,21.0,2.54,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2023-12-01,826230.0,17.0,2.62,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2024-01-01,688875.0,12.0,2.71,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2024-02-01,450434.0,8.0,2.81,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+87451,https://www.mta.info/document/87451,pdf,Apr2022,2022-05-01,2022-05-10,2024-03-01,237389.0,4.0,2.87,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2022-06-01,2852867.0,50.0,1.64,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2022-07-01,3141480.0,50.0,1.7,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2022-08-01,3009763.0,50.0,1.75,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2022-09-01,2854250.0,50.0,1.82,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2022-10-01,2854323.0,50.0,1.9,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2022-11-01,2659407.0,50.0,1.94,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2022-12-01,2479089.0,50.0,2.0,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2023-01-01,2756162.0,50.0,2.06,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2023-02-01,2703685.0,50.0,2.12,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2023-03-01,2851182.0,50.0,2.2,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2023-04-01,2763744.0,50.0,2.28,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2023-05-01,2995075.0,50.0,2.35,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2023-06-01,2615109.0,46.0,2.38,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2023-07-01,2617858.0,42.0,2.41,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2023-08-01,2257262.0,37.0,2.45,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2023-09-01,1902757.0,33.0,2.49,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2023-10-01,1664926.0,29.0,2.52,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2023-11-01,1329597.0,25.0,2.61,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2023-12-01,1032838.0,21.0,2.68,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2024-01-01,918573.0,17.0,2.77,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2024-02-01,675759.0,12.0,2.85,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2024-03-01,475006.0,8.0,2.91,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+89561,https://www.mta.info/document/89561,pdf,May2022,2022-06-01,2022-06-03,2024-04-01,230109.0,4.0,2.95,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2022-07-01,3141480.0,50.0,1.7,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2022-08-01,3009763.0,50.0,1.75,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2022-09-01,2854250.0,50.0,1.82,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2022-10-01,2854323.0,50.0,1.9,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2022-11-01,2659407.0,50.0,1.94,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2022-12-01,2479089.0,50.0,2.0,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2023-01-01,2756162.0,50.0,2.06,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2023-02-01,2703685.0,50.0,2.12,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2023-03-01,2851182.0,50.0,2.2,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2023-04-01,2763744.0,50.0,2.28,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2023-05-01,2995075.0,50.0,2.35,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2023-06-01,2852867.0,50.0,2.43,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2023-07-01,2879669.0,46.0,2.47,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2023-08-01,2508096.0,42.0,2.51,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2023-09-01,2140630.0,37.0,2.55,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2023-10-01,1902805.0,33.0,2.58,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2023-11-01,1551232.0,29.0,2.67,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2023-12-01,1239445.0,25.0,2.74,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2024-01-01,1148272.0,21.0,2.82,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2024-02-01,901084.0,17.0,2.89,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2024-03-01,712624.0,12.0,2.94,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2024-04-01,460439.0,8.0,2.98,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+91306,https://www.mta.info/document/91306,pdf,Jun2022,2022-07-01,2022-07-12,2024-05-01,249369.0,4.0,3.02,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2022-09-01,2854250.0,50.0,1.82,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2022-10-01,2854323.0,50.0,1.9,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2022-11-01,2659407.0,50.0,1.94,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2022-12-01,2479089.0,50.0,2.0,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2023-01-01,2756162.0,50.0,2.06,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2023-02-01,2703685.0,50.0,2.12,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2023-03-01,2851182.0,50.0,2.2,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2023-04-01,2763744.0,50.0,2.28,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2023-05-01,2995075.0,50.0,2.35,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2023-06-01,2852867.0,50.0,2.43,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2023-07-01,3141480.0,50.0,2.5,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2023-08-01,3009763.0,50.0,2.58,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2023-09-01,2616376.0,46.0,2.62,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2023-10-01,2378564.0,42.0,2.65,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2023-11-01,1994502.0,37.0,2.72,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2023-12-01,1652659.0,33.0,2.78,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2024-01-01,1607669.0,29.0,2.85,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2024-02-01,1351734.0,25.0,2.9,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2024-03-01,1187859.0,21.0,2.93,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2024-04-01,921100.0,17.0,2.95,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2024-05-01,748589.0,12.0,2.95,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2024-06-01,475287.0,8.0,2.92,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+94991,https://www.mta.info/document/94991,pdf,Aug2022,2022-09-01,2022-08-30,2024-07-01,261559.0,4.0,2.96,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2022-10-01,2854323.0,50.0,1.9,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2022-11-01,2659407.0,50.0,1.94,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2022-12-01,2479089.0,50.0,2.0,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2023-01-01,2756162.0,50.0,2.06,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2023-02-01,2703685.0,50.0,2.12,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2023-03-01,2851182.0,50.0,2.2,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2023-04-01,2763744.0,50.0,2.28,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2023-05-01,2995075.0,50.0,2.35,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2023-06-01,2852867.0,50.0,2.43,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2023-07-01,3141480.0,50.0,2.5,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2023-08-01,3009763.0,50.0,2.58,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2023-09-01,2854250.0,50.0,2.62,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2023-10-01,2616443.0,46.0,2.65,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2023-11-01,2216137.0,42.0,2.72,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2023-12-01,1859267.0,37.0,2.77,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2024-01-01,1837368.0,33.0,2.83,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2024-02-01,1577060.0,29.0,2.87,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2024-03-01,1425477.0,25.0,2.89,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2024-04-01,1151431.0,21.0,2.9,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2024-05-01,998198.0,17.0,2.88,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2024-06-01,713045.0,12.0,2.84,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2024-07-01,523370.0,8.0,2.82,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+98116,https://www.mta.info/document/98116,pdf,Sep2022,2022-10-01,2022-10-12,2024-08-01,250592.0,4.0,2.68,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2022-11-01,2659407.0,50.0,1.94,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2022-12-01,2479089.0,50.0,2.0,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2023-01-01,2756162.0,50.0,2.06,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2023-02-01,2703685.0,50.0,2.12,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2023-03-01,2851182.0,50.0,2.2,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2023-04-01,2763744.0,50.0,2.28,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2023-05-01,2995075.0,50.0,2.35,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2023-06-01,2852867.0,50.0,2.43,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2023-07-01,3141480.0,50.0,2.5,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2023-08-01,3009763.0,50.0,2.58,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2023-09-01,2854250.0,50.0,2.62,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2023-10-01,2854323.0,50.0,2.66,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2023-11-01,2437772.0,46.0,2.72,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2023-12-01,2065874.0,42.0,2.77,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2024-01-01,2067066.0,37.0,2.82,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2024-02-01,1802385.0,33.0,2.86,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2024-03-01,1663094.0,29.0,2.87,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2024-04-01,1381761.0,25.0,2.87,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2024-05-01,1247808.0,21.0,2.86,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2024-06-01,950803.0,17.0,2.82,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2024-07-01,785181.0,12.0,2.8,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2024-08-01,501426.0,8.0,2.71,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+100226,https://www.mta.info/document/100226,pdf,Oct2022,2022-11-01,2022-11-04,2024-09-01,237644.0,4.0,2.74,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2022-12-01,2479089.0,50.0,2.0,2.09,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2023-01-01,2756162.0,50.0,2.06,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2023-02-01,2703685.0,50.0,2.12,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2023-03-01,2851182.0,50.0,2.2,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2023-04-01,2763744.0,50.0,2.28,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2023-05-01,2995075.0,50.0,2.35,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2023-06-01,2852867.0,50.0,2.43,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2023-07-01,3141480.0,50.0,2.5,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2023-08-01,3009763.0,50.0,2.58,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2023-09-01,2854250.0,50.0,2.62,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2023-10-01,2854323.0,50.0,2.66,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2023-11-01,2659407.0,50.0,2.72,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2023-12-01,2272481.0,46.0,2.77,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2024-01-01,2296765.0,42.0,2.81,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2024-02-01,2027710.0,37.0,2.84,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2024-03-01,1900712.0,33.0,2.86,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2024-04-01,1612092.0,29.0,2.86,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2024-05-01,1497417.0,25.0,2.84,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2024-06-01,1188561.0,21.0,2.81,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2024-07-01,1046992.0,17.0,2.79,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2024-08-01,752260.0,12.0,2.73,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2024-09-01,475518.0,8.0,2.75,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+102636,https://www.mta.info/document/102636,pdf,Nov2022,2022-12-01,2022-12-13,2024-10-01,237650.0,4.0,2.76,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2023-01-01,2756162.0,50.0,2.06,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2023-02-01,2703685.0,50.0,2.12,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2023-03-01,2851182.0,50.0,2.2,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2023-04-01,2763744.0,50.0,2.28,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2023-05-01,2995075.0,50.0,2.35,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2023-06-01,2852867.0,50.0,2.43,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2023-07-01,3141480.0,50.0,2.5,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2023-08-01,3009763.0,50.0,2.58,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2023-09-01,2854250.0,50.0,2.62,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2023-10-01,2854323.0,50.0,2.66,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2023-11-01,2659407.0,50.0,2.72,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2023-12-01,2479089.0,50.0,2.76,2.03,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2024-01-01,2526463.0,46.0,2.8,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2024-02-01,2253035.0,42.0,2.83,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2024-03-01,2138329.0,37.0,2.84,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2024-04-01,1842422.0,33.0,2.84,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2024-05-01,1747027.0,29.0,2.82,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2024-06-01,1426319.0,25.0,2.79,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2024-07-01,1308803.0,21.0,2.77,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2024-08-01,1003093.0,17.0,2.72,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2024-09-01,713391.0,12.0,2.74,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2024-10-01,475530.0,8.0,2.73,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+104726,https://www.mta.info/document/104726,pdf,Dec2022,2023-01-01,2023-01-11,2024-11-01,221422.0,4.0,2.7,1.99,2022 Adopted Budget forecast,2022,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2023-02-01,2703685.0,50.0,2.12,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2023-03-01,2851182.0,50.0,2.2,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2023-04-01,2763744.0,50.0,2.28,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2023-05-01,2995075.0,50.0,2.35,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2023-06-01,2852867.0,50.0,2.43,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2023-07-01,3141480.0,50.0,2.5,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2023-08-01,3009763.0,50.0,2.58,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2023-09-01,2854250.0,50.0,2.62,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2023-10-01,2854323.0,50.0,2.66,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2023-11-01,2659407.0,50.0,2.72,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2023-12-01,2479089.0,50.0,2.76,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2024-01-01,2756162.0,50.0,2.79,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2024-02-01,2478360.0,46.0,2.82,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2024-03-01,2375947.0,42.0,2.82,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2024-04-01,2072752.0,37.0,2.82,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2024-05-01,1996636.0,33.0,2.8,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2024-06-01,1664077.0,29.0,2.77,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2024-07-01,1570614.0,25.0,2.76,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2024-08-01,1253927.0,21.0,2.72,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2024-09-01,951264.0,17.0,2.72,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2024-10-01,713409.0,12.0,2.72,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2024-11-01,443057.0,8.0,2.69,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+105816,https://www.mta.info/document/105816,pdf,Jan2023,2023-02-01,2023-02-07,2024-12-01,206408.0,4.0,2.69,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2023-03-01,2851182.0,50.0,2.2,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2023-04-01,2763744.0,50.0,2.28,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2023-05-01,2995075.0,50.0,2.35,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2023-06-01,2852867.0,50.0,2.43,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2023-07-01,3141480.0,50.0,2.5,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2023-08-01,3009763.0,50.0,2.58,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2023-09-01,2854250.0,50.0,2.62,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2023-10-01,2854323.0,50.0,2.66,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2023-11-01,2659407.0,50.0,2.72,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2023-12-01,2479089.0,50.0,2.76,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2024-01-01,2756162.0,50.0,2.79,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2024-02-01,2703685.0,50.0,2.8,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2024-03-01,2613564.0,46.0,2.8,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2024-04-01,2303083.0,42.0,2.8,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2024-05-01,2246246.0,37.0,2.78,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2024-06-01,1901835.0,33.0,2.75,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2024-07-01,1832425.0,29.0,2.73,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2024-08-01,1504761.0,25.0,2.69,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2024-09-01,1189137.0,21.0,2.69,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2024-10-01,951288.0,17.0,2.68,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2024-11-01,664692.0,12.0,2.65,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2024-12-01,413016.0,8.0,2.63,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+107476,https://www.mta.info/document/107476,pdf,Mar2023,2023-03-01,2023-03-09,2025-01-01,229478.0,4.0,2.57,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2023-04-01,2763744.0,53.6405423259791,2.2783016943320367,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2023-05-01,2995075.0,56.634097269828096,2.352931871054982,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2023-06-01,2852867.0,52.893372721724894,2.4328140192655323,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2023-07-01,3141480.0,61.56491501998006,2.501437453302265,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2023-08-01,3009763.0,53.282421471721996,2.5787263895197063,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2023-09-01,2854250.0,53.921769045060344,2.6236101574844537,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2023-10-01,2854323.0,53.47013583423742,2.661493910254726,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2023-11-01,2659407.0,51.8608557143569,2.7241818286557873,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2023-12-01,2479089.0,46.885480917065046,2.764198899515104,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2024-01-01,2756162.0,55.92391900234266,2.7912898495081206,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2024-02-01,2703685.0,52.78692659408325,2.797070677538249,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2024-03-01,2798962.0,49.99999859673524,2.777489557485954,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2024-04-01,2361472.0,45.83298553252925,2.7861804792519242,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2024-05-01,2246246.0,42.4744336806131,2.7783519974214754,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2024-06-01,2022552.9999999998,37.49899651068306,2.7296646715809176,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2024-07-01,1832425.0,35.910809365486,2.7302538483157566,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2024-08-01,1647442.0,29.164987075134036,2.6696376109750752,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2024-09-01,1323223.0,24.99799421953644,2.6671526270326313,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2024-10-01,1111992.0,20.83098629222598,2.6455928328621066,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2024-11-01,854524.0,16.66399534499801,2.6055367697103886,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2024-12-01,660783.0,12.496981244651154,2.557040225762467,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2025-01-01,410536.0,8.329982784591671,2.512090411559522,2.57,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+109251,https://www.mta.info/document/109251,xlsx,Mar2023,2023-04-01,,2025-02-01,213224.0,4.162999623142786,2.4373,2.57,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2023-05-01,2995075.0,56.634097269828096,2.352931871054982,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2023-06-01,2852867.0,52.893372721724894,2.4328140192655323,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2023-07-01,3141480.0,61.56491501998006,2.501437453302265,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2023-08-01,3009763.0,53.282421471721996,2.5787263895197063,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2023-09-01,2854250.0,53.921769045060344,2.6236101574844537,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2023-10-01,2854323.0,53.47013583423742,2.661493910254726,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2023-11-01,2659407.0,51.8608557143569,2.7241818286557873,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2023-12-01,2479089.0,46.885480917065046,2.764198899515104,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2024-01-01,2756162.0,55.92391900234266,2.7912898495081206,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2024-02-01,2703685.0,52.78692659408325,2.797070677538249,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2024-03-01,2798962.0,49.99999859673524,2.777489557485954,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2024-04-01,2576170.0,49.99998405203867,2.7569714371722367,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2024-05-01,2423862.0,45.83298791403891,2.753243110375095,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2024-06-01,2247305.0,41.66599458874037,2.700265392058488,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2024-07-01,1913465.0,37.49898459283718,2.7177787605208352,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2024-08-01,1882823.0,33.33198283142295,2.6403919151189466,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2024-09-01,1543795.0,29.164984651981758,2.6340834897120406,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2024-10-01,1334433.0,24.997981578009547,2.610605110260313,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2024-11-01,1068206.0,20.830988727641287,2.57156292887327,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2024-12-01,881115.0,16.66398443873526,2.526697836150787,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2025-01-01,615903.0,12.496982936888273,2.4866187550637036,2.57,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2025-02-01,426652.0,8.329982155916388,2.436499617486851,2.57,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+111666,https://www.mta.info/document/111666,xlsx,Apr2023,2023-05-01,,2025-03-01,233041.0,4.162989591492052,2.4357,2.57,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2023-09-01,2854250.0,54.0,2.62,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2023-10-01,2854323.0,53.0,2.66,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2023-11-01,2659407.0,52.0,2.72,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2023-12-01,2479089.0,47.0,2.76,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2024-01-01,2756162.0,56.0,2.79,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2024-02-01,2703685.0,53.0,2.8,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2024-03-01,2798962.0,50.0,2.78,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2024-04-01,2576170.0,50.0,2.76,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2024-05-01,2644233.0,50.0,2.71,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2024-06-01,2696809.0,50.0,2.63,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2024-07-01,2551355.0,50.0,2.63,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2024-08-01,2824348.0,50.0,2.57,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2024-09-01,2426085.0,46.0,2.55,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2024-10-01,2224198.0,42.0,2.53,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2024-11-01,1922935.0,37.0,2.5,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2024-12-01,1762443.0,33.0,2.47,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2025-01-01,1437371.0,29.0,2.45,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2025-02-01,1280368.0,25.0,2.42,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2025-03-01,1166103.0,21.0,2.42,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2025-04-01,858586.0,17.0,2.42,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2025-05-01,660899.0,12.0,2.47,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2025-06-01,449288.0,8.0,2.56,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+121006,https://www.mta.info/document/121006,pdf,Aug2023,2023-09-01,2023-09-05,2025-07-01,212425.0,4.0,2.57,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2023-10-01,2854323.0,53.0,2.66,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2023-11-01,2659407.0,52.0,2.72,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2023-12-01,2479089.0,47.0,2.76,3.06,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2024-01-01,2756162.0,56.0,2.79,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2024-02-01,2703685.0,53.0,2.8,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2024-03-01,2798962.0,50.0,2.78,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2024-04-01,2576170.0,50.0,2.76,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2024-05-01,2644233.0,50.0,2.71,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2024-06-01,2696809.0,50.0,2.63,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2024-07-01,2551355.0,50.0,2.63,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2024-08-01,2824348.0,50.0,2.57,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2024-09-01,2646658.0,50.0,2.56,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2024-10-01,2446640.0,46.0,2.54,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2024-11-01,2136618.0,42.0,2.52,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2024-12-01,1982774.0,37.0,2.49,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2025-01-01,1642738.0,33.0,2.47,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2025-02-01,1493797.0,29.0,2.46,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2025-03-01,1399369.0,25.0,2.46,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2025-04-01,1073284.0,21.0,2.46,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2025-05-01,881269.0,17.0,2.52,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2025-06-01,674040.0,12.0,2.59,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2025-07-01,425055.0,8.0,2.61,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+124151,https://www.mta.info/document/124151,pdf,Oct2023,2023-10-01,2023-10-10,2025-08-01,235155.0,4.0,2.65,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2023-11-01,2659407.0,51.8608557143569,2.7241818286557873,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2023-12-01,2479089.0,46.885480917065046,2.764198899515104,3.06,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2024-01-01,2756162.0,55.92391900234266,2.7912898495081206,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2024-02-01,2703685.0,52.78692659408325,2.797070677538249,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2024-03-01,2798962.0,49.99999859673524,2.777489557485954,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2024-04-01,2576170.0,49.99998405203867,2.7569714371722367,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2024-05-01,2644233.0,49.99999964144115,2.7113027112209855,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2024-06-01,2696809.0,49.99999074485498,2.6288988042163903,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2024-07-01,2551355.0,49.999985281078104,2.6292436238782924,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2024-08-01,2824348.0,49.999983559773675,2.5653135178455346,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2024-09-01,2646658.0,49.99999348944953,2.562642971135674,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2024-10-01,2669081.0,49.99999075878316,2.546380692305704,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2024-11-01,2350300.0,45.83298802532031,2.522797056843807,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2024-12-01,2203106.0,41.6659846908568,2.499976482021292,2.72,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2025-01-01,1848105.0,37.498983850667884,2.483650378144099,2.57,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2025-02-01,1707226.0,33.33199449695891,2.470754037133924,2.57,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2025-03-01,1632634.0,29.164989631507055,2.475534049885033,2.57,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2025-04-01,1287982.0,24.997992934982115,2.48220383374923,2.57,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2025-05-01,1101640.0,20.8309931859247,2.5286451710177555,2.57,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2025-06-01,898792.0,16.6639875799694,2.587209709031678,2.57,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2025-07-01,637685.0,12.496983216355344,2.600676621686256,2.57,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2025-08-01,470536.0,8.329990590494397,2.616132540974548,2.57,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+127596,https://www.mta.info/document/127596,xlsx,Nov2023,2023-11-01,,2025-09-01,220360.0,4.162985382068669,2.5798,2.57,2023 Adopted Budget (February Plan) Forecasted Commodity Price,2023,exact,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2024-01-01,2756162.0,56.0,2.79,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2024-02-01,2703685.0,53.0,2.8,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2024-03-01,2798962.0,50.0,2.78,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2024-04-01,2576170.0,50.0,2.76,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2024-05-01,2644233.0,50.0,2.71,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2024-06-01,2696809.0,50.0,2.63,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2024-07-01,2551355.0,50.0,2.63,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2024-08-01,2824348.0,50.0,2.57,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2024-09-01,2646658.0,50.0,2.56,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2024-10-01,2669081.0,50.0,2.55,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2024-11-01,2563982.0,50.0,2.52,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2024-12-01,2643770.0,50.0,2.49,2.72,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2025-01-01,2258839.0,46.0,2.48,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2025-02-01,2134084.0,42.0,2.47,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2025-03-01,2099165.0,37.0,2.47,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2025-04-01,1717378.0,33.0,2.48,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2025-05-01,1542381.0,29.0,2.51,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2025-06-01,1348296.0,25.0,2.54,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2025-07-01,1062945.0,21.0,2.54,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2025-08-01,941299.0,17.0,2.54,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2025-09-01,661505.0,12.0,2.5,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2025-10-01,444668.0,8.0,2.46,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+131711,https://www.mta.info/document/131711,pdf,Jan2024,2024-01-01,2024-01-05,2025-11-01,213477.0,4.0,2.43,2.57,2023 Adopted Budget forecast,2023,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2024-02-01,2703685.0,53.0,2.8,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2024-03-01,2798962.0,50.0,2.78,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2024-04-01,2576170.0,50.0,2.76,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2024-05-01,2644233.0,50.0,2.71,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2024-06-01,2696809.0,50.0,2.63,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2024-07-01,2551355.0,50.0,2.63,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2024-08-01,2824348.0,50.0,2.57,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2024-09-01,2646658.0,50.0,2.56,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2024-10-01,2669081.0,50.0,2.55,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2024-11-01,2563982.0,50.0,2.52,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2024-12-01,2643770.0,50.0,2.49,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2025-01-01,2464206.0,50.0,2.48,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2025-02-01,2347512.0,46.0,2.47,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2025-03-01,2332431.0,42.0,2.47,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2025-04-01,1932076.0,37.0,2.47,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2025-05-01,1762751.0,33.0,2.5,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2025-06-01,1573048.0,29.0,2.53,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2025-07-01,1275575.0,25.0,2.53,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2025-08-01,1176680.0,21.0,2.52,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2025-09-01,882078.0,17.0,2.48,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2025-10-01,667110.0,12.0,2.45,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2025-11-01,427159.0,8.0,2.43,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+133376,https://www.mta.info/document/133376,pdf,Feb2024,2024-02-01,2024-02-06,2025-12-01,220120.0,4.0,2.43,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2024-03-01,2798962.0,52.0,2.78,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2024-04-01,2576170.0,53.0,2.76,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2024-05-01,2644233.0,51.0,2.71,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2024-06-01,2696809.0,51.0,2.63,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2024-07-01,2551355.0,50.0,2.63,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2024-08-01,2824348.0,53.0,2.57,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2024-09-01,2646658.0,54.0,2.56,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2024-10-01,2669081.0,54.0,2.55,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2024-11-01,2563982.0,54.0,2.52,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2024-12-01,2643770.0,53.0,2.49,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2025-01-01,2464206.0,47.0,2.48,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2025-02-01,2560941.0,53.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2025-03-01,2565696.0,48.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2025-04-01,2146774.0,44.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2025-05-01,1983121.0,38.0,2.49,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2025-06-01,1797801.0,34.0,2.51,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2025-07-01,1488205.0,29.0,2.51,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2025-08-01,1412061.0,27.0,2.5,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2025-09-01,1102650.0,23.0,2.47,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2025-10-01,889551.0,18.0,2.44,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2025-11-01,640841.0,13.0,2.42,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2025-12-01,440452.0,9.0,2.41,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+135361,https://www.mta.info/document/135361,pdf,Mar2024,2024-03-01,2024-03-07,2026-01-01,205169.0,4.0,2.4,2.46,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2024-04-01,2576170.0,53.0,2.76,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2024-05-01,2644233.0,51.0,2.71,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2024-06-01,2696809.0,51.0,2.63,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2024-07-01,2551355.0,50.0,2.63,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2024-08-01,2824348.0,53.0,2.57,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2024-09-01,2646658.0,54.0,2.56,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2024-10-01,2669081.0,54.0,2.55,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2024-11-01,2563982.0,54.0,2.52,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2024-12-01,2643770.0,53.0,2.49,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2025-01-01,2464206.0,47.0,2.48,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2025-02-01,2560941.0,53.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2025-03-01,2697726.0,50.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2025-04-01,2240122.0,46.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2025-05-01,2153448.0,42.0,2.48,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2025-06-01,1984046.0,37.0,2.51,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2025-07-01,1704094.0,33.0,2.5,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2025-08-01,1545399.0,29.0,2.49,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2025-09-01,1221556.0,25.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2025-10-01,1027539.0,21.0,2.44,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2025-11-01,795669.0,17.0,2.42,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2025-12-01,625774.0,12.0,2.42,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2026-01-01,646338.0,12.0,2.43,2.46,2024 Adopted Budget forecast,2024,rounded,,False
+138301,https://www.mta.info/document/138301,pdf,Apr2024,2024-04-01,2024-04-10,2026-02-01,199363.0,4.0,2.44,2.46,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2024-05-01,2644233.0,51.0,2.71,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2024-06-01,2696809.0,51.0,2.63,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2024-07-01,2551355.0,50.0,2.63,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2024-08-01,2824348.0,53.0,2.57,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2024-09-01,2646658.0,54.0,2.56,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2024-10-01,2669081.0,54.0,2.55,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2024-11-01,2563982.0,54.0,2.52,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2024-12-01,2643770.0,53.0,2.49,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2025-01-01,2464206.0,47.0,2.48,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2025-02-01,2560941.0,53.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2025-03-01,2697726.0,50.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2025-04-01,2443787.0,50.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2025-05-01,2368814.0,46.0,2.48,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2025-06-01,2204519.0,42.0,2.5,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2025-07-01,1917132.0,37.0,2.49,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2025-08-01,1766201.0,33.0,2.49,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2025-09-01,1425181.0,29.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2025-10-01,1233087.0,25.0,2.44,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2025-11-01,994634.0,21.0,2.43,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2025-12-01,834432.0,17.0,2.43,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2026-01-01,661860.0,12.0,2.43,2.46,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2026-02-01,398917.0,8.0,2.45,2.46,2024 Adopted Budget forecast,2024,rounded,,False
+140416,https://www.mta.info/document/140416,pdf,May2024,2024-05-01,2024-05-03,2026-03-01,224612.0,4.0,2.46,2.46,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2024-06-01,2696809.0,51.0,2.63,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2024-07-01,2551355.0,50.0,2.63,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2024-08-01,2824348.0,53.0,2.57,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2024-09-01,2646658.0,54.0,2.56,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2024-10-01,2669081.0,54.0,2.55,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2024-11-01,2563982.0,54.0,2.52,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2024-12-01,2643770.0,53.0,2.49,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2025-01-01,2464206.0,47.0,2.48,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2025-02-01,2560941.0,53.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2025-03-01,2697726.0,50.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2025-04-01,2443787.0,50.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2025-05-01,2584179.0,50.0,2.48,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2025-06-01,2424993.0,46.0,2.49,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2025-07-01,2130169.0,42.0,2.49,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2025-08-01,1987003.0,37.0,2.48,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2025-09-01,1628807.0,33.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2025-10-01,1438634.0,29.0,2.44,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2025-11-01,1193600.0,25.0,2.43,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2025-12-01,1043090.0,21.0,2.43,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2026-01-01,882550.0,17.0,2.43,2.46,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2026-02-01,598472.0,12.0,2.44,2.46,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2026-03-01,449441.0,8.0,2.45,2.46,2024 Adopted Budget forecast,2024,rounded,,False
+143396,https://www.mta.info/document/143396,pdf,Jun2024,2024-06-01,2024-06-03,2026-04-01,203469.0,4.0,2.43,2.46,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2024-07-01,2551355.0,50.0,2.63,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2024-08-01,2824348.0,53.0,2.57,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2024-09-01,2646658.0,54.0,2.56,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2024-10-01,2669081.0,54.0,2.55,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2024-11-01,2563982.0,54.0,2.52,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2024-12-01,2643770.0,53.0,2.49,2.75,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2025-01-01,2464206.0,47.0,2.48,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2025-02-01,2560941.0,53.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2025-03-01,2697726.0,50.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2025-04-01,2443787.0,50.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2025-05-01,2584179.0,50.0,2.48,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2025-06-01,2645466.0,50.0,2.49,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2025-07-01,2343207.0,46.0,2.49,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2025-08-01,2207805.0,42.0,2.48,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2025-09-01,1832432.0,37.0,2.46,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2025-10-01,1644181.0,33.0,2.44,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2025-11-01,1392565.0,29.0,2.44,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2025-12-01,1251748.0,25.0,2.44,2.55,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2026-01-01,1103241.0,21.0,2.44,2.46,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2026-02-01,798027.0,17.0,2.45,2.46,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2026-03-01,674269.0,12.0,2.46,2.46,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2026-04-01,407135.0,8.0,2.45,2.46,2024 Adopted Budget forecast,2024,rounded,,False
+146981,https://www.mta.info/document/146981,pdf,Jul2024,2024-07-01,2024-07-02,2026-05-01,215158.0,4.0,2.48,2.46,2024 Adopted Budget forecast,2024,rounded,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2024-09-01,2646658.0,54.16135273578874,2.562642971135674,2.75,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2024-10-01,2669081.0,54.10946926370447,2.546380692305704,2.75,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2024-11-01,2563982.0,53.6984050261367,2.5201804293087857,2.75,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2024-12-01,2643770.0,52.79730989471466,2.493338197725218,2.75,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2025-01-01,2464206.0,46.52822502219759,2.4751871036350046,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2025-02-01,2560941.0,53.47626555018354,2.459326784100063,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2025-03-01,2697726.0,49.99999961577493,2.4604863003136717,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2025-04-01,2443787.0,49.999986072779656,2.463094603253066,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2025-05-01,2584179.0,49.99998539106323,2.4777241661665084,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2025-06-01,2645466.0,49.999995849156086,2.4929635813501294,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2025-07-01,2556244.0,49.9999899587549,2.4746140789376914,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2025-08-01,2649408.0,49.999991464193094,2.4530918433476456,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2025-09-01,2239683.0,45.83299428159949,2.4338821666280452,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2025-10-01,2055276.0,41.665986738667534,2.4181718978375657,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2025-11-01,1790495.0,37.49898622816877,2.409680890480007,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2025-12-01,1669064.0,33.33198018061784,2.407559733838846,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2026-01-01,1544623.0,29.164999402834795,2.4029216285786243,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2026-02-01,1197136.0,24.997984192406044,2.406394003354673,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2026-03-01,1123926.0,20.830988606018348,2.398847605981177,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2026-04-01,814465.0,16.663988578696294,2.3827644235172785,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2026-05-01,645889.0,12.496982819010775,2.3679320288780272,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2026-06-01,440734.0,8.329987295463997,2.3139884556217583,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+151906,https://www.mta.info/document/151906,xlsx,Sep2024,2024-09-01,,2026-07-01,212832.0,4.162982040408397,2.29,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2024-10-01,2669081.0,54.10946926370447,2.546380692305704,2.75,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2024-11-01,2563982.0,53.6984050261367,2.5201804293087857,2.75,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2024-12-01,2643770.0,52.79730989471466,2.493338197725218,2.75,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2025-01-01,2464206.0,46.52822502219759,2.4751871036350046,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2025-02-01,2560941.0,53.47626555018354,2.459326784100063,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2025-03-01,2697726.0,49.99999961577493,2.4604863003136717,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2025-04-01,2443787.0,49.999986072779656,2.463094603253066,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2025-05-01,2584179.0,49.99998539106323,2.4777241661665084,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2025-06-01,2645466.0,49.999995849156086,2.4929635813501294,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2025-07-01,2556244.0,49.9999899587549,2.4746140789376914,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2025-08-01,2649408.0,49.999991464193094,2.4464663032269853,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2025-09-01,2443308.0,49.99998731614531,2.415265490719958,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2025-10-01,2260824.0,45.83299897554454,2.399290966037162,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2025-11-01,1989460.0,41.66598239117822,2.3897608991887247,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2025-12-01,1877723.0,37.498996935222536,2.385661824773942,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2026-01-01,1765313.0,33.33198624571594,2.3788660595599764,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2026-02-01,1396691.0,29.16499005933811,2.3784053155637146,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2026-03-01,1348755.0,24.99799812203853,2.367451300199073,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2026-04-01,1018130.0,20.83098315044607,2.3483049401353466,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2026-05-01,861255.0,16.66399170412737,2.3285645629923777,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2026-06-01,661207.0,12.49698437078116,2.279481243392765,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2026-07-01,425870.0,8.329993429318543,2.2502692276985936,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+154886,https://www.mta.info/document/154886,xlsx,Oct2024,2024-10-01,,2026-08-01,220589.0,4.162985888581483,2.21,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2024-12-01,2643770.0,52.79730989471466,2.493338197725218,2.75,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2025-01-01,2464206.0,46.52822502219759,2.4751871036350046,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2025-02-01,2560941.0,53.47626555018354,2.459326784100063,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2025-03-01,2697726.0,49.99999961577493,2.4604863003136717,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2025-04-01,2443787.0,49.999986072779656,2.463094603253066,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2025-05-01,2584179.0,49.99998539106323,2.4777241661665084,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2025-06-01,2645466.0,49.999995849156086,2.4929635813501294,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2025-07-01,2556244.0,49.9999899587549,2.4746140789376914,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2025-08-01,2649408.0,49.999991464193094,2.4530918433476456,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2025-09-01,2443308.0,49.99998731614531,2.4152655232578124,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2025-10-01,2466371.0,49.999990939724974,2.3865156870154576,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2025-11-01,2387391.0,49.99999566055983,2.3615651238108883,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2025-12-01,2295039.0,45.83299050350675,2.3556479470283516,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2026-01-01,2206695.0,41.6659976947375,2.347209799677799,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2026-02-01,1795800.0,37.4989809117116,2.3433337175075177,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2026-03-01,1798412.0,33.33199861995067,2.3307340073909653,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2026-04-01,1425461.0,29.1649927539882,2.3118127768490333,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2026-05-01,1291986.0,24.997990125861335,2.2925705281636177,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2026-06-01,1102154.0,20.830997421675722,2.2559241605982465,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2026-07-01,851945.0,16.66399664719465,2.235411791371509,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2026-08-01,662193.0,12.496997196222107,2.217235499167161,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2026-09-01,407055.0,8.329995578524496,2.2205877073122795,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+160331,https://www.mta.info/document/160331,xlsx,Dec2024,2024-12-01,,2026-10-01,205350.0,4.162998242953928,2.1952,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2025-01-01,2464206.0,46.52822502219759,2.4751871036350046,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2025-02-01,2560941.0,53.47626555018354,2.459326784100063,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2025-03-01,2697726.0,49.99999961577493,2.4604863003136717,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2025-04-01,2443787.0,49.999986072779656,2.463094603253066,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2025-05-01,2584179.0,49.99998539106323,2.4777241661665084,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2025-06-01,2645466.0,49.999995849156086,2.4929635813501294,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2025-07-01,2556244.0,49.9999899587549,2.4746140789376914,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2025-08-01,2649408.0,49.999991464193094,2.4530918433476456,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2025-09-01,2443308.0,49.99998731614531,2.4152655232578124,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2025-10-01,2466371.0,49.999990939724974,2.3865156870154576,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2025-11-01,2387391.0,49.99999566055983,2.3615651238108883,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2025-12-01,2503697.0,49.99998728764885,2.3390759676989674,2.55,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2026-01-01,2427385.0,45.83298453761866,2.329898356008626,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2026-02-01,1995355.0,41.66598677864366,2.324678522819248,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2026-03-01,2023240.0,37.49898960184262,2.311405981544454,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2026-04-01,1629126.0,33.33198732573798,2.292433872334,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2026-05-01,1507352.0,29.164999010977933,2.273172036259613,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2026-06-01,1322627.0,24.99799449699288,2.2394008316025604,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2026-07-01,1064982.0,20.830988476160616,2.2196864362026774,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2026-08-01,882994.0,16.663983977905144,2.202123031073824,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2026-09-01,610680.0,12.496988613070322,2.19931834872601,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2026-10-01,410897.0,8.329990207134358,2.175990794773386,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+163061,https://www.mta.info/document/163061,xlsx,Jan2025,2025-01-01,,2026-11-01,198774.0,4.1629959807304795,2.1568,2.46,2024 Adopted Budget (February Plan) Forecasted Commodity Price,2024,exact,mta.info labels this 'January 2024'; content is the Jan 2025 report,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2025-02-01,2560941.0,53.47626555018354,2.459326784100063,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2025-03-01,2697726.0,49.99999961577493,2.4604863003136717,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2025-04-01,2443787.0,49.999986072779656,2.463094603253066,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2025-05-01,2584179.0,49.99998539106323,2.4777241661665084,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2025-06-01,2645466.0,49.999995849156086,2.4929635813501294,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2025-07-01,2556244.0,49.9999899587549,2.4746140789376914,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2025-08-01,2649408.0,49.999991464193094,2.4530918433476456,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2025-09-01,2443308.0,49.99998731614531,2.4152655232578124,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2025-10-01,2466371.0,49.999990939724974,2.3865156870154576,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2025-11-01,2387391.0,49.99999566055983,2.3615651238108883,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2025-12-01,2503697.0,49.99998728764885,2.3390759676989674,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2026-01-01,2648076.0,49.99999026212943,2.3211977833717765,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2026-02-01,2194910.0,45.832992645575736,2.3156614924529935,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2026-03-01,2248069.0,41.6659991178628,2.302814538877588,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2026-04-01,1832791.0,37.49898189748775,2.2849959881950537,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2026-05-01,1722717.0,33.3319885475953,2.2672123295352633,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2026-06-01,1543100.0,29.164991572310043,2.2374147269781606,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2026-07-01,1278020.0,24.997999865070756,2.2206555211968517,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2026-08-01,1103796.0,20.83098963172546,2.2067993313075966,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2026-09-01,814305.0,16.663981647616144,2.205865328961507,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2026-10-01,616444.0,12.496982171314786,2.1924991371479,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2026-11-01,397739.0,8.329992143739927,2.1911664953650507,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+164741,https://www.mta.info/document/164741,xlsx,Feb2025,2025-02-01,,2026-12-01,208457.0,4.162982721160515,2.2255,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2025-03-01,2697726.0,49.99999961577493,2.4604863003136717,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2025-04-01,2443787.0,49.999986072779656,2.463094603253066,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2025-05-01,2584179.0,49.99998539106323,2.4777241661665084,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2025-06-01,2645466.0,49.999995849156086,2.4929635813501294,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2025-07-01,2556244.0,49.9999899587549,2.4746140789376914,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2025-08-01,2649408.0,49.999991464193094,2.4530918433476456,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2025-09-01,2443308.0,49.99998731614531,2.4152655232578124,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2025-10-01,2466371.0,49.999990939724974,2.3865156870154576,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2025-11-01,2387391.0,49.99999566055983,2.3615651238108883,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2025-12-01,2503697.0,49.99998728764885,2.3390759676989674,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2026-01-01,2648076.0,49.99999026212943,2.3211977833717765,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2026-02-01,2394465.0,49.9999985125078,2.3072056795150484,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2026-03-01,2472897.0,45.83299009975475,2.294757984339825,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2026-04-01,2036457.0,41.665996929280105,2.277915683660397,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2026-05-01,1938083.0,37.4989974327119,2.2613214294227855,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2026-06-01,1763573.0,33.331988647627206,2.234512538919568,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2026-07-01,1491057.0,29.164991694036722,2.219733178946211,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2026-08-01,1324598.0,24.99799528554577,2.2080329753630914,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2026-09-01,1017930.9999999999,20.830995146216157,2.2075325890458193,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2026-10-01,821992.0,16.663994408191797,2.197925672877595,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2026-11-01,596704.0,12.496988306749374,2.1988467878546145,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2026-12-01,417116.0,8.329999475765213,2.219847263830685,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+167011,https://www.mta.info/document/167011,xlsx,Mar2025,2025-03-01,,2027-01-01,220478.0,0.0,2.2142,2.16,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2025-04-01,2443787.0,49.999986072779656,2.463094603253066,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2025-05-01,2584179.0,49.99998539106323,2.4777241661665084,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2025-06-01,2645466.0,49.999995849156086,2.4929635813501294,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2025-07-01,2556244.0,49.9999899587549,2.4746140789376914,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2025-08-01,2649408.0,49.999991464193094,2.4530918433476456,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2025-09-01,2443308.0,49.99998731614531,2.4152655232578124,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2025-10-01,2466371.0,49.999990939724974,2.3865156870154576,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2025-11-01,2387391.0,49.99999566055983,2.3615651238108883,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2025-12-01,2503697.0,49.99998728764885,2.3390759676989674,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2026-01-01,2648076.0,49.99999026212943,2.3211977833717765,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2026-02-01,2394465.0,49.9999985125078,2.3072056795150484,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2026-03-01,2697726.0,49.99999961577493,2.2849440114377817,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2026-04-01,2240122.0,45.83299150102988,2.2687407401918294,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2026-05-01,2153448.0,41.66598696932927,2.2528884955197435,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2026-06-01,1984046.0,37.49898572294437,2.2281215772214957,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2026-07-01,1704094.0,33.331983523002684,2.2143908983894085,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2026-08-01,1545399.0,29.164982067228806,2.203599096479291,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2026-09-01,1221556.0,24.997988180761986,2.2024430160385604,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2026-10-01,1027539.0,20.830986372372227,2.193739740000136,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2026-11-01,795669.0,16.66398446975882,2.1933837798129625,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2026-12-01,625774.0,12.49699625990732,2.2055602778319328,2.18,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2027-01-01,441169.0,8.329989661910526,2.195591019767935,2.16,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
+170436,https://www.mta.info/document/170436,xlsx,Apr2025,2025-04-01,,2027-02-01,199363.0,4.162996620727007,2.1769999999999996,2.16,2025 Adopted Budget (February Plan) Forecasted Commodity Price,2025,exact,,False
