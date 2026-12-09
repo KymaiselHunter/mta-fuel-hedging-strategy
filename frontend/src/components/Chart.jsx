@@ -21,9 +21,19 @@ export function useHeightScale() {
 // Shared, recessive chart chrome: light grid, no dual axes, hover on by default.
 // `fill`: the chart takes whatever height its card has left (pages are sized to the window);
 // `height` is then only the minimum. Without `fill` it keeps a fixed, window-scaled height.
-export default function Chart({ data, layout = {}, height: designHeight = 300, fill = false, min = 120 }) {
+//
+// Dashboard filter actions (01 Data and 03 Result only; other pages pass none of these):
+// `onRange`: the chart is a linked time view. Dragging across it picks a month range (x only) and hands
+//   Plotly's relayout event to the page, which applies the range to every view; double-click zooms all back out.
+// `onSelect`: clicking a mark hands the Plotly point to the page (to select a policy / month group).
+// `locked`: no zoom at all (category bar charts), so a click only selects.
+export default function Chart({ data, layout = {}, height: designHeight = 300, fill = false, min = 120, onRange, onSelect, locked }) {
   const scaled = Math.round(designHeight * useHeightScale())
+  const linked = onRange ? { dragmode: 'zoom' } : locked ? { dragmode: false } : {}
+  const lockX = locked ? { fixedrange: true } : {}
+  const lockY = onRange || locked ? { fixedrange: true } : {}
   const base = {
+    ...linked,
     ...(fill ? { autosize: true } : { height: scaled }),
     margin: { l: 48, r: 16, t: 8, b: 36 },
     paper_bgcolor: 'rgba(0,0,0,0)',
@@ -33,13 +43,16 @@ export default function Chart({ data, layout = {}, height: designHeight = 300, f
     hovermode: 'x unified',
     hoverlabel: { bgcolor: INK.card, bordercolor: INK.line, font: { color: INK.text, size: 12 } },
     // automargin: Plotly grows the margin to fit two-line or long tick labels instead of cutting them off.
-    xaxis: { gridcolor: 'rgba(0,0,0,0)', linecolor: INK.line, tickcolor: INK.line, ticks: 'outside', automargin: true, ...monthTicks(data, layout.xaxis), ...layout.xaxis },
-    yaxis: { gridcolor: INK.grid, zeroline: false, linecolor: 'rgba(0,0,0,0)', automargin: true, ...layout.yaxis },
+    xaxis: { gridcolor: 'rgba(0,0,0,0)', linecolor: INK.line, tickcolor: INK.line, ticks: 'outside', automargin: true, ...monthTicks(data, layout.xaxis), ...lockX, ...layout.xaxis },
+    yaxis: { gridcolor: INK.grid, zeroline: false, linecolor: 'rgba(0,0,0,0)', automargin: true, ...lockY, ...layout.yaxis },
     bargap: 0.25,
   }
   const { xaxis, yaxis, ...rest } = layout
   const plot = (
-    <Plot data={data} layout={{ ...base, ...rest }} config={{ displayModeBar: false, responsive: true }}
+    <Plot data={data} layout={{ ...base, ...rest }} config={{ displayModeBar: false, responsive: true, doubleClick: onRange ? 'autosize' : 'reset+autosize' }}
+      onRelayout={onRange} onDoubleClick={onRange ? () => onRange({ 'xaxis.autorange': true }) : undefined}
+      onClick={onSelect ? (ev) => ev?.points?.[0] && onSelect(ev.points[0], ev.event) : undefined}
+      className={onRange || onSelect ? 'xf-plot' : undefined}
       useResizeHandler style={{ width: '100%', height: fill ? '100%' : scaled }} />
   )
   // The minimum height also shrinks with the window, so short windows don't push cards past their row.

@@ -8,16 +8,21 @@ export function Kpi({ label, value, foot, color, highlight }) {
   )
 }
 
-export function Card({ title, sub, right, children, style, className = '', onPick, picked }) {
+export function Card({ title, sub, right, children, style, className = '', onPick, picked, onExpand, expanded }) {
   // onPick: clicking the card tells the assistant which chart the user means (it shows questions about it).
+  // onExpand: a ⤢ button that gives this view the whole page body (taller, easier to read); Esc or ⤡ goes back.
+  const expand = onExpand && (
+    <button className="expand" onClick={(e) => { e.stopPropagation(); onExpand() }} title={expanded ? 'Back to the dashboard (Esc)' : 'Enlarge this chart'}
+      aria-label={expanded ? 'Back to the dashboard' : 'Enlarge this chart'}>{expanded ? '⤡' : '⤢'}</button>
+  )
   return (
-    <div className={`card ${className}${onPick ? ' pickable' : ''}${picked ? ' picked' : ''}`} style={style} onClick={onPick}>
-      {(title || right) && (
+    <div className={`card ${className}${onPick ? ' pickable' : ''}${picked ? ' picked' : ''}${expanded ? ' expanded' : ''}`} style={style} onClick={onPick}>
+      {(title || right || expand) && (
         // Title and controls share the first row; the subtitle runs full width under them.
         // On short windows the subtitle collapses into the ⓘ next to the title (same text on hover).
         <div className="card-head">
           <h3>{title}{typeof sub === 'string' && <span className="sub-tip"><Tip text={sub} /></span>}</h3>
-          {right}
+          {(right || expand) && <div className="card-tools">{right}{expand}</div>}
         </div>
       )}
       {sub && <div className="sub card-sub">{sub}</div>}
@@ -26,15 +31,18 @@ export function Card({ title, sub, right, children, style, className = '', onPic
   )
 }
 
+// Items with `onClick` are filter buttons (click a series to filter every view on the page to it);
+// `dim` greys out a series the current filter leaves out.
 export function Legend({ items }) {
   return (
     <div className="legend">
-      {items.map((it) => (
-        <span key={it.label}>
-          <i className={`${it.box ? 'box' : ''} ${it.dash ? 'dash' : ''}`} style={{ background: it.color, color: it.color }} />
-          {it.label}
-        </span>
-      ))}
+      {items.map((it) => {
+        const body = <><i className={`${it.box ? 'box' : ''} ${it.dash ? 'dash' : ''}`} style={{ background: it.color, color: it.color }} />{it.label}</>
+        return it.onClick
+          ? <button key={it.label} className={`lg-btn${it.on ? ' on' : ''}${it.dim ? ' dim' : ''}`} aria-pressed={!!it.on}
+              onClick={(e) => { e.stopPropagation(); it.onClick() }} title={it.title || 'Click to filter the page to this; click more to compare'}>{body}</button>
+          : <span key={it.label} className={it.dim ? 'dim' : undefined}>{body}</span>
+      })}
     </div>
   )
 }
