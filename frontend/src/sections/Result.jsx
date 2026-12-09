@@ -29,7 +29,6 @@ export default function Result({ data, section, total, setContext, next, onNext 
   const avg = Object.fromEntries(ORDER.map((k) => [k, months.reduce((s, m) => s + m[k], 0) / months.length]))
   const dollars = Object.fromEntries(ORDER.map((k) => [k, months.reduce((s, m) => s + m.gallons * m[k], 0)]))
   const saved = (k) => dollars.unhedged - dollars[k] // positive = cheaper than not hedging
-  const helped = months.filter((m) => m.spot > m.hedge).length
   const covs = months.map((m) => m.reported_coverage)
   const avgCov = covs.reduce((t, c) => t + c, 0) / covs.length, minCov = Math.min(...covs), maxCov = Math.max(...covs)
   const avgHedged = months.reduce((t, m) => t + m.reported_coverage * m.gallons, 0) / months.length
@@ -47,7 +46,6 @@ export default function Result({ data, section, total, setContext, next, onNext 
     saved: { label: `Saved vs not hedging · ${range}`, suggest: [saved('reported') < 0 ? `Why did MTA’s hedging cost money in ${range}?` : `How did MTA’s hedging save money in ${range}?`, 'Was hedging a mistake if it cost money?', 'Could MTA ever capture the perfect-foresight saving?'] },
     monthly: { label: `Monthly fuel cost · ${range}`, suggest: ['Which month cost MTA the most?', 'Why did costs rise in 2026?', 'In which months did hedging pay off?'] },
     hedged: { label: `How much was hedged each month · ${range}`, suggest: ['Why does MTA hedge about half its fuel every month?', 'Why does perfect foresight hedge all or nothing?', 'How many gallons did MTA lock in?'] },
-    coverage: { label: `Did hedging help that month? · ${range}`, suggest: ['What makes a month green or red?', 'Why does perfect foresight hedge only 0% or 100%?', 'Did MTA hedge more in the green months?'] },
   }
   useEffect(() => { setContext(pick ? questions[pick] : { label: range, suggest: questions.saved.suggest }) }, [pick, from, to])
   useEffect(() => () => setContext(null), [])
@@ -75,7 +73,7 @@ export default function Result({ data, section, total, setContext, next, onNext 
         } />
       <div className="banner hind"><b>Benchmark, not a strategy.</b> Perfect foresight uses prices nobody knew when hedges were placed, so it is the ceiling on what hedging could have done. Dollars are estimates: gallons × cost per gallon.</div>
 
-      <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,0.9fr)' }}>
+      <div className="grid g-1-1 fill">
         <Card title={costUnit === 'gal' ? 'Average cost per gallon' : 'Total fuel cost'}
           sub={costUnit === 'gal' ? `Each month counts equally · ${range}` : `${(gallons / 1e6).toFixed(1)}M estimated gallons × cost per gallon · ${range}`}
           right={<span onClick={(e) => e.stopPropagation()}><Chips value={costUnit} onChange={setCostUnit} options={[{ value: 'usd', label: '$ total' }, { value: 'gal', label: '$ / gal' }]} /></span>}
@@ -86,6 +84,19 @@ export default function Result({ data, section, total, setContext, next, onNext 
             hovertemplate: costUnit === 'gal' ? '%{x}: %{y:$.3f}/gal<extra></extra>' : '%{x}: %{text}<extra></extra>',
           }]} layout={barLayout(Math.max(...ORDER.map((k) => (costUnit === 'gal' ? avg[k] : dollars[k]))) * 1.18, 0, costUnit !== 'gal')} />
         </Card>
+        <Card title="Saved vs not hedging" sub="Above zero: cheaper than buying all fuel at market price. Red below zero: cost more." {...pickProps('saved')}>
+          <Chart fill min={110} data={[{
+            x: HEDGED.map((k) => BARX[k]), y: HEDGED.map(saved), type: 'bar', marker: { color: HEDGED.map((k) => (saved(k) >= 0 ? POLICY[k].color : BAD)) },
+            text: HEDGED.map((k) => `${saved(k) >= 0 ? 'saved' : 'cost'} ${musd(Math.abs(saved(k)))}`), textposition: 'outside', cliponaxis: false,
+            hovertemplate: '%{x}: %{text}<extra></extra>',
+          }]} layout={(() => {
+            const hi = Math.max(0, ...HEDGED.map(saved)), lo = Math.min(0, ...HEDGED.map(saved)), pad = (hi - lo) * 0.16
+            return barLayout(hi + pad, lo < 0 ? lo - pad : 0)
+          })()} />
+        </Card>
+      </div>
+
+      <div className="grid g-1-1 fill">
         <Card title="How much was hedged each month"
           sub={covUnit === 'pct'
             ? `Share of fuel locked in · MTA averaged ${pct(avgCov)} (${pct(minCov)}–${pct(maxCov)}). Perfect foresight: 100% or 0%.`
@@ -103,19 +114,6 @@ export default function Result({ data, section, total, setContext, next, onNext 
               line: { color: INK.muted, dash: 'dot', width: 1.5, shape: 'hvh' }, hovertemplate: '%{y:.3s} gal' }] : []),
           ]} layout={{ barmode: 'group', bargap: 0.25, bargroupgap: 0.05, yaxis: covUnit === 'pct' ? { tickformat: '.0%', range: [0, 1.05] } : { tickformat: '~s', ticksuffix: ' gal' } }} />
         </Card>
-        <Card title="Saved vs not hedging" sub="Above zero: cheaper than buying all fuel at market price. Red below zero: cost more." {...pickProps('saved')}>
-          <Chart fill min={110} data={[{
-            x: HEDGED.map((k) => BARX[k]), y: HEDGED.map(saved), type: 'bar', marker: { color: HEDGED.map((k) => (saved(k) >= 0 ? POLICY[k].color : BAD)) },
-            text: HEDGED.map((k) => `${saved(k) >= 0 ? 'saved' : 'cost'} ${musd(Math.abs(saved(k)))}`), textposition: 'outside', cliponaxis: false,
-            hovertemplate: '%{x}: %{text}<extra></extra>',
-          }]} layout={(() => {
-            const hi = Math.max(0, ...HEDGED.map(saved)), lo = Math.min(0, ...HEDGED.map(saved)), pad = (hi - lo) * 0.16
-            return barLayout(hi + pad, lo < 0 ? lo - pad : 0)
-          })()} />
-        </Card>
-      </div>
-
-      <div className="grid g-1-1 fill">
         <Card title="Monthly fuel cost by policy" sub={unit === 'usd' ? 'Estimated dollars each month · hover a month to compare' : 'Cost per gallon each month · hover a month to compare'}
           right={<span onClick={(e) => e.stopPropagation()}><Chips value={unit} onChange={setUnit} options={[{ value: 'usd', label: '$ total' }, { value: 'gal', label: '$ / gal' }]} /></span>} {...pickProps('monthly')}>
           <Legend items={ORDER.map((k) => ({ label: SHORT[k], color: POLICY[k].color, dash: !!POLICY[k].dash }))} />
@@ -123,15 +121,6 @@ export default function Result({ data, section, total, setContext, next, onNext 
             x, y: months.map((m) => (unit === 'usd' ? m.gallons * m[k] : m[k])), name: SHORT[k], type: 'scatter', mode: 'lines+markers', marker: { size: 4 },
             line: { color: POLICY[k].color, width: 2, dash: POLICY[k].dash }, hovertemplate: unit === 'usd' ? '%{y:$.3s}' : '%{y:$.3f}/gal',
           }))} layout={{ yaxis: unit === 'usd' ? { tickprefix: '$', tickformat: '~s' } : { tickprefix: '$', tickformat: '.2f' } }} />
-        </Card>
-        <Card title="Did hedging help that month?" sub={`Bar = share of fuel MTA had locked in. Green: locked price below market, so hedging saved money (${helped} of ${months.length} months). Red: it cost money.`} {...pickProps('coverage')}>
-          <Legend items={[{ label: 'Hedging saved money', color: GOOD, box: true }, { label: 'Hedging cost money', color: BAD, box: true }]} />
-          <Chart fill min={100} data={[{
-            x, y: months.map((m) => m.reported_coverage), type: 'bar', name: 'MTA coverage',
-            marker: { color: months.map((m) => (m.spot > m.hedge ? GOOD : BAD)) },
-            customdata: months.map((m) => [m.hedge, m.spot, m.gallons * (m.unhedged - m.reported)]),
-            hovertemplate: 'MTA locked in %{y:.0%}<br>Locked price %{customdata[0]:$.2f} vs market %{customdata[1]:$.2f}<br>Saved vs not hedging: %{customdata[2]:$.3s}<extra></extra>',
-          }]} layout={{ hovermode: 'closest', yaxis: { tickformat: '.0%', range: [0, 1] } }} />
         </Card>
       </div>
       <Takeaway next={next} onNext={onNext}>

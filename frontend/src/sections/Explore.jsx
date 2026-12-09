@@ -9,13 +9,20 @@ export default function Explore({ data, section, total, next, onNext }) {
   const { meta } = data
   const [view, setView] = useState('prices')
   const [range, setRange] = useState('all')
-  // Hedge build-up: how one fuel month's coverage was bought over the monthly reports before it.
+  // Hedge coverage card: final coverage per month, or what MTA bought in each monthly report.
   const [covView, setCovView] = useState('final')
-  const [fm, setFm] = useState(months.find((m) => m.month === '2026-06')?.month || months.at(-1).month)
-  const history = data.explore.build_up?.[fm] || []
-  const steps = history.map((r, i) => ({ ...r, added: i === 0 ? 0 : Math.max(0, (r.hedged - history[i - 1].hedged) / r.expected) }))
-  const buys = steps.filter((r) => r.added > 0)
-  const avgAdd = buys.length ? buys.reduce((t, r) => t + r.added, 0) / buys.length : 0
+  const buys = data.explore.purchases || []
+  const reportMonths = (() => { // every month from the first to the last report, so a missing report shows as a gap
+    if (!buys.length) return []
+    const out = []; let [y, m] = buys[0].report.split('-').map(Number)
+    const end = buys.at(-1).report
+    for (;;) { const k = `${y}-${String(m).padStart(2, '0')}`; out.push(k); if (k === end) break; m += 1; if (m > 12) { m = 1; y += 1 } }
+    return out
+  })()
+  const buyBy = Object.fromEntries(buys.map((b) => [b.report, b]))
+  const steady = buys.filter((b) => b.fuel_months >= 10)
+  const steadyShare = steady.length ? [...steady].map((b) => b.avg_share).sort((p, q) => p - q)[Math.floor(steady.length / 2)] : 0 // median, so the Nov 2026 catch-up doesn't skew it
+  const hind = Object.fromEntries(data.hindsight.months.map((m) => [m.month, m]))
   const x = months.map((m) => toDate(m.month))
   const peak = months.reduce((a, b) => (b.spot > a.spot ? b : a))
   const helped = months.map((m) => m.hedge < m.spot)
@@ -48,7 +55,7 @@ export default function Explore({ data, section, total, next, onNext }) {
         <Kpi label="Open positions today" value={data.exposure.kpis.open_positions} foot={`${monthLong(meta.latest_report)} report`} />
       </div>
 
-      <div className="grid g-2-1 fill" style={{ flexGrow: 1.25 }}>
+      <div className="grid fill" style={{ flexGrow: 1.25, gridTemplateColumns: 'minmax(0,1.3fr) minmax(0,1fr)' }}>
         <Card title="MTA hedge price vs. NY Harbor diesel spot"
           sub={`USD per gallon · ${meta.evaluated_months} evaluated fuel months · hover a month for exact values`}
           right={<Chips value={view} onChange={setView} options={[{ value: 'prices', label: 'Prices' }, { value: 'spread', label: 'Spread (spot − hedge)' }]} />}>
@@ -60,24 +67,14 @@ export default function Explore({ data, section, total, next, onNext }) {
             annotations: view === 'prices' ? [{ x: toDate(peak.month), y: peak.spot, text: `Peak ${usd(peak.spot)}`, showarrow: true, arrowhead: 0, ax: -40, ay: -10, font: { size: 11, color: INK.text } }] : [],
           }} />
         </Card>
-        <Card title="When did hedging help?" sub="Green = hedge cheaper than spot that month. Darker = bigger gap.">
-          <div style={{ display: 'flex', gap: 3, margin: '8px 0 4px' }}>
-            {months.map((m, i) => (
-              <div key={m.month} title={`${monthLong(m.month)}: spot ${usd(m.spot)}, hedge ${usd(m.hedge)}`}
-                style={{ flex: 1, height: 34, borderRadius: 3, background: helped[i] ? GOOD : BAD, opacity: 0.35 + Math.min(Math.abs(m.spot - m.hedge) / 1.5, 0.65),
-                  color: '#fff', fontSize: 9, fontWeight: 700, display: 'grid', placeItems: 'end center', paddingBottom: 3 }}>
-                {monthLabel(m.month)[0]}
-              </div>
-            ))}
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: INK.faint }}>
-            <span>{monthLabel(months[0].month)}</span><span>{monthLabel(months.at(-1).month)}</span>
-          </div>
-          <div className="split" style={{ marginTop: 8 }}>
-            <div><b style={{ color: GOOD }}>{kpis.months_hedge_helped} months</b><div className="sub">hedge price below spot → hedging saved money</div></div>
-            <div><b style={{ color: BAD }}>{kpis.months_hedge_cost} months</b><div className="sub">hedge price above spot → hedging added cost</div></div>
-          </div>
-          <div className="note" style={{ marginTop: 8 }}>
+        <Card title="When did hedging help?" sub="Bar = share of fuel MTA had locked in. Green: locked price below market, so hedging saved money. Red: it cost money.">
+          <Legend items={[{ label: `Hedging saved money · ${kpis.months_hedge_helped} months`, color: GOOD, box: true }, { label: `Hedging cost money · ${kpis.months_hedge_cost} months`, color: BAD, box: true }]} />
+          <Chart fill min={90} data={[{
+            x, y: months.map((m) => m.coverage), type: 'bar', name: 'MTA coverage', marker: { color: helped.map((h) => (h ? GOOD : BAD)) },
+            customdata: months.map((m) => [m.hedge, m.spot, hind[m.month] ? hind[m.month].gallons * (hind[m.month].unhedged - hind[m.month].reported) : null]),
+            hovertemplate: 'MTA locked in %{y:.0%}<br>Locked price %{customdata[0]:$.2f} vs market %{customdata[1]:$.2f}<br>Saved vs not hedging: %{customdata[2]:$.3s}<extra></extra>',
+          }]} layout={{ hovermode: 'closest', yaxis: { tickformat: '.0%', range: [0, 0.6] }, margin: { l: 40, r: 8, t: 6, b: 28 } }} />
+          <div className="note" style={{ marginTop: 4 }}>
             The {kpis.months_hedge_cost} costly months were small (up to {usd(maxCost)}/gal). The {kpis.months_hedge_helped} helpful months were
             {maxHelp > 2 * maxCost ? ' large' : ''} (up to {usd(maxHelp)}/gal){firstBigHelp ? `, the big ones starting ${monthLong(firstBigHelp.month)}` : ''}.
           </div>
@@ -85,32 +82,21 @@ export default function Explore({ data, section, total, next, onNext }) {
       </div>
 
       <div className="grid g-1-1-1 fill">
-        <Card title="Hedge coverage" sub={covView === 'final'
+        <Card title={covView === 'final' ? 'Hedge coverage' : 'What MTA bought each month'} sub={covView === 'final'
             ? 'Share of each month’s fuel hedged, as of the last report before the month'
-            : 'Line: coverage so far. Bars: % of the month’s fuel bought in that report.'}
-          right={<Chips value={covView} onChange={setCovView} options={[{ value: 'final', label: 'Final' }, { value: 'build', label: 'Build-up' }]} />}>
+            : `Gallons added in each monthly report. Usually ~${pct(steadyShare, 1)} of each of the next 11 or so months’ fuel.`}
+          right={<Chips value={covView} onChange={setCovView} options={[{ value: 'final', label: 'Final' }, { value: 'buys', label: 'Bought' }]} />}>
           {covView === 'final' ? (
             <Chart fill min={100} data={[{ x, y: months.map((m) => m.coverage), type: 'bar', marker: { color: POLICY.reported.color }, hovertemplate: '%{y:.0%} hedged<extra></extra>', name: 'Coverage' }]}
               layout={{ hovermode: 'closest', yaxis: { tickformat: '.0%', range: [0, 1] }, shapes: [{ type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 0.5, y1: 0.5, line: { color: INK.muted, dash: 'dash', width: 1 } }],
                 annotations: [{ xref: 'paper', x: 1, y: 0.5, text: '50% target', showarrow: false, yshift: 9, xanchor: 'right', font: { size: 10 } }] }} />
           ) : (
-            <>
-              <div className="range" style={{ marginBottom: 4 }}>
-                <span>Fuel month</span>
-                <select value={fm} onChange={(e) => setFm(e.target.value)} aria-label="Fuel month">
-                  {months.map((m) => <option key={m.month} value={m.month}>{monthLong(m.month)}</option>)}
-                </select>
-                <span>{buys.length} purchases · avg +{pct(avgAdd, 1)} each</span>
-              </div>
-              <Chart fill min={90} data={[
-                { x: steps.map((r) => `${r.lead} mo`), y: steps.map((r) => r.added), type: 'bar', name: 'Bought this report', marker: { color: POLICY.reported.color },
-                  customdata: steps.map((r) => [monthLabel(r.report), r.hedged]), hovertemplate: 'Report %{customdata[0]}<br>Bought +%{y:.1%} of the month’s fuel<extra></extra>' },
-                { x: steps.map((r) => `${r.lead} mo`), y: steps.map((r) => r.coverage), type: 'scatter', mode: 'lines+markers', name: 'Coverage so far',
-                  line: { color: INK.text, width: 2, shape: 'hv' }, marker: { size: 4, color: INK.text },
-                  customdata: steps.map((r) => [monthLabel(r.report), r.hedged]), hovertemplate: 'Report %{customdata[0]}<br>%{y:.0%} hedged · %{customdata[1]:.3s} gal<extra></extra>' },
-              ]} layout={{ hovermode: 'closest', xaxis: { title: { text: 'months before the fuel month', font: { size: 10 } }, tickangle: 0, nticks: 8 },
-                yaxis: { tickformat: '.0%', range: [0, Math.max(0.6, ...steps.map((r) => r.coverage)) * 1.1] }, margin: { l: 40, r: 8, t: 6, b: 40 } }} />
-            </>
+            <Chart fill min={100} data={[{
+              x: reportMonths.map(toDate), y: reportMonths.map((k) => (buyBy[k] ? buyBy[k].gallons : null)), type: 'bar', name: 'Bought', marker: { color: POLICY.reported.color },
+              customdata: reportMonths.map((k) => (buyBy[k] ? [buyBy[k].fuel_months, buyBy[k].avg_share, buyBy[k].first ? `${monthLabel(buyBy[k].first)}–${monthLabel(buyBy[k].last)}` : 'none'] : [0, 0, 'no report'])),
+              hovertemplate: '+%{y:.3s} gal<br>across %{customdata[0]} fuel months (%{customdata[2]})<br>≈ +%{customdata[1]:.1%} of each month’s fuel<extra></extra>',
+            }]} layout={{ hovermode: 'closest', yaxis: { tickformat: '~s', ticksuffix: ' gal' }, margin: { l: 52, r: 8, t: 6, b: 28 },
+              annotations: reportMonths.filter((k) => !buyBy[k]).map((k) => ({ x: toDate(k), y: 0, yanchor: 'bottom', text: 'no<br>report', showarrow: false, font: { size: 9, color: INK.muted } })) }} />
           )}
         </Card>
         <Card title="NY Harbor diesel, 20 years" sub={`FRED MDFUELNYH · ${monthLong(fred_history[0].month)} – ${monthLong(fred_history.at(-1).month)}`}
