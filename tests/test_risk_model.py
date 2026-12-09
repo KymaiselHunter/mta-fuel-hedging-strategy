@@ -74,6 +74,30 @@ class RiskModelTests(unittest.TestCase):
         for name, c in centres.items():
             np.testing.assert_allclose(paths[labels == name].mean(axis=0), c)
 
+    def test_regret_dial_gives_in_between_coverage_and_matches_brute_force(self):
+        ns = self.ns
+        rng = np.random.default_rng(3)
+        Q, H, K, F = np.array([1.0]), np.array([0.3]), np.array([2.0]), np.array([3.0])
+        S = 3.4 * np.exp(rng.normal(0, 0.3, size=(400, 1)))      # spot expected above the hedge price
+        p = np.full(400, 1 / 400)
+        x0 = ns['solve_risk_plan'](Q, H, K, F, S, p, 0.0)
+        self.assertAlmostEqual(x0[0], 0.7, places=6)              # no regret: hedge fully
+        obj = lambda x: (ns['risk_summary'](ns['path_costs'](x, Q, H, K, F, S), p)['expected']
+                         + ns['regret_penalty'](x, Q, H, F, S, p, 0.5))
+        x = ns['solve_risk_plan'](Q, H, K, F, S, p, 0.0, regret=0.5)
+        self.assertTrue(0.0 < x[0] < 0.7)                         # regret pulls it off the end
+        best = min(obj(np.array([g])) for g in np.linspace(0, 0.7, 701))
+        self.assertLessEqual(obj(x), best * 1.001)
+
+    def test_min_new_and_volume_range_bound_the_plan(self):
+        ns = self.ns
+        Q, H, K = np.array([1.0, 1.0]), np.array([0.2, 0.97]), np.array([2.0, 2.0])
+        S = np.array([[2.0, 2.0], [2.2, 2.1]]); p = np.array([0.5, 0.5])
+        x = ns['solve_risk_plan'](Q, H, K, np.array([3.0, 3.0]), S, p, 0.0, min_new=0.04, volume_range=0.05)
+        np.testing.assert_allclose(x, [0.04, 0.0], atol=1e-9)     # hedging loses money: stop at the floor
+        x = ns['solve_risk_plan'](Q, H, K, np.array([1.0, 1.0]), S, p, 0.0, min_new=0.04, volume_range=0.05)
+        np.testing.assert_allclose(H + x, [0.95, 0.97], atol=1e-9)  # hedging pays: stop at 95%, never sell
+
 
 if __name__ == '__main__':
     unittest.main()
