@@ -9,12 +9,16 @@ import { monthLabel } from '../format'
 
 // Page-wide month range over `keys` ('YYYY-MM', sorted). Indices into keys, so the year dropdown and
 // From/To pickers stay in step with whatever a chart drag picked.
-export function useMonthRange(keys) {
+// `outside`: a drag may reach past the page's months (01 Data's 20-year chart). Every view then shows that exact
+// window (`win`), empty where there is no hedge data; `from`/`to` keep only the months that exist inside it
+// (from > to when none do).
+export function useMonthRange(keys, { outside = false } = {}) {
   const last = keys.length - 1
   const [from, setFrom] = useState(0)
   const [to, setTo] = useState(last)
-  const isAll = from === 0 && to === last
-  const set = (a, b) => { setFrom(a); setTo(b) }
+  const [win, setWin] = useState(null) // [lo, hi] 'YYYY-MM-DD' when the window reaches past the data
+  const isAll = from === 0 && to === last && !win
+  const set = (a, b, w = null) => { setFrom(a); setTo(b); setWin(w) }
   const reset = () => set(0, last)
   // Plotly relayout after a drag-zoom: keep the months whose bar/point (1st of the month) is inside the dragged span.
   // A double-click (autorange) zooms every view back out.
@@ -26,6 +30,8 @@ export function useMonthRange(keys) {
     if (a == null || b == null) return
     const lo = String(a).slice(0, 10), hi = String(b).slice(0, 10)
     const inside = keys.map((k, i) => [`${k}-01`, i]).filter(([d]) => d >= lo && d <= hi).map(([, i]) => i)
+    const past = outside && (lo < `${keys[0]}-01` || hi > `${keys[last]}-15`)
+    if (past) return inside.length ? set(inside[0], inside.at(-1), [lo, hi]) : set(1, 0, [lo, hi])
     if (inside.length) return set(inside[0], inside.at(-1))
     // Narrow drag between two months: take the month nearest the middle (if it is inside the page's months at all).
     if (hi < `${keys[0]}-01` || lo > `${keys[last]}-01`) return
@@ -34,8 +40,39 @@ export function useMonthRange(keys) {
     keys.forEach((k, i) => { if (Math.abs(Date.parse(`${k}-01`) - mid) < Math.abs(Date.parse(`${keys[best]}-01`) - mid)) best = i })
     set(best, best)
   }
-  const label = isAll ? `all ${keys.length} months` : from === to ? monthLabel(keys[from]) : `${monthLabel(keys[from])} – ${monthLabel(keys[to])}`
-  return { from, to, set, setFrom, setTo, reset, isAll, onRelayout, label, first: keys[from], last: keys[to] }
+  const winFirst = win?.[0].slice(0, 7), winLast = win?.[1].slice(0, 7)
+  const label = win ? (winFirst === winLast ? monthLabel(winFirst) : `${monthLabel(winFirst)} – ${monthLabel(winLast)}`)
+    : isAll ? `all ${keys.length} months` : from === to ? monthLabel(keys[from]) : `${monthLabel(keys[from])} – ${monthLabel(keys[to])}`
+  const empty = from > to
+  return {
+    from, to, win, empty, set, setFrom: (i) => set(i, to), setTo: (i) => set(from, i), reset, isAll, onRelayout, label,
+    first: win ? winFirst : keys[from], last: win ? winLast : keys[to],
+    // x-axis range every monthly view should use: the dragged window, or (null) Plotly's own fit to the months shown.
+    xrange: win,
+  }
+}
+
+// Full screen and Spotlight for the views on a page (the ⋯ menu on each card). Esc leaves either.
+// Spotlight marks the page's <main> so everything else on it dims (styles.css).
+export function useViewModes() {
+  const [focus, setFocus] = useState(null)
+  const [spot, setSpot] = useState(null)
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') { setFocus(null); setSpot(null) } }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+  useEffect(() => {
+    const main = document.querySelector('.main')
+    main?.classList.toggle('spotlighting', !!spot && !focus)
+    return () => main?.classList.remove('spotlighting')
+  }, [spot, focus])
+  const props = (id, { expand = true } = {}) => ({
+    ...(expand ? { onExpand: () => { setFocus(focus === id ? null : id); setSpot(null) }, expanded: focus === id } : {}),
+    onSpot: () => setSpot(spot === id ? null : id), spotlit: spot === id && !focus,
+  })
+  const clear = () => { setFocus(null); setSpot(null) }
+  return { focus, spot, props, clear, active: !!(focus || spot) }
 }
 
 // Year preset + exact From/To months, one compact row. MTA's fiscal year is the calendar year.
@@ -44,7 +81,20 @@ export function RangePicker({ keys, range }) {
   const last = keys.length - 1
   const years = [...new Set(keys.map((k) => k.slice(0, 4)))]
   const span = (y) => [keys.findIndex((k) => k.startsWith(y)), last - [...keys].reverse().findIndex((k) => k.startsWith(y))]
-  const presetValue = from === 0 && to === last ? 'all' : years.find((y) => { const [a, b] = span(y); return a === from && b === to }) || ''
+  const presetValue = range.win ? '' : from === 0 && to === last ? 'all' : years.find((y) => { const [a, b] = span(y); return a === from && b === to }) || ''
+  // A window reaching past the data is shown as text (the month pickers only list months that have data).
+  if (range.win) {
+    return (
+      <div className="range">
+        <select value="" onChange={(e) => e.target.value && preset(e.target.value)} aria-label="Year">
+          <option value="all">All years</option>
+          {years.map((y) => <option key={y} value={y}>{y}</option>)}
+          <option value="">Custom</option>
+        </select>
+        <span className="pill win-pill">{range.label}{range.empty ? ' · no hedge data' : ''}</span>
+      </div>
+    )
+  }
   const preset = (y) => (y === 'all' ? set(0, last) : set(...span(y)))
   const sel = (v, onPick, lo, hi, label) => (
     <select value={v} onChange={(e) => onPick(+e.target.value)} aria-label={label}>
@@ -94,7 +144,7 @@ export function SelectChips({ label, items, selection }) {
 export function FilterBar({ keys, range, children, active, onReset, hint }) {
   // Esc also resets, like clearing a selection in Tableau.
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape' && active && !document.querySelector('.card.expanded')) onReset() }
+    const onKey = (e) => { if (e.key === 'Escape' && active && !document.querySelector('.card.expanded, .main.spotlighting')) onReset() }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   })

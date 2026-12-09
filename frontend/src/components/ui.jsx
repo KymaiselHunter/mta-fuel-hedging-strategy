@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+
 export function Kpi({ label, value, foot, color, highlight }) {
   return (
     <div className={`kpi${highlight ? ' hl' : ''}`}>
@@ -8,21 +10,40 @@ export function Kpi({ label, value, foot, color, highlight }) {
   )
 }
 
-export function Card({ title, sub, right, children, style, className = '', onPick, picked, onExpand, expanded }) {
+export function Card({ title, sub, right, children, style, className = '', onPick, picked, onExpand, expanded, onSpot, spotlit }) {
   // onPick: clicking the card tells the assistant which chart the user means (it shows questions about it).
-  // onExpand: a ⤢ button that gives this view the whole page body (taller, easier to read); Esc or ⤡ goes back.
-  const expand = onExpand && (
-    <button className="expand" onClick={(e) => { e.stopPropagation(); onExpand() }} title={expanded ? 'Back to the dashboard (Esc)' : 'Enlarge this chart'}
-      aria-label={expanded ? 'Back to the dashboard' : 'Enlarge this chart'}>{expanded ? '⤡' : '⤢'}</button>
+  // A ⋯ menu on the title row (like Power BI's "More options") with the view's display modes:
+  //   Full screen (onExpand): the view takes the whole page body; Spotlight (onSpot): the view is raised in place
+  //   and the rest of the dashboard dims but stays readable. Esc leaves either mode.
+  const [menu, setMenu] = useState(false)
+  useEffect(() => {
+    if (!menu) return
+    const close = () => setMenu(false)
+    window.addEventListener('click', close)
+    return () => window.removeEventListener('click', close)
+  }, [menu])
+  const item = (label, act) => <button role="menuitem" onClick={(e) => { e.stopPropagation(); setMenu(false); act() }}>{label}</button>
+  const more = (onExpand || onSpot) && (
+    <div className="more">
+      <button className={`expand${expanded || spotlit ? ' on' : ''}`} aria-haspopup="menu" aria-expanded={menu} title="More options"
+        onClick={(e) => { e.stopPropagation(); setMenu(!menu) }}>⋯</button>
+      {menu && (
+        <div className="more-menu" role="menu" onClick={(e) => e.stopPropagation()}>
+          {onExpand && item(expanded ? '⤡  Exit full screen' : '⤢  Full screen', onExpand)}
+          {onSpot && !expanded && item(spotlit ? '◎  Turn spotlight off' : '◎  Spotlight', onSpot)}
+        </div>
+      )}
+    </div>
   )
+  const spot = null, expand = more
   return (
-    <div className={`card ${className}${onPick ? ' pickable' : ''}${picked ? ' picked' : ''}${expanded ? ' expanded' : ''}`} style={style} onClick={onPick}>
-      {(title || right || expand) && (
+    <div className={`card ${className}${onPick ? ' pickable' : ''}${picked ? ' picked' : ''}${expanded ? ' expanded' : ''}${spotlit ? ' spotlit' : ''}`} style={style} onClick={onPick}>
+      {(title || right || expand || spot) && (
         // Title and controls share the first row; the subtitle runs full width under them.
         // On short windows the subtitle collapses into the ⓘ next to the title (same text on hover).
         <div className="card-head">
           <h3>{title}{typeof sub === 'string' && <span className="sub-tip"><Tip text={sub} /></span>}</h3>
-          {(right || expand) && <div className="card-tools">{right}{expand}</div>}
+          {(right || expand || spot) && <div className="card-tools">{right}{spot}{expand}</div>}
         </div>
       )}
       {sub && <div className="sub card-sub">{sub}</div>}

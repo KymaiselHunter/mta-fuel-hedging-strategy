@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Chart from '../components/Chart'
 import { Card, Chips, Legend, SectionHead, Takeaway } from '../components/ui'
-import { FilterBar, SelectChips, useMonthRange, useSelection, DIM } from '../components/Filters'
+import { FilterBar, SelectChips, useMonthRange, useSelection, useViewModes, DIM } from '../components/Filters'
 import { POLICY, INK, BAD, HINDSIGHT_ORDER as ORDER } from '../theme'
 import { usd, pct, monthLabel, toDate } from '../format'
 
@@ -28,7 +28,8 @@ export default function Result({ data, section, total, setContext, next, onNext 
   const [costUnit, setCostUnit] = useState('usd')
   const [covUnit, setCovUnit] = useState('pct')
   const [pick, setPick] = useState(null)
-  const [focus, setFocus] = useState(null) // the one view enlarged to the whole page body, or null
+  const modes = useViewModes() // full screen / spotlight (the ⋯ menu on each view)
+  const focus = modes.focus
 
   const { from, to } = time
   const months = all.slice(from, to + 1)
@@ -63,12 +64,7 @@ export default function Result({ data, section, total, setContext, next, onNext 
   // Coverage view: MTA vs perfect foresight by default; with a policy filter, the selected policies.
   const covPolicies = pol.active ? ORDER.filter((k) => pol.sel.includes(k)) : ['reported', 'optimum']
   const filtersOn = !time.isAll || pol.active
-  const resetAll = () => { time.reset(); pol.clear(); setFocus(null) }
-  useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape' && focus) setFocus(null) }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [focus])
+  const resetAll = () => { time.reset(); pol.clear(); modes.clear() }
 
   // What the assistant offers for each chart once it is clicked.
   const scope = [range, polLabel].filter(Boolean).join(' · ')
@@ -83,7 +79,7 @@ export default function Result({ data, section, total, setContext, next, onNext 
   useEffect(() => () => setContext(null), [])
   // Clicking a view picks it for the assistant (a second click on the title row un-picks it).
   const pickProps = (id) => ({ onPick: (e) => setPick(pick === id && e?.target?.closest?.('.card-head') ? null : id), picked: pick === id })
-  const expandProps = (id) => ({ onExpand: () => setFocus(focus === id ? null : id), expanded: focus === id })
+  const expandProps = (id) => modes.props(id)
 
   const barLayout = (max, min = 0, money = true) => ({
     hovermode: 'closest', margin: { l: 48, r: 6, t: 18, b: 34 }, xaxis: { tickangle: 0 },
