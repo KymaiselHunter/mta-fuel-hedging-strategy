@@ -57,7 +57,7 @@ export default function Market({ data, section, total, next, onNext }) {
           <div className="big-num">±{fmtM(t.Q - t.H)}</div>
           <div className="bar-track"><div className="bar-fill" style={{ width: pct(t.existing) }} /></div>
           <div className="sub">Hedged {pct(t.existing)} · open {mgal(t.Q - t.H)} gal</div>
-          <p className="note" style={{ marginTop: 'auto' }}>The other {pct(1 - t.existing)} of next year’s fuel is bought at whatever spot is that month. The model on 05 decides how much of it to lock in.</p>
+          <p className="note" style={{ marginTop: 'auto' }}>The other {pct(1 - t.existing)} floats with spot. Plan (05) decides how much to lock in.</p>
         </Card>
       </div>
 
@@ -68,7 +68,7 @@ export default function Market({ data, section, total, next, onNext }) {
             annotations: [{ x: sx[0], y: s.spot, text: `Spot today ${usd(s.spot)}`, showarrow: false, xanchor: 'left', yshift: 12, font: { size: 11, color: INK.text } }] }} />
         </Card>
         <Card title="The four futures" sub={`Price by ${monthLabel(rm.scenarios.months.at(-1))} · bad-year bill if MTA adds no new hedges`}>
-          <div className="fut-list scroll">
+          <div className="fut-list scroll compact">
             {SCEN.map((n, i) => (
               <div key={n} className="fut">
                 <span className="swatch" style={{ background: SCENARIO[SCEN_KEY[n]].color, width: 10, height: 10, borderRadius: 2 }} />

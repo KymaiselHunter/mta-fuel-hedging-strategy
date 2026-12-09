@@ -49,8 +49,8 @@ export default function Scenarios({ data, section, total, next, onNext, model, s
         </Card>
       </div>
 
-      <div className="grid g-1-1 fill" style={{ flexGrow: 0.7 }}>
-        <Card title="Best plan if you knew the future" sub={`Cheapest on average if that future were certain (dial 0, no regret), inside the ${pct(s.min_new)} minimum and the ${pct(s.max_coverage_effective)} ceiling`}>
+      <div className="grid g-1-1 fill compact" style={{ flexGrow: 1.15 }}>
+        <Card title="Best plan if you knew the future" sub={`Cheapest on average if that future were certain · same ${pct(s.min_new)}–${pct(s.max_coverage_effective)} bounds`}>
           <div className="scroll">
             <table className="t">
               <thead><tr><th>Future</th><th className="num">Coverage</th><th className="num">Required budget</th><th className="num">Your plan</th></tr></thead>
@@ -62,7 +62,7 @@ export default function Scenarios({ data, section, total, next, onNext, model, s
             </table>
           </div>
         </Card>
-        <Card title="Turn the two dials" sub={`Total coverage for the next ${s.horizon_months} months · regret (rows) × risk dial (columns) · your setting is outlined`}>
+        <Card title="Turn the two dials" sub="Total coverage, next 12 months · regret (rows) × risk dial (columns) · yours outlined">
           <div className="scroll">
             <table className="t">
               <thead><tr><th>Regret</th>{DIALS.map((d) => <th key={d} className="num">Dial {d.toFixed(2)}</th>)}</tr></thead>

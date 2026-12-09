@@ -512,3 +512,8 @@ table.sheet tfoot td.ref { background: var(--card); }
 table.t tr.hl td { color: var(--illus); font-weight: 700; }
 .sens .big-num { font-size: 26px; }
 @media (prefers-reduced-motion: reduce) { .ms-toggle span, .track .rail-done { transition: none; } }
+/* denser tables and lists where three blocks share a page */
+.compact table.t td { padding: 3px 6px; }
+.compact table.t th { padding: 3px 6px; }
+.compact .card .sub { margin-bottom: 3px; }
+.fut-list.compact .fut { padding: 3px 0; }
