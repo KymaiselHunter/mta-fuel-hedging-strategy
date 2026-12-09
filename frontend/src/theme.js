@@ -1,6 +1,6 @@
 // One palette for the whole app. A policy keeps the same color on every chart.
 // Light values were validated with the dataviz palette checker (chroma, CVD and contrast pass).
-// Dark values come from the Figma "v3 theme" collection: same hues, slightly brighter.
+// Dark values: Figma "v3 theme" hues, with text, grid and neutrals lifted for legibility (Dec 2026).
 // Unhedged and Normal are the neutral baseline gray and are always labeled.
 //
 // The exported objects are mutated in place by applyTheme(), and GOOD/BAD are live `let`
@@ -15,10 +15,10 @@ const PALETTES = {
     good: '#00704A', bad: '#D11F1F',
   },
   dark: {
-    policy: { unhedged: '#9A9B9E', reported: '#5B9CF2', constant_50: '#F28C33', optimum: '#2FB37A', risk: '#D65BCD' },
-    series: { spot: '#F1F1EE', hedge: '#5B9CF2', budget: '#9A9B9E', open: '#3A3C41' },
-    scenario: { bear: '#3FA2E8', normal: '#9A9B9E', bull: '#F0544C', stagflation: '#D6AE2B' },
-    ink: { text: '#F1F1EE', muted: '#A9ABAF', faint: '#7C7E83', grid: '#25272B', line: '#2C2E33', card: '#18191C', sub: '#1F2024', highlight: 'rgba(252,204,10,0.22)' },
+    policy: { unhedged: '#A6A8AC', reported: '#5B9CF2', constant_50: '#F28C33', optimum: '#2FB37A', risk: '#D65BCD' },
+    series: { spot: '#F5F5F2', hedge: '#5B9CF2', budget: '#A6A8AC', open: '#4A4E55' },
+    scenario: { bear: '#3FA2E8', normal: '#A6A8AC', bull: '#F0544C', stagflation: '#D6AE2B' },
+    ink: { text: '#F5F5F2', muted: '#C0C2C7', faint: '#93969C', grid: '#31343A', line: '#3A3D44', card: '#1B1D21', sub: '#24272C', highlight: 'rgba(252,204,10,0.22)' },
     good: '#2FB37A', bad: '#F0544C',
   },
 }

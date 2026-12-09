@@ -40,16 +40,17 @@
   color: var(--ink);
   background: var(--bg);
 }
-/* Dark mode: same layers, Figma "v3 theme" Dark values. The timeline nav stays black. */
+/* Dark mode: same layers as light. Tuned Dec 2026 for a dark room: deeper page, lifted cards with visible
+   edges, brighter secondary text and gridlines. The timeline nav stays black. */
 :root[data-theme='dark'] {
-  --bg: #0F1012;
-  --card: #18191C;
-  --sub: #1F2024;
-  --line: #2C2E33;
-  --grid: #25272B;
-  --ink: #F1F1EE;
-  --muted: #A9ABAF;
-  --faint: #7C7E83;
+  --bg: #0B0C0E;
+  --card: #1B1D21;
+  --sub: #24272C;
+  --line: #3A3D44;
+  --grid: #31343A;
+  --ink: #F5F5F2;
+  --muted: #C0C2C7;
+  --faint: #93969C;
   --nav: #000000;
   --nav-rail: #2E2E2E;
   --good: #2FB37A;
@@ -58,17 +59,17 @@
   --btn-bg: #F1F1EE;
   --btn-ink: #111111;
   --btn-hover: #D6D6D2;
-  --track: #2C2E33;
+  --track: #34373D;
   --blue: #5B9CF2;
   --tag-illus-bg: #2A1428; --tag-illus-ink: #EBA6E4;
   --tag-hind-bg: #2A2410; --tag-hind-ink: #F3D77A;
   --banner-illus-bg: #2A1428; --banner-illus-line: #5A2A55; --banner-illus-ink: #EBA6E4;
   --banner-hind-bg: #2A2410; --banner-hind-line: #5C4C12; --banner-hind-ink: #F3D77A;
-  --msg-user: #26282C;
-  --msg-bot: #2A2410;
-  --dash: #3A3C41;
+  --msg-user: #2B2E33;
+  --msg-bot: #2E2712;
+  --dash: #4C5057;
   --select: #3A3212;
-  --cell-input-bg: #3A3C41; --cell-input-ink: #F1F1EE;
+  --cell-input-bg: #41444B; --cell-input-ink: #F1F1EE;
   --cell-decision-bg: #4A3D0A; --cell-decision-ink: #FCE58A; --cell-decision-line: #C9A400;
   --cell-constraint-bg: #12301F; --cell-constraint-ink: #8FDDAE;
   --cell-objective-bg: #13284A; --cell-objective-ink: #A9CBF7; --cell-objective-line: #5B9CF2;
@@ -755,3 +756,7 @@ table.t.tight td { padding: 2px 6px; line-height: 1.3; }
 }
 
 .sugs .chip:disabled { opacity: .45; cursor: default; }
+
+/* Dark mode legibility: cards sit visibly above the page; crisper light-on-dark text. Light mode unchanged. */
+:root[data-theme='dark'] .card, :root[data-theme='dark'] .kpi { box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 2px 8px rgba(0,0,0,.45); }
+:root[data-theme='dark'] body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
