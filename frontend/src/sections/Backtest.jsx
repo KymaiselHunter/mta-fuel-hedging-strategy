@@ -68,7 +68,7 @@ export default function Backtest({ data, section, total, onRestart, model, strip
         </Card>
       </div>
 
-      <div className="grid g-1-1 fill" style={{ flexGrow: 0.75 }}>
+      <div className="grid g-1-1 fill compact" style={{ flexGrow: 0.95 }}>
         <Card title={`All rules on the ${months.length} past months`} sub={`Average and worst month, $/gal · regret ${model.regret.toFixed(2)} for every dial`}>
           <div className="scroll">
             <table className="t">
