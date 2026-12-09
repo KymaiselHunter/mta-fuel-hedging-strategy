@@ -25,6 +25,7 @@ export default function Explore({ data, section, total, next, onNext }) {
     months_hedge_helped: months.filter((m) => m.hedge < m.spot).length, months_hedge_cost: months.filter((m) => !(m.hedge < m.spot)).length,
   }
   const firstM = time.first, lastM = time.last
+  const mo = (k) => (k === 1 ? '1 month' : `${k} months`)
   const kind = (m) => (m.hedge < m.spot ? 'helped' : 'cost')
   const lit = months.map((m) => (outcome.has(kind(m)) ? 1 : DIM))
   const filtersOn = !time.isAll || outcome.active
@@ -108,15 +109,15 @@ export default function Explore({ data, section, total, next, onNext }) {
   const helpCard = (
     <Card key="help" title="When did hedging help?" sub="Bar = share of fuel MTA had locked in. Green: locked price below market, so hedging saved money. Red: it cost money. Click green or red to highlight those months everywhere."
       {...expandProps('help')}>
-      <Legend items={[outcomeLegend('helped', `Hedging saved money · ${kpis.months_hedge_helped} months`, GOOD), outcomeLegend('cost', `Hedging cost money · ${kpis.months_hedge_cost} months`, BAD)]} />
+      <Legend items={[outcomeLegend('helped', `Hedging saved money · ${mo(kpis.months_hedge_helped)}`, GOOD), outcomeLegend('cost', `Hedging cost money · ${mo(kpis.months_hedge_cost)}`, BAD)]} />
       <Chart fill min={90} onRange={time.onRelayout} onSelect={pickMonth} data={[{
         x, y: months.map((m) => m.coverage), type: 'bar', name: 'MTA coverage', marker: { color: helped.map((h) => (h ? GOOD : BAD)), opacity: lit },
         customdata: months.map((m) => [m.hedge, m.spot, hind[m.month] ? hind[m.month].gallons * (hind[m.month].unhedged - hind[m.month].reported) : null]),
         hovertemplate: 'MTA locked in %{y:.0%}<br>Locked price %{customdata[0]:$.2f} vs market %{customdata[1]:$.2f}<br>Saved vs not hedging: %{customdata[2]:$.3s}<extra></extra>',
       }]} layout={{ hovermode: 'closest', yaxis: { tickformat: '.0%', range: [0, 0.6] }, margin: { l: 40, r: 8, t: 6, b: 28 } }} />
       <div className="note fine-print" style={{ marginTop: 4 }}>
-        {kpis.months_hedge_cost ? <>The {kpis.months_hedge_cost} costly months were small (up to {usd(maxCost)}/gal). </> : <>No month in {time.label} cost money. </>}
-        {kpis.months_hedge_helped ? <>The {kpis.months_hedge_helped} helpful months were
+        {kpis.months_hedge_cost ? <>{kpis.months_hedge_cost === 1 ? 'The 1 costly month was small' : `The ${kpis.months_hedge_cost} costly months were small`} (up to {usd(maxCost)}/gal). </> : <>No month in {time.label} cost money. </>}
+        {kpis.months_hedge_helped ? <>{kpis.months_hedge_helped === 1 ? 'The 1 helpful month was' : `The ${kpis.months_hedge_helped} helpful months were`}
           {maxHelp > 2 * maxCost ? ' large' : ''} (up to {usd(maxHelp)}/gal){bigYears.length ? `, the big ones in ${listYears(bigYears)}` : ''}.</> : <>No month in {time.label} saved money.</>}
       </div>
     </Card>
@@ -193,9 +194,9 @@ export default function Explore({ data, section, total, next, onNext }) {
         } />
       <div className="kpis">
         <Kpi label="Evaluated fuel months" value={months.length} foot={rangeText} />
-        <Kpi label="Avg NY Harbor spot" value={usd(kpis.avg_spot)} foot={time.isAll ? 'per gallon, equal-month' : `per gallon, equal-month · ${time.label}`} color={SERIES.spot} />
+        <Kpi label="Avg NY Harbor spot" value={usd(kpis.avg_spot)} foot={time.isAll ? 'per gallon, equal-month' : `per gallon · ${time.label}`} color={SERIES.spot} />
         <Kpi label="Avg MTA hedge price" value={usd(kpis.avg_hedge)} color={SERIES.hedge}
-          foot={!time.isAll ? `per gallon, equal-month · ${time.label}` : `per gallon, equal-month${kpis.last_hedge != null ? ` · ${monthLabel(kpis.last_hedge_month)}: ${usd(kpis.last_hedge)}` : ''}`} />
+          foot={!time.isAll ? `per gallon · ${time.label}` : `per gallon, equal-month${kpis.last_hedge != null ? ` · ${monthLabel(kpis.last_hedge_month)}: ${usd(kpis.last_hedge)}` : ''}`} />
         <Kpi label="Avg reported coverage" value={pct(kpis.avg_coverage)} foot="near the 50% target" color={POLICY.reported.color} />
         <Kpi label="Open positions today" value={data.exposure.kpis.open_positions} foot={`${monthLong(meta.latest_report)} report`} />
       </div>
@@ -210,7 +211,7 @@ export default function Explore({ data, section, total, next, onNext }) {
       )}
       <Takeaway next={next} onNext={onNext}>
         <b>Takeaway.</b> From {monthLong(firstM)} to {monthLong(lastM)} MTA’s locked prices ran {usd(hedgeLo)}–{usd(hedgeHi)}/gal (average {usd(kpis.avg_hedge)}) while spot averaged {usd(kpis.avg_spot)}.
-        Hedging {kpis.months_hedge_cost ? `cost a little in ${kpis.months_hedge_cost} months (at most ${usd(maxCost)}/gal) and ` : ''}saved money in {kpis.months_hedge_helped}{bigYears.length ? `, most in the ${listYears(bigYears)} price spikes` : ''} (diesel peaked at {usd(peak.spot)} in {monthLong(peak.month)}).
+        Hedging {kpis.months_hedge_cost ? `cost a little in ${mo(kpis.months_hedge_cost)} (at most ${usd(maxCost)}/gal) and ` : ''}saved money in {kpis.months_hedge_helped}{bigYears.length ? `, most in the ${listYears(bigYears)} price spikes` : ''} (diesel peaked at {usd(peak.spot)} in {monthLong(peak.month)}).
       </Takeaway>
     </>
   )
