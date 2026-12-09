@@ -70,7 +70,7 @@ export default function Market({ data, section, total, next, onNext }) {
         <Card title="The four futures" sub={`Price by ${monthLabel(rm.scenarios.months.at(-1))} · bad-year bill if MTA adds no new hedges`}>
           <div className="fut-list scroll compact">
             {SCEN.map((n, i) => (
-              <div key={n} className="fut">
+              <div key={n} className="fut" title={`${n}: ${SCEN_NOTE[n]} · weight ${pct(s.weights[n])}`}>
                 <span className="swatch" style={{ background: SCENARIO[SCEN_KEY[n]].color, width: 10, height: 10, borderRadius: 2 }} />
                 <div className="grow"><b>{n}</b><div className="sub" style={{ margin: 0 }}>{SCEN_NOTE[n]} · weight {pct(s.weights[n])}</div></div>
                 <div className="r"><b>{usd(ends[i])}</b><div className="sub" style={{ margin: 0 }}>{fmtM(none.by_scenario[n].cvar, 0)}</div></div>
@@ -84,7 +84,7 @@ export default function Market({ data, section, total, next, onNext }) {
         <div className="price-cells">
           {rm.months.map((m) => <div key={m.month} title={m.price_source}>{monthLabel(m.month)}<b>{usd(m.new_hedge_price)}</b></div>)}
         </div>
-        <div className="sub" style={{ marginTop: 6, marginBottom: 0 }}>Implied layer prices come from MTA’s own {monthLong(data.meta.latest_report)} purchases; nearer months are interpolated toward spot {usd(s.spot)}. This is what the model pays for every new gallon it locks in.</div>
+        <div className="sub fine-print" style={{ marginTop: 6, marginBottom: 0 }}>Implied layer prices come from MTA’s own {monthLong(data.meta.latest_report)} purchases; nearer months are interpolated toward spot {usd(s.spot)}. This is what the model pays for every new gallon it locks in.</div>
       </Card>
 
       <Takeaway next={next} onNext={onNext}>

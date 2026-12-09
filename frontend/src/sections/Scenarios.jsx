@@ -49,10 +49,10 @@ export default function Scenarios({ data, section, total, next, onNext, model, s
         </Card>
       </div>
 
-      <div className="grid g-1-1 fill compact" style={{ flexGrow: 1.15 }}>
+      <div className="grid g-1-1 compact natural">
         <Card title="Best plan if you knew the future" sub={`Cheapest on average if that future were certain · same ${pct(s.min_new)}–${pct(s.max_coverage_effective)} bounds`}>
-          <div className="scroll">
-            <table className="t">
+          <div>
+            <table className="t tight">
               <thead><tr><th>Future</th><th className="num">Coverage</th><th className="num">Required budget</th><th className="num">Your plan</th></tr></thead>
               <tbody>{SCEN.map((n) => (
                 <tr key={n}><td><span className="cov"><span className="swatch" style={{ background: SCENARIO[SCEN_KEY[n]].color }} />{n}</span></td>
@@ -63,8 +63,8 @@ export default function Scenarios({ data, section, total, next, onNext, model, s
           </div>
         </Card>
         <Card title="Turn the two dials" sub="Total coverage, next 12 months · regret (rows) × risk dial (columns) · yours outlined">
-          <div className="scroll">
-            <table className="t">
+          <div>
+            <table className="t tight">
               <thead><tr><th>Regret</th>{DIALS.map((d) => <th key={d} className="num">Dial {d.toFixed(2)}</th>)}</tr></thead>
               <tbody>{DIALS.map((rg, i) => (
                 <tr key={rg}><td>{rg.toFixed(2)}</td>{grid[i].map((c, j) => {

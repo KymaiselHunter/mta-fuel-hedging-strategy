@@ -1,5 +1,6 @@
 import { SCENARIO, POLICY } from '../theme'
 import { pct } from '../format'
+import { Tip } from './ui'
 import { SCEN, SCEN_KEY } from '../riskModel'
 
 // The one "Your model" panel for 05 Plan, 06 Scenarios and 07 Backtest. It is rendered in the
@@ -27,9 +28,9 @@ export default function ModelStrip({ rm, model, setModel }) {
   return (
     <section className="model-strip" aria-label="Your model settings">
       <div className="ms-head">
-        <b>Your model</b>
-        <span className="ms-pill">Same panel, same place on 05 Plan · 06 Scenarios · 07 Backtest</span>
-        <span className="ms-note">Regret, min new hedge and fuel volume are the over-hedging cost: they keep months off 100%</span>
+        <b>Your model<Tip text="Regret, min new hedge and fuel volume are the over-hedging cost: they keep months off 100%. Settings marked notebook change in Part 5, then Run All." /></b>
+        <span className="ms-pill">Same panel on 05 Plan · 06 Scenarios · 07 Backtest</span>
+        <span className="ms-note">Regret, min new hedge and fuel volume keep months off 100%</span>
       </div>
       <div className="ms-row">
         <Slider label="Risk dial" value={model.dial} min={0} max={1} step={0.25} fmt={(v) => v.toFixed(2)} ends={['0 · average bill', '1 · bad years']}
@@ -51,7 +52,16 @@ export default function ModelStrip({ rm, model, setModel }) {
           <div className="ends"><span>Futures · Bear · Bull · Stagflation</span></div>
         </div>
       </div>
-      <div className="ms-row">
+      {/* Shorter windows: the notebook-locked settings as one line of read-only values instead of sliders */}
+      <div className="ms-locked" title="Set in the notebook (Part 5 settings), then Run All">
+        <span className="lock">notebook</span>
+        <span>Min new hedge <b>{pct(s.min_new)}</b></span>
+        <span>Max coverage <b>{pct(s.max_coverage)}</b></span>
+        <span>Fuel volume range <b>±{pct(s.volume_range)}</b></span>
+        <span>Bad-year cap <b>{cap ? `$${(cap / 1e6).toFixed(0)}M` : 'None'}</b></span>
+        <span>Ceiling <b>{pct(s.max_coverage_effective)}</b></span>
+      </div>
+      <div className="ms-row ms-locked-sliders">
         <Slider label="Min new hedge" isNew locked value={s.min_new} min={0} max={0.2} step={0.01} fmt={(v) => pct(v)} ends={['0%', '20% of the month']} />
         <Slider label="Max coverage" locked value={s.max_coverage} min={0.5} max={1} step={0.05} fmt={(v) => pct(v)} ends={['50%', '100%']} />
         <Slider label="Fuel volume range" isNew locked value={s.volume_range} min={0} max={0.2} step={0.01} fmt={(v) => `±${pct(v)}`} ends={['0%', '±20%']} />

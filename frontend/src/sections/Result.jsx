@@ -79,8 +79,13 @@ export default function Result({ data, section, total, setContext, next, onNext 
       <SectionHead section={section} total={total} lede="What hedging cost or saved MTA, per gallon and in dollars. Click any chart for questions about it in the assistant."
         tag={<span className="tag hind">Hindsight</span>}
         right={
+          // One compact row that never wraps: a year preset dropdown, then the exact month range.
           <div className="range">
-            <Chips value={presetValue} onChange={preset} options={[{ value: 'all', label: 'All' }, ...years.map((y) => ({ value: y, label: y }))]} />
+            <select value={presetValue} onChange={(e) => e.target.value && preset(e.target.value)} aria-label="Year">
+              <option value="all">All years</option>
+              {years.map((y) => <option key={y} value={y}>{y}</option>)}
+              {presetValue === '' && <option value="">Custom</option>}
+            </select>
             {sel(from, setFrom, 0, to)}<span>to</span>{sel(to, setTo, from, last)}
           </div>
         } />

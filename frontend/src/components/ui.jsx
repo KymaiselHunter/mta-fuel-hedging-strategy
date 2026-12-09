@@ -13,11 +13,14 @@ export function Card({ title, sub, right, children, style, className = '', onPic
   return (
     <div className={`card ${className}${onPick ? ' pickable' : ''}${picked ? ' picked' : ''}`} style={style} onClick={onPick}>
       {(title || right) && (
+        // Title and controls share the first row; the subtitle runs full width under them.
+        // On short windows the subtitle collapses into the ⓘ next to the title (same text on hover).
         <div className="card-head">
-          <div>{title && <h3>{title}</h3>}{sub && <div className="sub">{sub}</div>}</div>
+          <h3>{title}{typeof sub === 'string' && <span className="sub-tip"><Tip text={sub} /></span>}</h3>
           {right}
         </div>
       )}
+      {sub && <div className="sub card-sub">{sub}</div>}
       {children}
     </div>
   )

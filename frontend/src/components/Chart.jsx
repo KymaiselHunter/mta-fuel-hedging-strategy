@@ -32,8 +32,9 @@ export default function Chart({ data, layout = {}, height: designHeight = 300, f
     showlegend: false,
     hovermode: 'x unified',
     hoverlabel: { bgcolor: INK.card, bordercolor: INK.line, font: { color: INK.text, size: 12 } },
-    xaxis: { gridcolor: 'rgba(0,0,0,0)', linecolor: INK.line, tickcolor: INK.line, ticks: 'outside', ...layout.xaxis },
-    yaxis: { gridcolor: INK.grid, zeroline: false, linecolor: 'rgba(0,0,0,0)', ...layout.yaxis },
+    // automargin: Plotly grows the margin to fit two-line or long tick labels instead of cutting them off.
+    xaxis: { gridcolor: 'rgba(0,0,0,0)', linecolor: INK.line, tickcolor: INK.line, ticks: 'outside', automargin: true, ...monthTicks(data, layout.xaxis), ...layout.xaxis },
+    yaxis: { gridcolor: INK.grid, zeroline: false, linecolor: 'rgba(0,0,0,0)', automargin: true, ...layout.yaxis },
     bargap: 0.25,
   }
   const { xaxis, yaxis, ...rest } = layout
@@ -41,5 +42,16 @@ export default function Chart({ data, layout = {}, height: designHeight = 300, f
     <Plot data={data} layout={{ ...base, ...rest }} config={{ displayModeBar: false, responsive: true }}
       useResizeHandler style={{ width: '100%', height: fill ? '100%' : scaled }} />
   )
-  return fill ? <div className="chart-fill" style={{ minHeight: min }}>{plot}</div> : plot
+  // The minimum height also shrinks with the window, so short windows don't push cards past their row.
+  return fill ? <div className="chart-fill" style={{ minHeight: `min(${min}px, ${(min / 9).toFixed(1)}vh)` }}>{plot}</div> : plot
+}
+
+// Date axes: Plotly picks the tick spacing from the chart's width (so labels never collide) and
+// labels several years as plain years. Only short windows (two calendar years or less) get
+// month labels ("Jan '26") instead of Plotly's two-line month/year default.
+function monthTicks(data, xaxis = {}) {
+  if (xaxis.tickformat || xaxis.tickvals || xaxis.dtick) return {}
+  const xs = data?.[0]?.x
+  if (!xs?.length || typeof xs[0] !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(xs[0])) return {}
+  return new Set(xs.map((v) => v.slice(0, 4))).size > 2 ? {} : { tickformat: '%b ’%y' }
 }

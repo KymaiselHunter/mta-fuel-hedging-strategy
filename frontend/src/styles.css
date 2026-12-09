@@ -517,3 +517,119 @@ table.t tr.hl td { color: var(--illus); font-weight: 700; }
 .compact table.t th { padding: 3px 6px; }
 .compact .card .sub { margin-bottom: 3px; }
 .fut-list.compact .fut { padding: 3px 0; }
+
+/* ===================================================================================
+   Responsive pass: every page fits the window with no page scroll from 1280x720 up.
+   Charts take what their card has left; tables and text take their natural height.
+   =================================================================================== */
+.head { gap: 16px; }
+.head-left { min-width: 0; flex: 1 1 auto; }
+.head > :not(.head-left) { flex: none; }
+.eyebrow { white-space: nowrap; }
+h1 { font-size: clamp(20px, 0.9vw + 11px, 26px); white-space: nowrap; }
+
+/* card header: title + controls on one row, subtitle full width underneath */
+.card-head { align-items: center; }
+.card-head h3 { display: flex; align-items: center; min-width: 0; }
+.card > .card-sub { margin: 2px 0 6px; }
+.sub-tip { display: none; }
+.grid.fill { grid-template-rows: minmax(0, 1fr); }
+.grid.natural { flex: none !important; }
+
+/* 03 Result: range presets as one dropdown row */
+.range { flex-wrap: nowrap; white-space: nowrap; }
+
+/* 02 Optimization: dense month picker (one column per month, year labels underneath) */
+.months.dense .mcol { min-width: 0; padding: 2px 0 3px; }
+.months.dense .mcol .bar { width: 66%; }
+.months.dense .mcol .axis { margin: 2px 0 3px; }
+.months.dense .mcol .mdot { width: 8px; height: 8px; border-width: 1.5px; margin-bottom: 0; }
+.months.dense .mcol.sel .mdot { width: 12px; height: 12px; margin: -2px 0 -2px; border-width: 2px; }
+.yr-span { font-size: 10px; color: var(--faint); text-align: center; border-left: 1px solid var(--line); padding-top: 1px; white-space: nowrap; }
+.picker-legend { flex-wrap: nowrap; white-space: nowrap; }
+table.sheet td:first-child { white-space: nowrap; }
+.selsheet { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 4px 8px; align-items: center; font-size: 12px; margin: 6px 0 2px; }
+.selsheet .role-l { font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.selsheet > div:not(.role-l) { display: flex; align-items: center; gap: 2px; white-space: nowrap; min-width: 0; }
+.selsheet .span2 { grid-column: span 2; }
+.selsheet b { margin-left: auto; padding: 3px 8px; border-radius: 2px; font: 600 12px 'JetBrains Mono', ui-monospace, monospace; border: 1.5px solid transparent; }
+
+/* 05-07 model strip: head on one line, notebook-locked settings as one line on shorter windows */
+.ms-head { white-space: nowrap; }
+.ms-head b { display: inline-flex; align-items: center; }
+.ms-locked { display: none; }
+.ms-locked .lock { font-size: 9px; color: var(--faint); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+.ms-locked b { color: var(--ink); }
+@media (max-width: 1700px) { .ms-note { display: none; } }
+@media (max-height: 1000px) {
+  .ms-locked-sliders { display: none; }
+  .ms-locked { display: flex; align-items: center; gap: 14px; font-size: 11px; color: var(--muted); white-space: nowrap; margin: 2px 0 1px; }
+  .model-strip { padding: 7px 14px 6px; }
+}
+
+/* tables that must show every row */
+table.t.tight { font-size: 11.5px; }
+table.t.tight th { padding: 3px 6px; }
+table.t.tight td { padding: 2px 6px; line-height: 1.3; }
+
+/* 07 Backtest: short facts instead of paragraphs */
+.facts { margin: 0; font-size: 12px; line-height: 1.35; }
+.facts dt { font-weight: 700; margin-top: 6px; }
+.facts dt:first-child { margin-top: 0; }
+.facts dt span { font-weight: 400; color: var(--faint); margin-left: 4px; font-size: 11px; }
+.facts dd { margin: 1px 0 0; color: var(--muted); }
+
+/* 01 Data: sources card */
+.sources { font-size: 11.5px; line-height: 1.4; color: var(--muted); display: flex; flex-direction: column; gap: 5px; }
+.sources b { color: var(--ink); }
+.sources .limits { font-size: 10.5px; color: var(--faint); }
+
+/* short windows (laptops at 720-820px tall): subtitles collapse into the title's ⓘ, tighter chrome */
+@media (max-height: 820px) {
+  .card > .card-sub, .fine-print { display: none; }
+  .sub-tip { display: inline-flex; }
+  .main { padding: 10px 18px; }
+  .main > .kpis, .main > .grid, .main > .banner, .main > .card, .main > .model-strip { margin-bottom: 8px; }
+  .grid, .kpis { gap: 8px; }
+  .head { margin-bottom: 8px; }
+  .head .bullet { width: 32px; height: 32px; font-size: 13px; }
+  .card { padding: 8px 12px; }
+  .card h3 { font-size: 13.5px; }
+  .kpi { padding: 6px 12px; }
+  .kpi .k-label { font-size: 11px; }
+  .kpi .k-value { font-size: 18px; }
+  .banner { padding: 5px 10px; font-size: 11.5px; }
+  .takeaway { padding: 6px 12px; font-size: 12px; line-height: 1.4; }
+  .legend { font-size: 11px; gap: 10px; }
+  .ms-slider .ends { display: none; }
+  .ms-head { margin-bottom: 2px; }
+  .sources { font-size: 11px; line-height: 1.35; gap: 3px; }
+}
+.facts { font-size: 11.5px; }
+.facts dt { margin-top: 4px; }
+@media (max-height: 820px) {
+  .sens .big-num { font-size: 20px; }
+  .sens .bar-track { margin: 4px 0 2px; }
+  .fut-list .fut .grow .sub { display: none; }
+  .fut-list .fut .r { display: flex; gap: 8px; align-items: baseline; }
+}
+@media (max-height: 1000px) {
+  table.t.tight td { padding: 1px 6px; line-height: 1.25; }
+  table.t.tight th { padding: 2px 6px; }
+}
+@media (max-height: 820px) {
+  table.t.tight { font-size: 11px; }
+  table.t.tight td { line-height: 1.2; }
+  .facts { font-size: 11px; line-height: 1.3; }
+  .facts dt { margin-top: 3px; }
+}
+.src-table { margin-bottom: 2px; }
+.src-table td.num, .src-table th.num { white-space: nowrap; }
+.src-table .src-note { font-size: 10px; color: var(--faint); }
+.src-table td:first-child { color: var(--muted); }
+.src-table th.num { text-transform: none; letter-spacing: 0; font-size: 10.5px; color: var(--ink); }
+@media (max-height: 820px) {
+  .src-table td, .src-table th { padding-top: 0; padding-bottom: 0; }
+  .sources { gap: 2px; }
+}
+@media (max-height: 820px) { .explore-top { flex-grow: 0.85 !important; } }
