@@ -37,6 +37,13 @@ export default function Result({ data, section, total, setContext, next, onNext 
   const steadyBuys = (data.explore.purchases || []).filter((b) => b.fuel_months >= 10).map((b) => b.avg_share).sort((p, q) => p - q)
   const perReport = steadyBuys.length ? steadyBuys[Math.floor(steadyBuys.length / 2)] : 0.041
   const windowReports = Math.round(all.reduce((t, m) => t + m.reported_coverage, 0) / all.length / perReport)
+  const monthsBetween = (a, b) => { const [ya, ma] = a.split('-').map(Number); const [yb, mb] = b.split('-').map(Number); return (yb - ya) * 12 + (mb - ma) }
+  const steadyRows = (data.explore.purchases || []).filter((b) => b.fuel_months >= 10 && b.fuel_months <= 12)
+  const med = (v) => [...v].sort((p, q) => p - q)[Math.floor(v.length / 2)]
+  const leadNear = steadyRows.length ? med(steadyRows.map((b) => monthsBetween(b.report, b.first))) : 11
+  const leadFar = leadNear + windowReports - 1 // ~12 reports ending ~11 months before the fuel month
+  const shiftMonth = (ym, d) => { const [y, m] = ym.split('-').map(Number); const t = y * 12 + (m - 1) + d; return `${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, '0')}` }
+  const boughtWhen = (ym) => `${monthLabel(shiftMonth(ym, -leadFar))} – ${monthLabel(shiftMonth(ym, -leadNear))}`
   const avgHedged = months.reduce((t, m) => t + m.reported_coverage * m.gallons, 0) / months.length
 
   // Range presets. MTA's fiscal year is the calendar year.
@@ -105,25 +112,24 @@ export default function Result({ data, section, total, setContext, next, onNext 
       <div className="grid g-1-1 fill">
         <Card title="How much was hedged each month"
           sub={covUnit === 'pct'
-            ? `Share of fuel locked in · MTA averaged ${pct(avgCov)} (${pct(minCov)}–${pct(maxCov)}). Perfect foresight: 100% or 0%.`
-            : covUnit === 'gal'
-              ? `Gallons locked in · MTA averaged ${(avgHedged / 1e6).toFixed(2)}M of ${(gallons / months.length / 1e6).toFixed(2)}M gallons a month.`
-              : `Bought per monthly report, over the same ~${windowReports} reports MTA uses. MTA: ~${pct(perReport, 1)} each time. Perfect foresight: ~${pct(1 / windowReports, 1)} or nothing.`}
-          right={<span onClick={(e) => e.stopPropagation()}><Chips value={covUnit} onChange={setCovUnit} options={[{ value: 'pct', label: '% of fuel' }, { value: 'gal', label: 'Gallons' }, { value: 'buy', label: 'Per report' }]} /></span>}
+            ? `Each bar is a month of fuel use. MTA locked in ${pct(avgCov)} on average (${pct(minCov)}–${pct(maxCov)}); perfect foresight 100% or 0%. Hover for when it was bought.`
+            : `Gallons locked in · MTA averaged ${(avgHedged / 1e6).toFixed(2)}M of ${(gallons / months.length / 1e6).toFixed(2)}M gallons a month.`}
+          right={<span onClick={(e) => e.stopPropagation()}><Chips value={covUnit} onChange={setCovUnit} options={[{ value: 'pct', label: '% of fuel' }, { value: 'gal', label: 'Gallons' }]} /></span>}
           {...pickProps('hedged')}>
           <Legend items={[{ label: 'MTA actual', color: POLICY.reported.color, box: true }, { label: 'Perfect foresight', color: POLICY.optimum.color, box: true },
             ...(covUnit === 'gal' ? [{ label: 'All fuel used (est.)', color: INK.muted, dash: true }] : [])]} />
           <Chart fill min={100} data={[
             ...['reported_coverage', 'optimum_coverage'].map((c) => ({
-              x, y: months.map((m) => (covUnit === 'pct' ? m[c] : covUnit === 'gal' ? m[c] * m.gallons : m[c] / windowReports)),
-              customdata: months.map((m) => (m[c] / windowReports) * m.gallons),
+              x, y: months.map((m) => (covUnit === 'pct' ? m[c] : m[c] * m.gallons)),
+              customdata: months.map((m) => [m[c] / windowReports, (m[c] / windowReports) * m.gallons, boughtWhen(m.month)]),
               type: 'bar', name: c === 'reported_coverage' ? 'MTA actual' : 'Perfect foresight',
               marker: { color: c === 'reported_coverage' ? POLICY.reported.color : POLICY.optimum.color },
-              hovertemplate: covUnit === 'pct' ? '%{y:.0%}' : covUnit === 'gal' ? '%{y:.3s} gal' : '%{y:.1%} per report · %{customdata:.3s} gal',
+              hovertemplate: (covUnit === 'pct' ? '%{y:.0%} locked in' : '%{y:.3s} gal locked in')
+                + `<br>≈ %{customdata[0]:.1%} (%{customdata[1]:.3s} gal) bought in each of ~${windowReports} monthly reports, %{customdata[2]}<extra>%{fullData.name}</extra>`,
             })),
             ...(covUnit === 'gal' ? [{ x, y: months.map((m) => m.gallons), type: 'scatter', mode: 'lines', name: 'All fuel used (est.)',
               line: { color: INK.muted, dash: 'dot', width: 1.5, shape: 'hvh' }, hovertemplate: '%{y:.3s} gal' }] : []),
-          ]} layout={{ barmode: 'group', bargap: 0.25, bargroupgap: 0.05, yaxis: covUnit === 'pct' ? { tickformat: '.0%', range: [0, 1.05] } : covUnit === 'gal' ? { tickformat: '~s', ticksuffix: ' gal' } : { tickformat: '.0%', range: [0, (1 / windowReports) * 1.15] } }} />
+          ]} layout={{ barmode: 'group', bargap: 0.25, bargroupgap: 0.05, yaxis: covUnit === 'pct' ? { tickformat: '.0%', range: [0, 1.05] } : { tickformat: '~s', ticksuffix: ' gal' } }} />
         </Card>
         <Card title="Monthly fuel cost by policy" sub={unit === 'usd' ? 'Estimated dollars each month · hover a month to compare' : 'Cost per gallon each month · hover a month to compare'}
           right={<span onClick={(e) => e.stopPropagation()}><Chips value={unit} onChange={setUnit} options={[{ value: 'usd', label: '$ total' }, { value: 'gal', label: '$ / gal' }]} /></span>} {...pickProps('monthly')}>
