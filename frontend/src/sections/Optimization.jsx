@@ -32,7 +32,11 @@ export default function Optimization({ data, section, total, setContext, next, o
   const years = months.reduce((acc, x, i) => { const y = x.month.slice(0, 4); const l = acc.at(-1); if (l && l[0] === y) l[2] += 1; else acc.push([y, i, 1]); return acc }, [])
   const sheetRef = useRef(null)
   // Keep the selected row visible in the model sheet (it scrolls: one row per month).
-  useEffect(() => { sheetRef.current?.querySelector('tr.sel')?.scrollIntoView({ block: 'nearest' }) }, [sel])
+  // Centre it in the scroller so the sticky header and objective footer never cover it.
+  useEffect(() => {
+    const box = sheetRef.current, row = box?.querySelector('tbody tr.sel')
+    if (box && row) box.scrollTop = row.offsetTop - (box.clientHeight - row.offsetHeight) / 2
+  }, [sel])
 
   // Tell the assistant which month is open; the explanations that used to sit on the page live there now.
   useEffect(() => {
