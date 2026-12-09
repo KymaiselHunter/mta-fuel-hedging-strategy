@@ -11,7 +11,7 @@ const SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'O
 const OK = '✓'
 const TIPS = {
   spot: 'NY Harbor diesel price that month (FRED). Any gallon MTA did not hedge is bought at this price.',
-  hedge: 'MTA\'s average locked-in price for that month\'s hedged gallons, from MTA\'s hedging report.',
+  hedge: 'MTA’s average price across all hedges held for this month, a blend of about 12 monthly purchases, from the last report before the month. The model assumes extra gallons could be bought at this same price (a simplification).',
   coverage: 'Share of the month\'s gallons that are hedged. This is the cell Solver changes.',
   cost: 'Cost per gallon = (1 − coverage) × spot price + coverage × hedge price.',
   actual: 'The coverage MTA actually reported, shown for comparison. Not part of the model.',
