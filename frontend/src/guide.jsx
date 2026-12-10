@@ -56,8 +56,8 @@ export const GUIDE = {
     }
   },
   decision: (d) => ({
-    what: 'Nobody knows which scenario is coming, so each one is asked which plans it can live with. Left: each scenario’s price, best case to worst case. Right: for each scenario, the range of hedge levels that cost at most a chosen amount more than the best plan had you known it; the shaded corridor is where all of them agree. Tighten the amount and the corridor shrinks to the balanced plan. The slider in “Your model” picks the plan for the rest of the pages; the Tree view shows the same choice as a decision tree.',
-    data: 'Plans the notebook solved for every setting, each scored on 4 scenarios × 500 simulated price paths. Best and worst case = the cheapest and dearest 1 in 20 paths of each scenario.',
+    what: 'The hedging choice drawn like a TreePlan decision tree in Excel. The square is the decision (how much of the next 12 months to lock in), each circle is chance (which scenario happens, 0.25 each), and each triangle is the 12-month bill. The amount is continuous, so every branch is the optimal plan for one question, solved by the notebook over every month’s hedge: add nothing, your plan from the slider, least regret, and lock in the max. Pick a decision rule (expected value, worst case or least regret) to roll the tree back; the bold branch is its choice. The scoreboard is the same tree as a payoff table.',
+    data: 'Plans the notebook solved by linear programming (least regret is its own exact solve), each scored on 4 scenarios × 500 simulated price paths. Each bill is the average over a scenario’s 500 paths.',
     limits: [
       'The four scenarios are treated as equally likely.',
       `Every month gets at least ${pct(d.risk_model.settings.min_new)} new and at most ${pct(d.risk_model.settings.max_coverage_effective)} total coverage.`,

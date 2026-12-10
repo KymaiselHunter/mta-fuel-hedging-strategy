@@ -32,7 +32,7 @@ export const PAGE = {
   optimization: ['What are the spot price and hedge price?', 'Why is every answer 0% or 100%?', 'Walk me through the cost formula'],
   result: ['Why is perfect foresight always 0% or 100%?', 'Could MTA have actually saved that much?', 'How does constant 50% compare with MTA?'],
   market: ['What is a new hedge price?', 'How were bear and bull built?', 'Why is so much still open?'],
-  decision: ['Why not just hedge for the worst case?', 'What does “balanced” mean?', 'How is this a decision tree?'],
+  decision: ['Why not just hedge for the worst case?', 'What does “least regret” mean?', 'How is this a decision tree?'],
   plan: ['Why not hedge 100%?', 'What does the slider do?', 'Explain CVaR simply'],
   scenarios: ['What is a required budget?', 'Why does the plan stop short of full cover?', 'Which scenario hurts the plan most?'],
   backtest: ['Why did it win in 2026?', 'Would it lose in a falling market?', 'Why can’t any rule reach perfect foresight?'],
@@ -64,8 +64,8 @@ export const VIEW = {
     made: ['How were bear and bull built?', 'Why only past high-price months?'],
   },
   decision: {
-    line: ['Why do the two lines cross?', 'Why is a Bull mistake bigger than a Bear mistake?'],
-    tree: ['How do I read the tree?', 'What is a perfect forecast worth?'],
+    tree: ['How do I read the tree?', 'How can a hedge percentage be a tree?'],
+    table: ['Why does expected value pick the max?', 'What is a perfect forecast worth?'],
   },
   plan: {
     coverage: ['Why not hedge 100%?', 'What is the gray Bear-to-Bull bar?', 'What do Expected, Bad year and Worst mean?'],
@@ -136,7 +136,9 @@ export const PREPARED = {
 
   // 05 Decision
   'Why not just hedge for the worst case?': (d) => { const l = stops(d.risk_model), b = l.at(-1); return `The worst case for the bill is Bull, and the plan for Bull locks in the maximum (${pct(b.coverage)}). But nobody knows Bull is coming: if Bear happens instead, that plan overpays ${fmtM(b.by.Bear)} against the Bear plan. Hedging for one scenario only moves the mistake to the other one.` },
-  'What does “balanced” mean?': (d) => { const l = stops(d.risk_model), b = l.find((x) => x.balanced); return `For every plan, take its biggest mistake over the four scenarios (how much more it costs than the best plan had you known). Balanced is the plan whose biggest mistake is smallest: ${pct(b.coverage)} locked in, worst mistake ${fmtM(b.worst)} if ${b.worstOf} happens. In class terms this is the minimax-regret choice.` },
+  'What does “least regret” mean?': (d) => { const m = d.risk_model.today.minimax_regret, b = d.risk_model.today.best_if_known, r = Object.fromEntries(Object.entries(m.by_scenario).map(([k, v]) => [k, v.expected - b[k].expected])), w = Math.max(...Object.values(r)); return `For every plan, take its biggest mistake over the four scenarios: how much more it costs than the best plan had you known the scenario. Least regret is the plan whose biggest mistake is smallest, solved exactly by the notebook: ${pct(m.total_coverage)} locked in, biggest mistake ${fmtM(w)}. At that point a Bear mistake and a Bull mistake cost the same, so it cannot be moved either way without making one of them worse. In class terms this is the minimax-regret choice.` },
+  'How can a hedge percentage be a tree?': () => 'Textbook trees often turn a number into a few options (order 20, 40 or 60 units). Here each branch is not a guess from a list: it is the exact optimum for one question, solved over every month’s hedge amount. Lock in the max is best on average and in the worst case; least regret is the plan whose biggest mistake is smallest; your plan is the optimum at your slider setting. Move the slider and your branch moves continuously.',
+  'Why does expected value pick the max?': () => 'Today’s hedge prices sit below where diesel is expected to go in most scenarios, so on average every extra gallon locked in saves money. Expected value and worst case (Bull) therefore both pick the maximum. Only least regret holds back, because locking in before a fall (Bear) is the one mistake left.',
   'How is this a decision tree?': () => 'The square is the decision you make now: how much of the next 12 months to lock in. Each circle is chance: which scenario happens, 25% each. The leaves are the payoff, the average 12-month bill. Each leaf is the average of 500 simulated price paths in that scenario, not a single guess. The dashed branch is the “buy information” branch: what you would pay with a perfect forecast.',
   'Why do the two lines cross?': () => 'Moving right locks in more. That makes a Bull year cheaper (less fuel bought at high prices) and a Bear year dearer (more fuel locked above where prices fall). One mistake shrinks as the other grows, so they cross; near the crossing neither mistake is large.',
   'Why is a Bull mistake bigger than a Bear mistake?': (d) => { const l = stops(d.risk_model); return `In Bull, diesel can rise far above today’s hedge prices, so every gallon left open costs a lot: the Bear plan overpays up to ${fmtM(l[0].by.Bull)} if Bull comes. In Bear, prices fall less far below the hedge price, so locking in too much costs at most ${fmtM(l.at(-1).by.Bear)}. That is why the balanced plan sits closer to the Bull side.` },
