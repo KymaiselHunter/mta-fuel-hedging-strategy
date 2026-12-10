@@ -64,7 +64,7 @@ export const GUIDE = {
     ],
   }),
   plan: (d) => ({
-    what: `Your plan month by month: each of the next ${d.risk_model.settings.horizon_months} months topped up to 50% plus your margin from “Your model”. The same plan carries over to Scenarios and Backtest.`,
+    what: `Your plan month by month: each of the next ${d.risk_model.settings.horizon_months} months topped up to 50% plus your margin from “Your model”. The same plan carries over to Scenarios.`,
     data: 'Notebook Part 7: target coverage = 50% + margin per month, on top of the hedges MTA already holds.',
     limits: [
       `Every month gets at least ${pct(d.risk_model.settings.min_new)} new and at most ${pct(d.risk_model.settings.max_coverage_effective)} total coverage (fuel volume can miss by ±${pct(d.risk_model.settings.volume_range)}).`,
@@ -76,18 +76,15 @@ export const GUIDE = {
     data: 'Required budget = the average bill in the worst 5% of simulated years (CVaR 95%) for that scenario.',
     limits: ['“Best if known” uses the scenario it is tested on, so it is a ceiling, not a choice you could make today.'],
   }),
-  backtest: (d) => ({
-    what: 'Every idea replayed on past fuel months, deciding about 12 months ahead with only what was known then: MTA as it happened, a flat 50%, the old risk-aware model, the forecast-based view, and every margin. Tuned on 2021–2025, checked on the 2026 months it never saw.',
-    data: `${d.risk_model.margin.past.months.length} fuel months from MTA’s reports and open data, plus 2009–2026 with the hedge priced at spot 12 months earlier.`,
-    limits: [
-      'The held-out window is short (10 months) and contains a price spike, so it is a check, not proof.',
-      'A margin is added at the decision report’s hedge price; MTA’s own later purchases stay as they were.',
-    ],
+  trackA: (d) => ({
+    what: 'Track A, free hedge: every method chooses the whole coverage (0–95%, no 50% floor) from what it knew at each past decision, and is scored on the same months against what MTA actually paid. Methods: the risk-aware optimization with futures, two smoothing forecasts, and five machine-learning models (linear and logistic regression, k-nearest neighbours, a decision tree, a neural network). 2026 is held out.',
+    data: `${d.risk_model.tracks.months.length} MTA fuel months; forecasts learn from ${d.risk_model.tracks.rows} monthly decisions since ${d.risk_model.tracks.first.slice(0, 4)}, refit each month on outcomes already known (walk-forward).`,
+    limits: ['About 170 examples is very little for machine learning, so models overfit easily.', 'Diesel mostly rose over 2021–2026, which favours hedging more; a falling market would flip some rankings.'],
   }),
-  ml: (d) => ({
-    what: 'Proposed ideas: four standard machine-learning models (linear regression, k-nearest neighbours, a decision tree and a small neural network) try to predict the margin instead of you choosing it. Each predicts the 12-month edge of hedging from price features known at the decision; the prediction becomes the margin. They are tested like everything else: trained up to 2025 and tested on 2026, and walked forward over 2021–2026.',
-    data: `${d.risk_model.ml.rows} monthly decisions (${d.risk_model.ml.first.slice(0, 4)}–${d.risk_model.ml.last.slice(0, 4)}): diesel prices since 2006 and MTA’s hedge prices since 2021.`,
-    limits: ['About 170 examples is very little for these models, so they overfit easily.', 'Only price features are used; no news, inventories or futures curves beyond the hedge price.'],
+  trackB: (d) => ({
+    what: 'Track B, 50% + margin: the same methods, but MTA keeps its 50% and each method only chooses the extra margin (−20% to +20%). The dashed line is the margin from “Your model” on Decision.',
+    data: `The same ${d.risk_model.tracks.months.length} months and walk-forward forecasts as Track A.`,
+    limits: ['The held-out window is 10 months with a price spike: a check, not proof.', 'Margins are added at each decision report’s hedge price; MTA’s own later purchases stay as they were.'],
   }),
 }
 

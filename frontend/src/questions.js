@@ -35,8 +35,8 @@ export const PAGE = {
   decision: ['Why a 50% base?', 'Why is the default margin what it is?', 'Why do the rules disagree?'],
   plan: ['What does the margin do?', 'Why not hedge 100%?', 'Explain CVaR simply'],
   scenarios: ['What is a required budget?', 'Why does the plan stop short of full cover?', 'Which scenario hurts the plan most?'],
-  backtest: ['Why was the forecast view dropped?', 'What are train and validate?', 'Why did bigger margins win lately?'],
-  ml: ['Why not just use the best model?', 'What is walk-forward?', 'Why did the neural network overfit?'],
+  trackA: ['What is Track A?', 'What is walk-forward?', 'Why did the neural network overfit?'],
+  trackB: ['Why keep the 50% floor?', 'Why not just use the best model?', 'What are train and validate?'],
 }
 
 export const VIEW = {
@@ -76,14 +76,15 @@ export const VIEW = {
     budget: ['What is a required budget?', 'How does MTA’s adopted budget compare?', 'What does “best if you knew the future” mean?'],
     futures: ['What do the bold lines show?', 'Which scenario calls for the most hedging?'],
   },
-  backtest: {
-    replay: ['How is each past month decided?', 'Why did bigger margins win lately?'],
-    results: ['Why was the forecast view dropped?', 'What are train and validate?', 'Why is the default margin what it is?'],
+  trackA: {
+    replay: ['What is walk-forward?', 'Why did the models miss 2026?'],
+    board: ['What does right direction mean?', 'Why did the neural network overfit?'],
   },
-  ml: {
-    picks: ['What is the edge?', 'Why did the models miss 2026?'],
-    table: ['What is walk-forward?', 'What does right direction mean?'],
+  trackB: {
+    replay: ['Why keep the 50% floor?', 'Why did the models miss 2026?'],
+    board: ['What does right direction mean?', 'Why not just use the best model?'],
   },
+
 }
 
 export const PREPARED = {
@@ -107,14 +108,14 @@ export const PREPARED = {
 
   // 03 Result
   'Why is perfect foresight always 0% or 100%?': () => 'Because it knows each month’s price in advance and cost is a straight line in coverage. When the locked price is below spot, every hedged gallon saves money, so it hedges 100%; otherwise 0%.',
-  'Could MTA have actually saved that much?': (d) => { const h = hind(d); return `No. Perfect foresight would have spent ${musd(h.dollars('reported') - h.dollars('optimum'))} less than MTA over ${h.ms.length} months, but only by knowing every month’s price ahead of time. It is the ceiling; the Backtest checks how close a rule that only uses past information gets.` },
+  'Could MTA have actually saved that much?': (d) => { const h = hind(d); return `No. Perfect foresight would have spent ${musd(h.dollars('reported') - h.dollars('optimum'))} less than MTA over ${h.ms.length} months, but only by knowing every month’s price ahead of time. It is the ceiling; Tracks A and B check how close methods that only use past information get.` },
   'How does constant 50% compare with MTA?': (d) => { const h = hind(d); return `Almost the same: ${usd(h.avg.constant_50, 3)}/gal against MTA’s ${usd(h.avg.reported, 3)}/gal, because MTA’s coverage already sits near 50%. Both are far below not hedging (${usd(h.avg.unhedged, 3)}/gal).` },
   'How are the dollars estimated?': () => 'Dollars = estimated gallons × cost per gallon. Gallons per month are estimated as hedged gallons ÷ reported coverage from MTA’s reports, and cost per gallon is the NY Harbor benchmark.',
   'Is this MTA’s whole fuel bill?': () => 'No. It covers the diesel in MTA’s hedge reports, priced at the NY Harbor benchmark before delivery charges and taxes. Treat it as an estimate of fuel operating cost, not an invoice total.',
   'Why does each month count equally here?': () => 'The $/gal view is the average of the monthly costs per gallon, the way the hindsight model scores itself. The $ total view weights each month by its gallons instead.',
   'Why is perfect foresight so much cheaper per gallon?': (d) => { const h = hind(d); return `It hedges 100% only in months where the locked price beat spot and 0% otherwise, so it never pays for a hedge that lost. That gives ${usd(h.avg.optimum, 3)}/gal against MTA’s ${usd(h.avg.reported, 3)}/gal, using information nobody had.` },
   'Was hedging a mistake when it cost money?': () => 'Not necessarily. A hedge is insurance: it costs a little when prices fall and protects the budget when they spike. Judging it month by month with hindsight always makes some months look like mistakes.',
-  'Could MTA ever capture the perfect-foresight saving?': () => 'No rule can, because it needs each month’s price before buying. The Backtest page replays a rule that only uses what MTA knew at each report, which shows a realistic gap.',
+  'Could MTA ever capture the perfect-foresight saving?': () => 'No rule can, because it needs each month’s price before buying. Tracks A and B replay methods that only use what MTA knew at each report, which shows a realistic gap.',
   'Why does perfect foresight hedge all or nothing?': () => 'Cost is a straight line in coverage and each month stands alone, so the cheapest choice is always an end: 100% when the locked price beats spot, 0% otherwise.',
   'How much does MTA buy in each monthly report?': (d) => `About ${pct(steadyShare(d), 1)} of each of the next 11 or so fuel months per report, over roughly 12 reports, until a month reaches about 50%. Hover a bar to see when that month’s hedges were bought.`,
   'Which month cost MTA the most?': (d) => { const m = d.hindsight.months.reduce((a, b) => (b.gallons * b.reported > a.gallons * a.reported ? b : a)); return `${monthLong(m.month)}: about ${musd(m.gallons * m.reported)} at ${usd(m.reported, 3)}/gal with MTA’s hedging (${usd(m.unhedged, 3)}/gal unhedged).` },
@@ -161,12 +162,14 @@ export const PREPARED = {
   'What are train and validate?': (d) => { const P = d.risk_model.margin.past, n = P.train.filter(Boolean).length; return `Every knob was tuned only on the ${n} fuel months of 2021–2025 (train). The ${P.train.length - n} months after that (validate) were kept aside and only scored at the end. An idea that wins on train but not on validate was fitting the past, not learning anything.` },
   'Why did bigger margins win lately?': () => 'From 2021 to 2026 diesel mostly ended above the hedge price set a year earlier (the 2022 and 2026 spikes), so every extra gallon locked in saved money. Over 2009–2026, with falls like 2009, 2015 and 2020 included, bigger margins come out about even on average and have worse worst months. That is why the default is picked on steadiness, not on recent savings.',
   // 09 Machine learning
-  'Why not just use the best model?': (d) => { const t = d.risk_model.ml.table, n = Object.keys(d.risk_model.ml.margin), m = t.filter((r) => n.includes(r.model)), b = m.reduce((a, r) => (r['walk-forward: saved vs MTA'] > a['walk-forward: saved vs MTA'] ? r : a)), base = t.find((r) => !n.includes(r.model)); return `The best one over 2021–2026 was ${b.model} (${fmtM(b['walk-forward: saved vs MTA'])} vs MTA), but it lost ${fmtM(Math.abs(b['walk-forward 2026']))} in 2026 alone, exactly when it mattered. Keeping a fixed ${pct(d.risk_model.margin.default)} margin made ${fmtM(base['walk-forward: saved vs MTA'])} with no forecast at all. Picking the winner after seeing the results would be overfitting too.` },
+  'What is Track A?': (d) => `Track A lets every method choose the whole coverage, anywhere from 0% to ${pct(d.risk_model.tracks.a_max)}, with no 50% floor. Each method's chance that locking in pays off, p, becomes a coverage of ${pct(d.risk_model.tracks.a_max)}·p. It is the boldest version of prediction, so wins and losses are both larger.`,
+  'Why keep the 50% floor?': (d) => { const t = d.risk_model.tracks.table, sw = (tr) => Math.min(...t.filter((r) => r.track === tr && !['reference', 'ceiling'].includes(r.family)).map((r) => r['saved 2026'])); return `It caps the damage when a forecast is wrong. On the held-out 2026 months the worst method lost ${fmtM(Math.abs(sw('A')))} in Track A but only ${fmtM(Math.abs(sw('B')))} in Track B, because each method can only move coverage ±${pct(d.risk_model.tracks.b_cap)} around MTA's 50%.` },
+  'Why not just use the best model?': (d) => { const t = d.risk_model.tracks.table.filter((r) => r.track === 'B' && r.family === 'machine learning'), b = t.reduce((a, r) => (r['saved total'] > a['saved total'] ? r : a)); return `The best machine-learning model in Track B was ${b.method} (${fmtM(b['saved total'])} vs MTA), but it came out ${b['saved 2026'] < 0 ? 'behind by ' + fmtM(Math.abs(b['saved 2026'])) : 'ahead by ' + fmtM(b['saved 2026'])} on the held-out 2026 months. Choosing the winner after seeing the results is overfitting too, so the dashboard compares methods instead of trusting one.` },
   'What is walk-forward?': () => 'For each past month, the model is refit using only the outcomes that were already known on the day the decision was made, then asked for that one month. It is the honest version of a backtest: no month ever learns from its own future.',
-  'Why did the neural network overfit?': (d) => { const r = d.risk_model.ml.table.find((x) => x.model.startsWith('Neural')); return `It has dozens of weights and only about ${d.risk_model.ml.rows} monthly examples, so it can memorise the training years (correlation ${r['fit on training (corr)'].toFixed(2)} with what happened) instead of learning a rule. On the months it never saw it came out ${fmtM(Math.abs(r['2026 test: saved vs MTA']))} ${r['2026 test: saved vs MTA'] < 0 ? 'behind' : 'ahead of'} MTA.` },
+  'Why did the neural network overfit?': (d) => { const r = d.risk_model.tracks.table.find((x) => x.track === 'A' && x.method === 'Neural network'); return `It has dozens of weights and only about ${d.risk_model.tracks.rows} monthly examples, so it memorises the training years (fit ${r['fit on 2012-25'].toFixed(2)}) instead of learning a rule. Walked forward, it called the direction right only ${pct(r['right direction'])} of the time and lost ${fmtM(Math.abs(r['saved 2026']))} on 2026 in Track A.` },
   'What is the edge?': () => 'How much the diesel price ended above (or below) the hedge price you could have locked about 12 months earlier, in percent. Above zero, locking in saved money; below zero, it cost money. The models try to predict it; their prediction becomes the margin.',
   'Why did the models miss 2026?': () => 'The 2026 spike came after a calm 2024–2025, when diesel sat near or below its hedge prices. Everything the models learned from recent months pointed to a small or negative edge, so most of them lowered the margin right before prices jumped. A price shock is exactly what past prices cannot see coming.',
-  'What does right direction mean?': (d) => { const t = d.risk_model.ml.table, n = Object.keys(d.risk_model.ml.margin), base = t.find((r) => !n.includes(r.model)); return `The share of months where the model got the sign right: predicted that locking in would pay off when it did, or would not when it did not. For comparison, locking in paid off in ${pct(base['walk-forward: right direction'])} of these months, so always saying “yes” scores that much.` },
+  'What does right direction mean?': () => 'The share of months where the method called it right: said locking in would pay off when diesel did end above the hedge price, or said it would not when it did not. A coin flip scores about 50%.',
   // 06 Plan
   'Why not hedge 100%?': (d) => `Two reasons. Fuel use can miss by ±${pct(d.risk_model.settings.volume_range)}, so total coverage is capped at ${pct(d.risk_model.settings.max_coverage_effective)}. And “Avoid locking in before a fall” charges large new hedges for what they would lose if prices dropped, so the plan stops in between unless that setting is at 0.`,
   'What does the slider do?': () => 'It picks one plan between the Bear plan (lock in little: cheap if prices fall, costly if they spike) and the Bull plan (lock in the maximum: the reverse). Every stop is a plan the notebook already solved. Behind it are two settings, spike protection and fall avoidance, which both just move you along this line.',

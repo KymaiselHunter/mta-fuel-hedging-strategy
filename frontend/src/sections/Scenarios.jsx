@@ -8,7 +8,7 @@ import { DIALS, SCEN, SCEN_KEY, fmtM, planAt, totals } from '../riskModel'
 import { usePageViews } from '../components/Filters'
 
 // 06 · Scenarios. The plan from 05 (same settings) tested against each scenario from 04 on its own.
-export default function Scenarios({ data, section, total, next, onNext, model, strip, setContext }) {
+export default function Scenarios({ data, section, total, next, onNext, model, strip, setContext, onRestart }) {
   const rm = data.risk_model
   const s = rm.settings
   const g = planAt(rm, model)
@@ -75,7 +75,7 @@ export default function Scenarios({ data, section, total, next, onNext, model, s
       <div className="grid fill" style={{ gridTemplateColumns: '1.55fr 1fr' }}>{cards.budget}{cards.futures}</div>
       )}
 
-      <Takeaway next={next} onNext={onNext}>
+      <Takeaway next={next} onNext={next ? onNext : onRestart} label={next ? undefined : 'Back to the start ↺'}>
         <b>Takeaway.</b> Without new hedges a bull year needs {fmtM(b['No new hedges'].by_scenario.Bull.cvar, 0)} and a flat-price year {fmtM(b['No new hedges'].by_scenario.Flat.cvar, 0)}, far above MTA’s {fmtM(rm.mta_budget, 0)}. The {pct(t.coverage)} plan keeps every scenario between {fmtM(Math.min(...req), 0)} and {fmtM(Math.max(...req), 0)}. {bull > 1e6 ? `Because it stops short of full cover, a bull year costs about ${fmtM(bull, 0)} more than if you had known it was coming.` : 'In a bull year it is as good as knowing the scenario.'}
       </Takeaway>
     </>

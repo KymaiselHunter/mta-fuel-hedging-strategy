@@ -133,7 +133,7 @@ export default function Decision({ data, section, total, next, onNext, model, se
           </table>
         </div>
         <div className="note" style={{ marginTop: 8 }}>
-          The rules disagree, and that is the point. Expected value picks {signPct(winners.ev.margin)} and worst case {signPct(winners.worst.margin)}: both trust the scenarios, which sit mostly above today’s hedge price. That view did not hold up when tested on past months (Backtest). Least regret picks {signPct(winners.regret.margin)}; the past is steadiest at {signPct(winners.past.margin)}. Click a row to use that margin.
+          The rules disagree, and that is the point. Expected value picks {signPct(winners.ev.margin)} and worst case {signPct(winners.worst.margin)}: both trust the scenarios, which sit mostly above today’s hedge price. On past months the futures tilt held up best when it leaned toward a spike (Track B). Least regret picks {signPct(winners.regret.margin)}; the past is steadiest at {signPct(winners.past.margin)}. Click a row to use that margin.
         </div>
       </Card>
     ),

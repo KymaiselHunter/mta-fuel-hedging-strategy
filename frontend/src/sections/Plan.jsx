@@ -75,7 +75,7 @@ export default function Plan({ data, section, total, next, onNext, model, strip,
   return (
     <>
       <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook numbers</span>}
-        lede="Your plan month by month: each month topped up to 50% plus your margin. Move the slider to change it; it stays put on Scenarios and Backtest."
+        lede="Your plan month by month: each month topped up to 50% plus your margin. Move the slider to change it; it stays put on Scenarios."
         right={<span className="pill">Next {s.horizon_months} months · {monthLabel(rm.months[0].month)} – {monthLabel(rm.months.at(-1).month)}</span>} />
       {strip}
       <div className="kpis">

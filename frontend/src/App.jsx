@@ -11,13 +11,12 @@ import Market from './sections/Market'
 import Decision from './sections/Decision'
 import Plan from './sections/Plan'
 import Scenarios from './sections/Scenarios'
-import Backtest from './sections/Backtest'
-import MachineLearning from './sections/MachineLearning'
+import { TrackA, TrackB } from './sections/Tracks'
 import ModelStrip from './components/ModelStrip'
 import { GuideSlot } from './components/ui'
 import { defaultModel, marginAt, signPct } from './riskModel'
 
-const VIEWS = { explore: Explore, optimization: Optimization, result: Result, market: Market, decision: Decision, plan: Plan, scenarios: Scenarios, backtest: Backtest, ml: MachineLearning }
+const VIEWS = { explore: Explore, optimization: Optimization, result: Result, market: Market, decision: Decision, plan: Plan, scenarios: Scenarios, trackA: TrackA, trackB: TrackB }
 const THEME_KEY = 'fh-theme'
 const CHAT_KEY = 'fh-chat' // the conversation survives a reload of this tab (sessionStorage), not a new tab
 
@@ -51,7 +50,7 @@ export default function App() {
   const [guideSlot, setGuideSlot] = useState(null)
   const [context, setContext] = useState(null) // e.g. the month picked on 02, shown to the assistant
   const [theme, mode, setTheme] = useTheme()
-  // Risk-aware model settings, shared by 05 Decision, 06 Plan, 07 Scenarios and 08 Backtest.
+  // Risk-aware model settings, shared by Decision, Plan and Scenarios (and the Track B chart).
   const [model, setModel] = useState(null)
 
   useEffect(() => {

@@ -6,10 +6,10 @@ const ERAS = [
   { label: 'DATA', at: 4 },
   { label: 'PAST · HINDSIGHT', at: 20.5 },
   { label: 'PRESENT', at: 37 },
-  { label: 'RISK-AWARE MODEL', at: 64.5, verdict: true },
-  { label: 'PROPOSED', at: 94 },
+  { label: 'TWO TRACKS · BACKTEST', at: 53.5 },
+  { label: 'RISK-AWARE MODEL', at: 81, verdict: true },
 ]
-const TICKS = [9.5, 31.5, 42.5, 87.5]
+const TICKS = [9.5, 31.5, 42.5, 64.5]
 const MODES = [
   { value: 'auto', label: 'Auto', icon: '◐' },
   { value: 'light', label: 'Light', icon: '☀' },

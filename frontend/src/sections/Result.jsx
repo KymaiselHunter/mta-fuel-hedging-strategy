@@ -167,7 +167,7 @@ export default function Result({ data, section, total, setContext, next, onNext 
       )}
       <Takeaway next={next} onNext={onNext}>
         <b>Takeaway.</b> For {range}, MTA’s fuel cost about {musd(dollars.reported)}. Its hedging {saved('reported') >= 0 ? `saved ${musd(saved('reported'))}` : `cost ${musd(-saved('reported'))} more`} compared with not hedging,
-        and perfect foresight would have spent {musd(dollars.reported - dollars.optimum)} less than MTA. Nobody can see the future; the Backtest checks how close a real rule gets.
+        and perfect foresight would have spent {musd(dollars.reported - dollars.optimum)} less than MTA. Nobody can see the future; Tracks A and B check how close real methods get.
       </Takeaway>
     </>
   )
