@@ -84,6 +84,11 @@ export const GUIDE = {
       'A margin is added at the decision report’s hedge price; MTA’s own later purchases stay as they were.',
     ],
   }),
+  ml: (d) => ({
+    what: 'Proposed ideas: four standard machine-learning models (linear regression, k-nearest neighbours, a decision tree and a small neural network) try to predict the margin instead of you choosing it. Each predicts the 12-month edge of hedging from price features known at the decision; the prediction becomes the margin. They are tested like everything else: trained up to 2025 and tested on 2026, and walked forward over 2021–2026.',
+    data: `${d.risk_model.ml.rows} monthly decisions (${d.risk_model.ml.first.slice(0, 4)}–${d.risk_model.ml.last.slice(0, 4)}): diesel prices since 2006 and MTA’s hedge prices since 2021.`,
+    limits: ['About 170 examples is very little for these models, so they overfit easily.', 'Only price features are used; no news, inventories or futures curves beyond the hedge price.'],
+  }),
 }
 
 // 01 Data: the two hedge-position sources side by side (moved here from the old "Data and limitations" card).

@@ -10,4 +10,5 @@ export const SECTIONS = [
   { id: 'plan', num: '06', era: 'Risk-aware model', name: 'Plan', title: 'Plan: what to add now', model: true },
   { id: 'scenarios', num: '07', era: 'Risk-aware model', name: 'Scenarios', title: 'Scenarios: how the plan holds up', model: true },
   { id: 'backtest', num: '08', era: 'Risk-aware model', name: 'Backtest', title: 'Backtest: every idea on past months', model: true },
+  { id: 'ml', num: '09', era: 'Proposed ideas', name: 'Machine learning', title: 'Machine learning: predict the margin?' },
 ]

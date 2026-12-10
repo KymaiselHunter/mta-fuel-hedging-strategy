@@ -36,6 +36,7 @@ export const PAGE = {
   plan: ['What does the margin do?', 'Why not hedge 100%?', 'Explain CVaR simply'],
   scenarios: ['What is a required budget?', 'Why does the plan stop short of full cover?', 'Which scenario hurts the plan most?'],
   backtest: ['Why was the forecast view dropped?', 'What are train and validate?', 'Why did bigger margins win lately?'],
+  ml: ['Why not just use the best model?', 'What is walk-forward?', 'Why did the neural network overfit?'],
 }
 
 export const VIEW = {
@@ -78,6 +79,10 @@ export const VIEW = {
   backtest: {
     replay: ['How is each past month decided?', 'Why did bigger margins win lately?'],
     results: ['Why was the forecast view dropped?', 'What are train and validate?', 'Why is the default margin what it is?'],
+  },
+  ml: {
+    picks: ['What is the edge?', 'Why did the models miss 2026?'],
+    table: ['What is walk-forward?', 'What does right direction mean?'],
   },
 }
 
@@ -155,6 +160,13 @@ export const PREPARED = {
   'Why was the forecast view dropped?': (d) => { const i = d.risk_model.margin.ideas, f = i.find((r) => r.idea.startsWith('Futures view, neutral')), o = i.find((r) => r.idea.startsWith('Old risk-aware')); return `With neutral risk it moved coverage by what the scenarios “expected” compared with the hedge price. It came out ${fmtM(Math.abs(f['train vs_mta']))} ${f['train vs_mta'] < 0 ? 'behind' : 'ahead of'} MTA in 2021–25 and ${fmtM(Math.abs(f['validate vs_mta']))} ${f['validate vs_mta'] < 0 ? 'behind' : 'ahead'} on held-out 2026, and was no better than a flat 50% over 2009–2026. The old risk-aware model did better (${o['train vs_mta'] >= 0 ? '+' : '−'}${fmtM(Math.abs(o['train vs_mta']))} / ${o['validate vs_mta'] >= 0 ? '+' : '−'}${fmtM(Math.abs(o['validate vs_mta']))}) only because it hedged more in a rising market.` },
   'What are train and validate?': (d) => { const P = d.risk_model.margin.past, n = P.train.filter(Boolean).length; return `Every knob was tuned only on the ${n} fuel months of 2021–2025 (train). The ${P.train.length - n} months after that (validate) were kept aside and only scored at the end. An idea that wins on train but not on validate was fitting the past, not learning anything.` },
   'Why did bigger margins win lately?': () => 'From 2021 to 2026 diesel mostly ended above the hedge price set a year earlier (the 2022 and 2026 spikes), so every extra gallon locked in saved money. Over 2009–2026, with falls like 2009, 2015 and 2020 included, bigger margins come out about even on average and have worse worst months. That is why the default is picked on steadiness, not on recent savings.',
+  // 09 Machine learning
+  'Why not just use the best model?': (d) => { const t = d.risk_model.ml.table, n = Object.keys(d.risk_model.ml.margin), m = t.filter((r) => n.includes(r.model)), b = m.reduce((a, r) => (r['walk-forward: saved vs MTA'] > a['walk-forward: saved vs MTA'] ? r : a)), base = t.find((r) => !n.includes(r.model)); return `The best one over 2021–2026 was ${b.model} (${fmtM(b['walk-forward: saved vs MTA'])} vs MTA), but it lost ${fmtM(Math.abs(b['walk-forward 2026']))} in 2026 alone, exactly when it mattered. Keeping a fixed ${pct(d.risk_model.margin.default)} margin made ${fmtM(base['walk-forward: saved vs MTA'])} with no forecast at all. Picking the winner after seeing the results would be overfitting too.` },
+  'What is walk-forward?': () => 'For each past month, the model is refit using only the outcomes that were already known on the day the decision was made, then asked for that one month. It is the honest version of a backtest: no month ever learns from its own future.',
+  'Why did the neural network overfit?': (d) => { const r = d.risk_model.ml.table.find((x) => x.model.startsWith('Neural')); return `It has dozens of weights and only about ${d.risk_model.ml.rows} monthly examples, so it can memorise the training years (correlation ${r['fit on training (corr)'].toFixed(2)} with what happened) instead of learning a rule. On the months it never saw it came out ${fmtM(Math.abs(r['2026 test: saved vs MTA']))} ${r['2026 test: saved vs MTA'] < 0 ? 'behind' : 'ahead of'} MTA.` },
+  'What is the edge?': () => 'How much the diesel price ended above (or below) the hedge price you could have locked about 12 months earlier, in percent. Above zero, locking in saved money; below zero, it cost money. The models try to predict it; their prediction becomes the margin.',
+  'Why did the models miss 2026?': () => 'The 2026 spike came after a calm 2024–2025, when diesel sat near or below its hedge prices. Everything the models learned from recent months pointed to a small or negative edge, so most of them lowered the margin right before prices jumped. A price shock is exactly what past prices cannot see coming.',
+  'What does right direction mean?': (d) => { const t = d.risk_model.ml.table, n = Object.keys(d.risk_model.ml.margin), base = t.find((r) => !n.includes(r.model)); return `The share of months where the model got the sign right: predicted that locking in would pay off when it did, or would not when it did not. For comparison, locking in paid off in ${pct(base['walk-forward: right direction'])} of these months, so always saying “yes” scores that much.` },
   // 06 Plan
   'Why not hedge 100%?': (d) => `Two reasons. Fuel use can miss by ±${pct(d.risk_model.settings.volume_range)}, so total coverage is capped at ${pct(d.risk_model.settings.max_coverage_effective)}. And “Avoid locking in before a fall” charges large new hedges for what they would lose if prices dropped, so the plan stops in between unless that setting is at 0.`,
   'What does the slider do?': () => 'It picks one plan between the Bear plan (lock in little: cheap if prices fall, costly if they spike) and the Bull plan (lock in the maximum: the reverse). Every stop is a plan the notebook already solved. Behind it are two settings, spike protection and fall avoidance, which both just move you along this line.',

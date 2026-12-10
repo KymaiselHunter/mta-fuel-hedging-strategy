@@ -12,7 +12,7 @@ import { usePageViews } from '../components/Filters'
 const signM = (v) => `${v >= 0 ? '+' : '−'}${fmtM(Math.abs(v))}`
 const KIND = { base: 'reference', dropped: 'tested, dropped', overfit: 'fits the past only', model: 'this model', ceiling: 'hindsight' }
 
-export default function Backtest({ data, section, total, onRestart, model, setModel, strip, setContext }) {
+export default function Backtest({ data, section, total, next, onNext, model, setModel, strip, setContext }) {
   const rm = data.risk_model
   const M = rm.margin
   const P = M.past
@@ -98,7 +98,7 @@ export default function Backtest({ data, section, total, onRestart, model, setMo
         <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.35fr) minmax(0,1fr)' }}>{cards.replay}{cards.results}</div>
       )}
 
-      <Takeaway label="Back to the start ↺" onNext={onRestart}>
+      <Takeaway next={next} onNext={onNext}>
         <b>Takeaway.</b> The forecast-based view lost money on the months it never saw, so the model keeps MTA’s 50% and adds a margin. Bigger margins won in 2021–2026 only because diesel mostly ended above the hedge price; over 2009–2026 a {signPct(steady.margin)} margin was the steadiest. Your {signPct(g.margin)} margin: {signM(bt.train.vs_mta)} in training, {signM(bt.validate.vs_mta)} on held-out 2026.
       </Takeaway>
     </>

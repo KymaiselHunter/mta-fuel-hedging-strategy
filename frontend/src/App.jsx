@@ -12,11 +12,12 @@ import Decision from './sections/Decision'
 import Plan from './sections/Plan'
 import Scenarios from './sections/Scenarios'
 import Backtest from './sections/Backtest'
+import MachineLearning from './sections/MachineLearning'
 import ModelStrip from './components/ModelStrip'
 import { GuideSlot } from './components/ui'
 import { defaultModel, marginAt, signPct } from './riskModel'
 
-const VIEWS = { explore: Explore, optimization: Optimization, result: Result, market: Market, decision: Decision, plan: Plan, scenarios: Scenarios, backtest: Backtest }
+const VIEWS = { explore: Explore, optimization: Optimization, result: Result, market: Market, decision: Decision, plan: Plan, scenarios: Scenarios, backtest: Backtest, ml: MachineLearning }
 const THEME_KEY = 'fh-theme'
 const CHAT_KEY = 'fh-chat' // the conversation survives a reload of this tab (sessionStorage), not a new tab
 
