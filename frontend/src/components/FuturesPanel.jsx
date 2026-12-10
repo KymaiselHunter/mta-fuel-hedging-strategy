@@ -34,7 +34,7 @@ export default function FuturesPanel({ rm, coverage, cardProps, title = 'What MT
   sorted.forEach(([n, y], k) => { labelY[n] = k ? Math.max(y, labelY[sorted[k - 1][0]] + gap) : y })
   return (
     <Card key="scenarios" {...cardProps} title={title}
-      sub={`Next ${months.length} months · dotted: diesel price in each scenario (from Market today) · bold: MTA’s all-in price with your plan, so it moves with the slider`}>
+      sub={`Next ${months.length} months · dotted: diesel price in each scenario (from Market today) · bold: MTA’s all-in price with your plan, so it moves with your margin`}>
       <Legend items={[...SCEN.map((n) => ({ label: n, color: color(n) })), { label: 'diesel price', color: INK.muted, dash: true }]} />
       <Chart fill min={150} data={traces} layout={{ hovermode: 'x unified', showlegend: false, margin: { r: 124 },
         yaxis: { tickprefix: '$', tickformat: '.2f', range: [lo - pad, hi + pad] }, xaxis: { tickformat: '%b ’%y', range: [x[0], x.at(-1)] },

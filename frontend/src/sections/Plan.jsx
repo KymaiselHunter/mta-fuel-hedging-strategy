@@ -40,7 +40,7 @@ export default function Plan({ data, section, total, next, onNext, model, strip,
           sub={show === 'chart' ? `Already hedged + what the model adds now · gray bar: from the Bear-only plan to the Bull-only plan · price under each month = a new hedge today · ${outside ? `${outside} of ${g.coverage.length} months outside that range` : 'every month inside that range'}` : `All 4 scenarios × 500 paths · ${mgal(t.Q)} expected gallons`}
           right={<span onClick={(e) => e.stopPropagation()}><Chips value={show} onChange={setShow} options={[{ value: 'chart', label: 'Coverage' }, { value: 'table', label: 'Bill table' }]} /></span>}>
           {show === 'chart' ? (<>
-          <Legend items={[{ label: 'Already hedged', color: SERIES.budget, box: true }, { label: 'Model adds now', color: POLICY.risk.color, box: true },
+          <Legend items={[{ label: 'Already hedged', color: SERIES.budget, box: true }, { label: 'Your plan adds now', color: POLICY.risk.color, box: true },
             { label: 'Bear-only to Bull-only plan', color: INK.faint, box: true }, { label: 'MTA’s usual buying', color: POLICY.constant_50.color }, { label: '50% target', color: INK.muted, dash: true }]} />
           <Chart fill min={170} data={[
             { x, y: rHi.map((h, i) => h - rLo[i]), base: rLo, type: 'bar', name: 'Bear to Bull range', marker: { color: INK.faint }, opacity: 0.35, width: 0.92, offsetgroup: 'range',
@@ -59,11 +59,11 @@ export default function Plan({ data, section, total, next, onNext, model, strip,
             {rows.map(([n, r]) => (
               <tr key={n}><td>{n}</td><td className="num">{pct(r.coverage)}</td><td className="num">{fmtM(r.expected)}</td><td className="num">{fmtM(r.cvar)}</td><td className="num">{fmtM(r.worst)}</td></tr>
             ))}
-            <tr className="hl"><td>Risk-aware plan</td><td className="num">{pct(t.coverage)}</td><td className="num">{fmtM(g.expected)}</td><td className="num">{fmtM(g.cvar)}</td><td className="num">{fmtM(g.worst)}</td></tr>
+            <tr className="hl"><td>Your plan (50% + margin)</td><td className="num">{pct(t.coverage)}</td><td className="num">{fmtM(g.expected)}</td><td className="num">{fmtM(g.cvar)}</td><td className="num">{fmtM(g.worst)}</td></tr>
           </tbody>
         </table>
         <div className="note" style={{ marginTop: 8 }}>
-          Why not lock in everything? Each extra gallon locked in would lose money if diesel fell (the Bear scenario). The slider on Decision sets how far toward the Bull plan to go; in the worst 1 in 20 years a fall would cost this plan about {fmtM(g.regret_cvar)}.
+          Why not lock in everything? Each extra gallon locked in loses money if diesel falls (the Bear scenario). The margin sets how far above MTA’s 50% to go; in the worst 1 in 20 years a fall would cost this plan about {fmtM(g.regret_cvar)} against adding nothing.
         </div>
           </div>
           )}
@@ -75,7 +75,7 @@ export default function Plan({ data, section, total, next, onNext, model, strip,
   return (
     <>
       <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook numbers</span>}
-        lede="The plan picked on Decision, month by month. Move the slider to change it; it stays put on Scenarios and Backtest."
+        lede="Your plan month by month: each month topped up to 50% plus your margin. Move the slider to change it; it stays put on Scenarios and Backtest."
         right={<span className="pill">Next {s.horizon_months} months · {monthLabel(rm.months[0].month)} – {monthLabel(rm.months.at(-1).month)}</span>} />
       {strip}
       <div className="kpis">
@@ -91,7 +91,7 @@ export default function Plan({ data, section, total, next, onNext, model, strip,
       </>)}
 
       <Takeaway next={next} onNext={onNext}>
-        <b>Takeaway.</b> With the plan picked on Decision, the model adds {mgal(t.newGallons)} gallons: coverage goes from {pct(t.existing)} to {pct(t.coverage)} ({pct(lo)}–{pct(hi)} by month). Expected bill {fmtM(g.expected, 0)} instead of {fmtM(none.expected, 0)}, and the bad-year bill goes from {fmtM(none.cvar, 0)} to {fmtM(g.cvar, 0)}.
+        <b>Takeaway.</b> With your margin, the plan adds {mgal(t.newGallons)} gallons: coverage goes from {pct(t.existing)} to {pct(t.coverage)} ({pct(lo)}–{pct(hi)} by month). Expected bill {fmtM(g.expected, 0)} instead of {fmtM(none.expected, 0)}, and the bad-year bill goes from {fmtM(none.cvar, 0)} to {fmtM(g.cvar, 0)}.
       </Takeaway>
     </>
   )

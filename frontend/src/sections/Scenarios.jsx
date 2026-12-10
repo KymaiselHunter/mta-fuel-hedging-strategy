@@ -18,7 +18,7 @@ export default function Scenarios({ data, section, total, next, onNext, model, s
     { name: 'No new hedges', color: POLICY.unhedged.color, v: (n) => b['No new hedges'].by_scenario[n].cvar },
     { name: 'MTA’s usual buying', color: POLICY.constant_50.color, v: (n) => b["MTA's usual buying"].by_scenario[n].cvar },
     { name: '50% target now', color: POLICY.reported.color, v: (n) => b['50% target now'].by_scenario[n].cvar },
-    { name: 'Risk-aware plan', color: POLICY.risk.color, v: (n) => g.by_scenario[n].cvar },
+    { name: 'Your plan (50% + margin)', color: POLICY.risk.color, v: (n) => g.by_scenario[n].cvar },
     { name: 'Best if this scenario were known', color: POLICY.optimum.color, v: (n) => rm.today.best_if_known[n].cvar },
   ]
   const req = SCEN.map((n) => g.by_scenario[n].cvar)

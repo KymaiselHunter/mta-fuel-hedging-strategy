@@ -12,11 +12,11 @@ export const SCEN_NOTE = {
 }
 export const DIALS = [0, 0.25, 0.5, 0.75, 1]
 
-export const defaultModel = (rm) => ({ dial: snap(rm.settings.dial), regret: snap(rm.settings.regret ?? 0.5), band: !!rm.settings.band })
+export const defaultModel = (rm) => (rm.margin ? { margin: rm.margin.default } : { dial: snap(rm.settings.dial), regret: snap(rm.settings.regret ?? 0.5), band: !!rm.settings.band })
 export function snap(v) { return DIALS.reduce((b, d) => (Math.abs(d - v) < Math.abs(b - v) ? d : b), DIALS[0]) }
 
 const near = (a, b) => Math.abs(a - b) < 1e-6
-export const planAt = (rm, m) => rm.dial_grid.find((g) => near(g.dial, m.dial) && near(g.regret, m.regret) && g.band === m.band)
+export const planAt = (rm, m) => (m.margin !== undefined && rm.margin ? marginAt(rm, m) : null) || rm.dial_grid.find((g) => near(g.dial, m.dial) && near(g.regret, m.regret) && g.band === m.band)
 export const backtestAt = (rm, m) => rm.backtest_grid.find((g) => near(g.dial, m.dial) && near(g.regret, m.regret))
 
 // Totals over the planning months for a coverage vector.
@@ -54,3 +54,10 @@ const dist = (s, m) => Math.abs(s.dial - m.dial) + Math.abs(s.regret - m.regret)
 export const stopIndex = (list, m) => list.reduce((b, s, i) => (dist(s, m) < dist(list[b], m) ? i : b), 0)
 // Value of a perfect forecast: today's plan's average bill minus the average of the best-if-known bills.
 export const perfectInfo = (rm) => SCEN.reduce((s, n) => s + rm.settings.weights[n] * rm.today.best_if_known[n].expected, 0)
+
+// ---- The model the dashboard uses: MTA's 50% base + an extra hedge margin (notebook Part 7) ----
+// rm.margin.grid holds every margin the slider can reach (-20% ... +20%), each with today's plan (coverage by
+// month, bills in each scenario) and its backtest (train 2021-25, validate 2026, 2009-26 at spot).
+export const marginGrid = (rm) => rm.margin.grid
+export const marginAt = (rm, m) => rm.margin.grid.reduce((b, g) => (Math.abs(g.margin - m.margin) < Math.abs(b.margin - m.margin) ? g : b))
+export const signPct = (v) => `${v > 0 ? '+' : v < 0 ? '−' : '±'}${Math.round(Math.abs(v) * 100)}%`

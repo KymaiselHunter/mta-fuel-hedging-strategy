@@ -14,7 +14,7 @@ import Scenarios from './sections/Scenarios'
 import Backtest from './sections/Backtest'
 import ModelStrip from './components/ModelStrip'
 import { GuideSlot } from './components/ui'
-import { defaultModel, stops, stopIndex } from './riskModel'
+import { defaultModel, marginAt, signPct } from './riskModel'
 
 const VIEWS = { explore: Explore, optimization: Optimization, result: Result, market: Market, decision: Decision, plan: Plan, scenarios: Scenarios, backtest: Backtest }
 const THEME_KEY = 'fh-theme'
@@ -91,7 +91,7 @@ export default function App() {
               next={SECTIONS[active + 1]?.name} onNext={() => go(active + 1)} onRestart={() => go(0)} /></GuideSlot.Provider>
           )}
         </main>
-        <Assistant section={section} context={section.model && model ? { ...(context || {}), label: [context?.label, (() => { const l = stops(payload.risk_model), st = l[stopIndex(l, model)]; return `plan: ${Math.round(st.coverage * 100)}% locked in${st.balanced ? ' (balanced)' : ''}` })()].filter(Boolean).join(' · ') } : context} history={history} setHistory={setHistory} data={payload} slotRef={setGuideSlot} />
+        <Assistant section={section} context={section.model && model ? { ...(context || {}), label: [context?.label, (() => { const g = marginAt(payload.risk_model, model); return `plan: 50% + ${signPct(g.margin)} margin = ${Math.round(g.total * 100)}% locked in` })()].filter(Boolean).join(' · ') } : context} history={history} setHistory={setHistory} data={payload} slotRef={setGuideSlot} />
       </div>
     </>
   )

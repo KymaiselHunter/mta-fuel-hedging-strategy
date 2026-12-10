@@ -1,52 +1,58 @@
 import { POLICY, SCENARIO } from '../theme'
-import { SCEN_KEY, stops, stopIndex, fmtM } from '../riskModel'
+import { SCEN_KEY, marginAt, signPct, fmtM } from '../riskModel'
 import { pct } from '../format'
 import { Tip } from './ui'
 
-// The one "Your model" panel for the risk-aware pages (Decision, Plan, Scenarios, Backtest). It is rendered
-// in the same place on every one of them and its state lives in App, so moving between pages keeps the same
-// plan. One slider: where to land between the Bear plan (fear of a fall, least locked in) and the Bull plan
-// (fear of a spike, the 95% maximum). Every stop is a plan the notebook already solved (risk_model.dial_grid);
-// the slider only picks one. "Balanced" is the stop whose worst overpay over the four scenarios is smallest.
-const TIP = 'Nobody knows whether Bear or Bull is coming. Left: lock in little, so a fall costs almost nothing but a spike costs a lot. Right: lock in the maximum, so a spike costs nothing but a fall costs more. Each stop is a plan the notebook solved; “Balanced” is the one whose worst mistake is smallest.'
+// The one "Your model" panel for the risk-aware pages (Decision, Plan, Scenarios, Backtest). Its state lives in
+// App, so moving between pages keeps the same plan. One slider: the extra hedge margin on top of MTA's 50% base
+// (notebook Part 7, risk_model.margin). Above 0 = more fear of a price spike, below 0 = more fear of a fall.
+// "Default" is the notebook's margin: the steadiest cost per gallon over 2009-2026.
+const TIP = 'MTA’s policy is to hedge about 50% of its fuel. The margin is how much more (or less) you lock in on top of that. More protects against a price spike but costs extra if prices fall; less does the opposite. No forecast picks it: the default is the margin whose cost per gallon swung least over 2009–2026.'
 const col = (n) => SCENARIO[SCEN_KEY[n]].color
 
 export default function ModelStrip({ rm, model, setModel }) {
   const s = rm.settings
-  const list = stops(rm)
-  const i = stopIndex(list, model)
-  const st = list[i]
-  const bal = list.find((x) => x.balanced)
-  const set = (k) => setModel({ ...model, dial: list[k].dial, regret: list[k].regret, band: false })
-  const at = (k) => `${(k / (list.length - 1)) * 100}%`
+  const M = rm.margin
+  const grid = M.grid
+  const g = marginAt(rm, model)
+  const i = grid.indexOf(g)
+  const base = marginAt(rm, { margin: 0 })
+  const def = grid.findIndex((x) => Math.abs(x.margin - M.default) < 1e-9)
+  const set = (k) => setModel({ ...model, margin: grid[k].margin })
+  const at = (k) => `${(k / (grid.length - 1)) * 100}%`
+  const diff = (n) => g.by_scenario[n].expected - base.by_scenario[n].expected
+  const span = Math.max(...grid.flatMap((x) => ['Bear', 'Bull', 'Flat'].map((n) => Math.abs(x.by_scenario[n].expected - base.by_scenario[n].expected))))
   return (
     <section className="model-strip" aria-label="Your model settings">
       <div className="ms-head">
         <b>Your model</b>
-        <span className="ms-pill">Same plan on Decision · Plan · Scenarios · Backtest</span>
+        <span className="ms-pill">50% base + your margin · same plan on Decision · Plan · Scenarios · Backtest</span>
       </div>
       <div className="ms-one">
         <div className="ms-slider">
-          <div className="row"><span>Where to land between the Bear plan and the Bull plan<Tip text={TIP} /></span><b>{pct(st.coverage)} locked in</b></div>
+          <div className="row"><span>Extra hedge margin on top of MTA’s {pct(M.base)}<Tip text={TIP} /></span><b>{signPct(g.margin)} → {pct(g.total)} locked in</b></div>
           <div className="ms-track">
-            <input type="range" min={0} max={list.length - 1} step={1} value={i} onChange={(e) => set(+e.target.value)} aria-label="Where to land between the Bear plan and the Bull plan" style={{ accentColor: POLICY.risk.color }} />
-            <button className={`ms-bal${st.balanced ? ' on' : ''}`} style={{ left: at(bal.i) }} onClick={() => set(bal.i)} title={`Balanced: smallest worst mistake (${fmtM(bal.worst)})`}>Balanced</button>
+            <input type="range" min={0} max={grid.length - 1} step={1} value={i} onChange={(e) => set(+e.target.value)} aria-label="Extra hedge margin" style={{ accentColor: POLICY.risk.color }} />
+            {def >= 0 && <button className={`ms-bal${i === def ? ' on' : ''}`} style={{ left: at(def) }} onClick={() => set(def)} title="The steadiest margin over 2009–2026">Default</button>}
           </div>
-          <div className="ends"><span>← fear of a fall · {pct(list[0].coverage)}</span><span>fear of a spike · {pct(list.at(-1).coverage)} →</span></div>
+          <div className="ends"><span>← fear of a fall · {signPct(grid[0].margin)}</span><span>fear of a spike · {signPct(grid.at(-1).margin)} →</span></div>
         </div>
-        <div className="ms-over" title="Average extra cost against the best plan for that scenario, if you had known it was coming">
-          <div className="ms-over-h">If this scenario happens, you overpay</div>
-          {['Bear', 'Bull', 'Flat'].map((n) => (
-            <div key={n} className={`ms-over-r${n === st.worstOf ? ' worst' : ''}`}>
-              <span style={{ color: col(n) }}>{n}</span>
-              <i><em style={{ width: `${(st.by[n] / Math.max(list[0].worst, list.at(-1).worst)) * 100}%`, background: col(n) }} /></i>
-              <b>{fmtM(st.by[n])}</b>
-            </div>
-          ))}
+        <div className="ms-over" title="Average 12-month bill in that scenario, compared with the plain 50% plan">
+          <div className="ms-over-h">If this scenario happens, vs the plain 50% plan</div>
+          {['Bear', 'Bull', 'Flat'].map((n) => {
+            const d = diff(n)
+            return (
+              <div key={n} className="ms-over-r">
+                <span style={{ color: col(n) }}>{n}</span>
+                <i><em style={{ width: `${(Math.abs(d) / (span || 1)) * 100}%`, background: d > 0 ? col('Bull') : col('Bear') }} /></i>
+                <b>{Math.abs(d) < 5e4 ? 'same' : `${d > 0 ? '+' : '−'}${fmtM(Math.abs(d))}`}</b>
+              </div>
+            )
+          })}
         </div>
       </div>
       <div className="ms-assume">
-        Fixed assumptions: the four scenarios start equally likely · a “bad year” is the average of the worst 1 in 20 · every month gets at least {pct(s.min_new)} new · never above {pct(s.max_coverage_effective)} covered (fuel use can miss by ±{pct(s.volume_range)})
+        Fixed assumptions: the four scenarios are equally likely · a “bad year” is the average of the worst 1 in 20 · existing hedges are never sold · never above {pct(s.max_coverage_effective)} covered (fuel use can miss by ±{pct(s.volume_range)})
       </div>
     </section>
   )

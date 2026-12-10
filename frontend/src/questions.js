@@ -1,5 +1,5 @@
 import { usd, pct, mgal, monthLong } from './format'
-import { SCEN, totals, stops, fmtM } from './riskModel'
+import { SCEN, totals, stops, fmtM, signPct } from './riskModel'
 
 // Suggested questions, with prepared answers built from this notebook run's payload.
 // With an API key the assistant answers them live (it can use the page's filters); without one,
@@ -32,10 +32,10 @@ export const PAGE = {
   optimization: ['What are the spot price and hedge price?', 'Why is every answer 0% or 100%?', 'Walk me through the cost formula'],
   result: ['Why is perfect foresight always 0% or 100%?', 'Could MTA have actually saved that much?', 'How does constant 50% compare with MTA?'],
   market: ['What is a new hedge price?', 'How were bear and bull built?', 'Why is so much still open?'],
-  decision: ['Why not just hedge for the worst case?', 'What does “least regret” mean?', 'How is this a decision tree?'],
-  plan: ['Why not hedge 100%?', 'What does the slider do?', 'Explain CVaR simply'],
+  decision: ['Why a 50% base?', 'Why is the default margin what it is?', 'Why do the rules disagree?'],
+  plan: ['What does the margin do?', 'Why not hedge 100%?', 'Explain CVaR simply'],
   scenarios: ['What is a required budget?', 'Why does the plan stop short of full cover?', 'Which scenario hurts the plan most?'],
-  backtest: ['Why did it win in 2026?', 'Would it lose in a falling market?', 'Why can’t any rule reach perfect foresight?'],
+  backtest: ['Why was the forecast view dropped?', 'What are train and validate?', 'Why did bigger margins win lately?'],
 }
 
 export const VIEW = {
@@ -64,8 +64,8 @@ export const VIEW = {
     made: ['How were bear and bull built?', 'Why only past high-price months?'],
   },
   decision: {
-    tree: ['How do I read the tree?', 'How can a hedge percentage be a tree?'],
-    table: ['Why does expected value pick the max?', 'What is a perfect forecast worth?'],
+    tree: ['How do I read the tree?', 'How is this a decision tree?'],
+    table: ['Why do the rules disagree?', 'What is a perfect forecast worth?'],
   },
   plan: {
     coverage: ['Why not hedge 100%?', 'What is the gray Bear-to-Bull bar?', 'What do Expected, Bad year and Worst mean?'],
@@ -76,9 +76,8 @@ export const VIEW = {
     futures: ['What do the bold lines show?', 'Which scenario calls for the most hedging?'],
   },
   backtest: {
-    replay: ['How is each past month decided?', 'Why did it win in 2026?'],
-    facts: ['Are two price spikes enough to trust it?', 'Would it lose in a falling market?'],
-    rules: ['What does “Beat MTA” count?', 'Why does the edge disappear over 2008–2026?', 'Which rule was steadiest?'],
+    replay: ['How is each past month decided?', 'Why did bigger margins win lately?'],
+    results: ['Why was the forecast view dropped?', 'What are train and validate?', 'Why is the default margin what it is?'],
   },
 }
 
@@ -139,12 +138,23 @@ export const PREPARED = {
   'What does “least regret” mean?': (d) => { const m = d.risk_model.today.minimax_regret, b = d.risk_model.today.best_if_known, r = Object.fromEntries(Object.entries(m.by_scenario).map(([k, v]) => [k, v.expected - b[k].expected])), w = Math.max(...Object.values(r)); return `For every plan, take its biggest mistake over the four scenarios: how much more it costs than the best plan had you known the scenario. Least regret is the plan whose biggest mistake is smallest, solved exactly by the notebook: ${pct(m.total_coverage)} locked in, biggest mistake ${fmtM(w)}. At that point a Bear mistake and a Bull mistake cost the same, so it cannot be moved either way without making one of them worse. In class terms this is the minimax-regret choice.` },
   'How can a hedge percentage be a tree?': () => 'Textbook trees often turn a number into a few options (order 20, 40 or 60 units). Here each branch is not a guess from a list: it is the exact optimum for one question, solved over every month’s hedge amount. Lock in the max is best on average and in the worst case; least regret is the plan whose biggest mistake is smallest; your plan is the optimum at your slider setting. Move the slider and your branch moves continuously.',
   'Why does expected value pick the max?': () => 'Today’s hedge prices sit below where diesel is expected to go in most scenarios, so on average every extra gallon locked in saves money. Expected value and worst case (Bull) therefore both pick the maximum. Only least regret holds back, because locking in before a fall (Bear) is the one mistake left.',
-  'How is this a decision tree?': () => 'The square is the decision you make now: how much of the next 12 months to lock in. Each circle is chance: which scenario happens, 25% each. The leaves are the payoff, the average 12-month bill. Each leaf is the average of 500 simulated price paths in that scenario, not a single guess. The dashed branch is the “buy information” branch: what you would pay with a perfect forecast.',
   'Why do the two lines cross?': () => 'Moving right locks in more. That makes a Bull year cheaper (less fuel bought at high prices) and a Bear year dearer (more fuel locked above where prices fall). One mistake shrinks as the other grows, so they cross; near the crossing neither mistake is large.',
   'Why is a Bull mistake bigger than a Bear mistake?': (d) => { const l = stops(d.risk_model); return `In Bull, diesel can rise far above today’s hedge prices, so every gallon left open costs a lot: the Bear plan overpays up to ${fmtM(l[0].by.Bull)} if Bull comes. In Bear, prices fall less far below the hedge price, so locking in too much costs at most ${fmtM(l.at(-1).by.Bear)}. That is why the balanced plan sits closer to the Bull side.` },
-  'How do I read the tree?': () => 'Start at the square on the left (your choice), follow a branch to its circle (chance), then read the four leaves: the average bill in each scenario and, in small type, how much more it costs than the best plan had you known that scenario. The bold number is that branch’s worst mistake.',
-  'What is a perfect forecast worth?': (d) => { const rm = d.risk_model, w = rm.settings.weights, p = SCEN.reduce((s, n) => s + w[n] * rm.today.best_if_known[n].expected, 0), g = rm.dial_grid.find((x) => x.dial === rm.settings.dial && x.regret === rm.settings.regret && !x.band); return `If you knew which scenario was coming, you would pick its best plan every time and average ${fmtM(p)}. The default plan averages ${fmtM(g.expected)}, so a perfect forecast is worth at most ${fmtM(g.expected - p)} a year. That is small next to the mistakes on the chart, and no forecast is perfect.` },
 
+
+  // 05 Decision · 50% base + margin
+  'Why a 50% base?': (d) => { const i = d.risk_model.margin.ideas, f = i.find((r) => r.idea.startsWith('Futures view, neutral')); return `It is MTA’s own policy: hedge about half of each month’s fuel. We tested letting price scenarios decide the amount instead, and on the 2026 months it was never tuned on that “forecast view” came out ${f['validate vs_mta'] < 0 ? 'behind' : 'ahead of'} MTA by ${fmtM(Math.abs(f['validate vs_mta']))} (and ${fmtM(Math.abs(f['train vs_mta']))} ${f['train vs_mta'] < 0 ? 'behind' : 'ahead'} in training). So the model keeps the 50% and only lets you add a margin on top.` },
+  'Why is the default margin what it is?': (d) => { const M = d.risk_model.margin, g = M.grid, st = g.find((x) => Math.abs(x.margin - M.steadiest) < 1e-9), z = g.find((x) => Math.abs(x.margin) < 1e-9); return `It is tuned on risk, not cost. Over 2009–2026 (hedge priced 12 months ahead), a ${signPct(st.margin)} margin had the steadiest cost per gallon: month-to-month spread ${usd(st.backtest.long.sd, 3)} against ${usd(z.backtest.long.sd, 3)} at a plain 50%, for about the same average. Tuning on cost instead would just pick whichever way prices happened to move.` },
+  'Why do the rules disagree?': () => 'Expected value and worst case both lean on the four scenarios, which mostly sit above today’s hedge price, so they say lock in as much as possible. Least regret balances a Bear mistake against a Bull mistake and lands in the middle. Steadiest past ignores the scenarios and asks which margin swung least in real history. When the rules disagree, the choice is about risk tolerance, which is what the margin slider is for.',
+  'How is this a decision tree?': () => 'The square is the decision you make now: how big a margin to add on top of MTA’s 50%. Each branch is one margin. Each circle is chance: which scenario happens, 25% each. The triangles are the payoff, the average 12-month bill in that scenario (500 simulated price paths each). The dashed branch is the “buy information” branch: what you would pay with a perfect forecast.',
+  'How do I read the tree?': () => 'Start at the square (your choice of margin), follow a branch to its circle (chance), then read the four triangles: the 12-month bill in each scenario. The number over each circle is the branch rolled back by the rule you picked (its expected bill, worst bill, biggest regret, or past swing). The bold branch is the rule’s choice; your margin is in purple.',
+  'What is a perfect forecast worth?': (d) => { const rm = d.risk_model, w = rm.settings.weights, g = rm.margin.grid, best = (n) => Math.min(...g.map((x) => x.by_scenario[n].expected)), p = SCEN.reduce((s, n) => s + w[n] * best(n), 0), z = g.find((x) => Math.abs(x.margin - rm.margin.default) < 1e-9), ev = SCEN.reduce((s, n) => s + w[n] * z.by_scenario[n].expected, 0); return `If you knew which scenario was coming, you would pick the best margin for it every time and average ${fmtM(p)}. The default margin averages ${fmtM(ev)}, so a perfect forecast would be worth at most ${fmtM(ev - p)} over the next 12 months. Nobody sells that forecast, which is why the plan is chosen on risk instead.` },
+  'What does the margin do?': (d) => `Each of the next ${d.risk_model.settings.horizon_months} months is topped up to 50% plus your margin. Months already above that keep what MTA holds (existing hedges are never sold), and no month goes above ${pct(d.risk_model.settings.max_coverage_effective)} because fuel use can come in ${pct(d.risk_model.settings.volume_range)} lower than expected.`,
+  // 08 Backtest · every idea
+  'How is each past month decided?': () => 'At the MTA report about 12 months before that fuel month, using only prices published by then. The margin is added on top of what MTA actually hedged, locked at that report’s hedge price, and scored at the diesel price that really happened.',
+  'Why was the forecast view dropped?': (d) => { const i = d.risk_model.margin.ideas, f = i.find((r) => r.idea.startsWith('Futures view, neutral')), o = i.find((r) => r.idea.startsWith('Old risk-aware')); return `With neutral risk it moved coverage by what the scenarios “expected” compared with the hedge price. It came out ${fmtM(Math.abs(f['train vs_mta']))} ${f['train vs_mta'] < 0 ? 'behind' : 'ahead of'} MTA in 2021–25 and ${fmtM(Math.abs(f['validate vs_mta']))} ${f['validate vs_mta'] < 0 ? 'behind' : 'ahead'} on held-out 2026, and was no better than a flat 50% over 2009–2026. The old risk-aware model did better (${o['train vs_mta'] >= 0 ? '+' : '−'}${fmtM(Math.abs(o['train vs_mta']))} / ${o['validate vs_mta'] >= 0 ? '+' : '−'}${fmtM(Math.abs(o['validate vs_mta']))}) only because it hedged more in a rising market.` },
+  'What are train and validate?': (d) => { const P = d.risk_model.margin.past, n = P.train.filter(Boolean).length; return `Every knob was tuned only on the ${n} fuel months of 2021–2025 (train). The ${P.train.length - n} months after that (validate) were kept aside and only scored at the end. An idea that wins on train but not on validate was fitting the past, not learning anything.` },
+  'Why did bigger margins win lately?': () => 'From 2021 to 2026 diesel mostly ended above the hedge price set a year earlier (the 2022 and 2026 spikes), so every extra gallon locked in saved money. Over 2009–2026, with falls like 2009, 2015 and 2020 included, bigger margins come out about even on average and have worse worst months. That is why the default is picked on steadiness, not on recent savings.',
   // 06 Plan
   'Why not hedge 100%?': (d) => `Two reasons. Fuel use can miss by ±${pct(d.risk_model.settings.volume_range)}, so total coverage is capped at ${pct(d.risk_model.settings.max_coverage_effective)}. And “Avoid locking in before a fall” charges large new hedges for what they would lose if prices dropped, so the plan stops in between unless that setting is at 0.`,
   'What does the slider do?': () => 'It picks one plan between the Bear plan (lock in little: cheap if prices fall, costly if they spike) and the Bull plan (lock in the maximum: the reverse). Every stop is a plan the notebook already solved. Behind it are two settings, spike protection and fall avoidance, which both just move you along this line.',
@@ -166,7 +176,6 @@ export const PREPARED = {
   'Which scenario calls for the most hedging?': (d) => { const rm = d.risk_model, cov = SCEN.map((n) => totals(rm, rm.today.best_if_known[n].coverage).coverage), hi = cov.indexOf(Math.max(...cov)), lo = cov.indexOf(Math.min(...cov)); return `${SCEN[hi]}: if you knew it was coming you would hedge ${pct(cov[hi])} of the next ${rm.settings.horizon_months} months. ${SCEN[lo]} calls for the least, ${pct(cov[lo])}. Your plan has to work without knowing which one comes.` },
 
   // 07 Backtest
-  'How is each past month decided?': () => 'At the MTA report about 12 months before that fuel month (the earliest report for early 2021), using only prices known then. The rule adds new hedges on top of what MTA already held at that report.',
   'Are two price spikes enough to trust it?': () => 'No. Most of the edge comes from the 2022 and 2026 spikes. The 2008–2026 check on this page shows the edge mostly disappears over a longer history.',
   'What does “Beat MTA” count?': (d) => `The number of the ${d.risk_model.backtest.months.length} past months in which the rule’s cost per gallon was below MTA’s reported cost.`,
   'Why does the edge disappear over 2008–2026?': () => 'Before Dec 2020 there are no MTA hedge prices, so a new hedge is priced at spot 12 months earlier. Over 18 years rising and falling years roughly cancel out: hedging changes when you pay more than how much you pay.',

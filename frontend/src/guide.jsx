@@ -56,16 +56,16 @@ export const GUIDE = {
     }
   },
   decision: (d) => ({
-    what: 'The hedging choice drawn like a TreePlan decision tree in Excel. The square is the decision (how much of the next 12 months to lock in), each circle is chance (which scenario happens, 0.25 each), and each triangle is the 12-month bill. The amount is continuous, so every branch is the optimal plan for one question, solved by the notebook over every month’s hedge: add nothing, your plan from the slider, least regret, and lock in the max. Pick a decision rule (expected value, worst case or least regret) to roll the tree back; the bold branch is its choice. The scoreboard is the same tree as a payoff table.',
-    data: 'Plans the notebook solved by linear programming (least regret is its own exact solve), each scored on 4 scenarios × 500 simulated price paths. Each bill is the average over a scenario’s 500 paths.',
+    what: `MTA hedges about ${pct(d.risk_model.margin.base)} of its fuel. The decision is how much extra (or less) to lock in on top: the margin. Drawn like a TreePlan decision tree in Excel: the square is the margin, each branch one margin’s plan, each circle which scenario happens (0.25 each), each triangle the 12-month bill. Pick a decision rule (expected value, worst case, least regret, or steadiest past) to roll the tree back; the bold branch is its choice. The scoreboard is the same tree as a payoff table.`,
+    data: 'Each margin’s plan scored on 4 scenarios × 500 simulated price paths; “steadiest past” uses the 2009–2026 backtest.',
     limits: [
-      'The four scenarios are treated as equally likely.',
-      `Every month gets at least ${pct(d.risk_model.settings.min_new)} new and at most ${pct(d.risk_model.settings.max_coverage_effective)} total coverage.`,
+      'The four scenarios are treated as equally likely, and they sit mostly above today’s hedge price, which is why expected value always wants more.',
+      'Existing hedges are never sold, so a negative margin only adds less.',
     ],
   }),
   plan: (d) => ({
-    what: `The decision: how much more of the next ${d.risk_model.settings.horizon_months} months to hedge now. The plan comes from the slider in “Your model” (chosen on Decision), shown month by month; the same plan carries over to Scenarios and Backtest.`,
-    data: 'A notebook linear program solved for every strip setting ahead of time, on top of the hedges MTA already holds.',
+    what: `Your plan month by month: each of the next ${d.risk_model.settings.horizon_months} months topped up to 50% plus your margin from “Your model”. The same plan carries over to Scenarios and Backtest.`,
+    data: 'Notebook Part 7: target coverage = 50% + margin per month, on top of the hedges MTA already holds.',
     limits: [
       `Every month gets at least ${pct(d.risk_model.settings.min_new)} new and at most ${pct(d.risk_model.settings.max_coverage_effective)} total coverage (fuel volume can miss by ±${pct(d.risk_model.settings.volume_range)}).`,
       'The four scenarios are treated as equally likely, and a bad year is the average of the worst 1 in 20.',
@@ -77,11 +77,11 @@ export const GUIDE = {
     limits: ['“Best if known” uses the scenario it is tested on, so it is a ceiling, not a choice you could make today.'],
   }),
   backtest: (d) => ({
-    what: 'The same rule replayed on every past fuel month, deciding at each MTA report with only what was known then, compared with MTA’s actual hedging, no hedging and perfect foresight.',
-    data: `${d.hindsight.months.length} fuel months (${span(d.meta.first_month, d.meta.last_month)}), adding on top of what MTA already held at each report.`,
+    what: 'Every idea replayed on past fuel months, deciding about 12 months ahead with only what was known then: MTA as it happened, a flat 50%, the old risk-aware model, the forecast-based view, and every margin. Tuned on 2021–2025, checked on the 2026 months it never saw.',
+    data: `${d.risk_model.margin.past.months.length} fuel months from MTA’s reports and open data, plus 2009–2026 with the hedge priced at spot 12 months earlier.`,
     limits: [
-      'Two price spikes (2022 and 2026) drive most of the result, so it is not proof.',
-      'A longer check (2008–2026, hedge priced at spot 12 months earlier) shows the edge mostly disappears.',
+      'The held-out window is short (10 months) and contains a price spike, so it is a check, not proof.',
+      'A margin is added at the decision report’s hedge price; MTA’s own later purchases stay as they were.',
     ],
   }),
 }
