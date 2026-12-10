@@ -47,26 +47,26 @@ export const GUIDE = {
   market: (d) => {
     const rm = d.risk_model, s = rm.settings
     return {
-      what: `The starting point for the model, with no model yet: spot diesel today, what MTA already holds for the next ${s.horizon_months} months, what a new hedge would cost for each month, and the four futures the model is tested on (futures curve, bear, bull, stagflation).`,
+      what: `The starting point for the model, with no model yet: spot diesel today, what MTA already holds for the next ${s.horizon_months} months, what a new hedge would cost for each month, and the four scenarios the model is tested on (hedge price, bear, bull, flat).`,
       data: `MTA’s ${monthLong(d.meta.latest_report)} hedge report, FRED spot (${usd(s.spot)}/gal in ${monthLong(s.spot_month)}), and simulated price paths built from 2006–2026 FRED history.`,
       limits: [
         'New-hedge prices are backed out from MTA’s own recent purchases; months closer than about 10 months are interpolated toward spot (an assumption).',
-        'The four futures are scenarios, not forecasts, and are weighted equally by default.',
+        'The four scenarios are scenarios, not forecasts, and are treated as equally likely.',
       ],
     }
   },
   plan: (d) => ({
-    what: `The decision: how much more of the next ${d.risk_model.settings.horizon_months} months to hedge now. The “Your model” strip sets the risk dial and regret dial; the same settings carry over to Scenarios and Backtest.`,
+    what: `The decision: how much more of the next ${d.risk_model.settings.horizon_months} months to hedge now. The “Your model” strip sets two opposite worries, protecting against price spikes and avoiding locking in before a fall; the same settings carry over to Scenarios and Backtest.`,
     data: 'A notebook linear program solved for every strip setting ahead of time, on top of the hedges MTA already holds.',
     limits: [
       `Every month gets at least ${pct(d.risk_model.settings.min_new)} new and at most ${pct(d.risk_model.settings.max_coverage_effective)} total coverage (fuel volume can miss by ±${pct(d.risk_model.settings.volume_range)}).`,
-      'Other settings (CVaR level, scenario weights, bounds) are notebook settings, locked here.',
+      'The four scenarios are treated as equally likely, and a bad year is the average of the worst 1 in 20.',
     ],
   }),
   scenarios: () => ({
-    what: 'The plan from your strip settings, tested against each future on its own: what a bad year would need as a budget with your plan, compared with no new hedges, MTA’s usual buying, a 50% target, and the best plan if that future were known.',
-    data: 'Required budget = the average bill in the worst 5% of simulated years (CVaR 95%) for that future.',
-    limits: ['“Best if known” uses the future it is tested on, so it is a ceiling, not a choice you could make today.'],
+    what: 'The plan from your strip settings, tested against each scenario on its own: what a bad year would need as a budget with your plan, compared with no new hedges, MTA’s usual buying, a 50% target, and the best plan if that scenario were known.',
+    data: 'Required budget = the average bill in the worst 5% of simulated years (CVaR 95%) for that scenario.',
+    limits: ['“Best if known” uses the scenario it is tested on, so it is a ceiling, not a choice you could make today.'],
   }),
   backtest: (d) => ({
     what: 'The same rule replayed on every past fuel month, deciding at each MTA report with only what was known then, compared with MTA’s actual hedging, no hedging and perfect foresight.',

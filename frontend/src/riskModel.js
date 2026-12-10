@@ -1,14 +1,14 @@
 // Helpers for the risk-aware model pages (04-07). Every number comes from the notebook's
 // risk_model payload; the app only looks up the precomputed setting the sliders point at.
 
-export const SCEN = ['Futures curve', 'Bear', 'Bull', 'Stagflation']
+export const SCEN = ['Hedge price', 'Bear', 'Bull', 'Flat']
 // Scenario name in the payload -> theme key (theme.js SCENARIO colors)
-export const SCEN_KEY = { 'Futures curve': 'normal', Bear: 'bear', Bull: 'bull', Stagflation: 'stagflation' }
+export const SCEN_KEY = { 'Hedge price': 'normal', Bear: 'bear', Bull: 'bull', Flat: 'flat' }
 export const SCEN_NOTE = {
-  'Futures curve': 'follows today’s new-hedge prices',
+  'Hedge price': 'follows today’s new-hedge prices',
   Bear: '10th pct of past paths after high prices',
   Bull: '90th pct of the same paths',
-  Stagflation: 'spot stays high, +3%/yr',
+  Flat: 'today’s price, every month',
 }
 export const DIALS = [0, 0.25, 0.5, 0.75, 1]
 

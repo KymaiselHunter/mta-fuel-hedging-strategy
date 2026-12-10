@@ -61,7 +61,7 @@ export default function Chart({ data, layout = {}, height: designHeight = 300, f
   }
   const { xaxis, yaxis, ...rest } = layout
   const plot = (
-    <Plot data={data} layout={{ ...base, ...rest }} config={{ displayModeBar: false, responsive: true, doubleClick: onRange ? 'autosize' : 'reset+autosize' }}
+    <Plot data={data} layout={{ ...base, ...rest, margin: { ...base.margin, ...rest.margin } }} config={{ displayModeBar: false, responsive: true, doubleClick: onRange ? 'autosize' : 'reset+autosize' }}
       onRelayout={onRange} onDoubleClick={onRange ? () => onRange({ 'xaxis.autorange': true }) : undefined}
       onClick={onSelect || onClear ? (ev) => { hit.current = true; if (onSelect && ev?.points?.[0]) onSelect(ev.points[0], ev.event) } : undefined}
       className={onRange || onSelect ? 'xf-plot' : undefined}

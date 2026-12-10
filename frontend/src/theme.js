@@ -10,14 +10,14 @@ const PALETTES = {
   light: {
     policy: { unhedged: '#808183', reported: '#2E7DE1', constant_50: '#E8740C', optimum: '#00704A', risk: '#B933AD' },
     series: { spot: '#111111', hedge: '#2E7DE1', budget: '#808183', open: '#D5D6D2' },
-    scenario: { bear: '#0078C6', normal: '#808183', bull: '#D11F1F', stagflation: '#B08900' },
+    scenario: { bear: '#0078C6', normal: '#808183', bull: '#D11F1F', flat: '#B08900' },
     ink: { text: '#111111', muted: '#5C5E62', faint: '#8A8C90', grid: '#ECECEA', line: '#DADAD6', card: '#FFFFFF', sub: '#F7F7F5', highlight: 'rgba(252,204,10,0.25)' },
     good: '#00704A', bad: '#D11F1F',
   },
   dark: {
     policy: { unhedged: '#A6A8AC', reported: '#5B9CF2', constant_50: '#F28C33', optimum: '#2FB37A', risk: '#D65BCD' },
     series: { spot: '#F5F5F2', hedge: '#5B9CF2', budget: '#A6A8AC', open: '#4A4E55' },
-    scenario: { bear: '#3FA2E8', normal: '#A6A8AC', bull: '#F0544C', stagflation: '#D6AE2B' },
+    scenario: { bear: '#3FA2E8', normal: '#A6A8AC', bull: '#F0544C', flat: '#D6AE2B' },
     ink: { text: '#F5F5F2', muted: '#C0C2C7', faint: '#93969C', grid: '#31343A', line: '#3A3D44', card: '#1B1D21', sub: '#24272C', highlight: 'rgba(252,204,10,0.22)' },
     good: '#2FB37A', bad: '#F0544C',
   },
@@ -35,9 +35,9 @@ export const HINDSIGHT_ORDER = ['unhedged', 'reported', 'constant_50', 'optimum'
 export const SERIES = {}
 export const SCENARIO = {
   bear: { label: 'Bear', note: 'Prices fall' },
-  normal: { label: 'Normal', note: 'Drift toward futures' },
+  normal: { label: 'Hedge price', note: 'Follows today’s hedge prices' },
   bull: { label: 'Bull', note: 'Steady rise' },
-  stagflation: { label: 'Stagflation', note: 'Early spike, stays high' },
+  flat: { label: 'Flat', note: 'Stays at today’s price' },
 }
 export const INK = {}
 export let GOOD = ''
