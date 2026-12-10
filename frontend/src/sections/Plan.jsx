@@ -3,10 +3,11 @@ import { Card, Kpi, Legend, SectionHead, Takeaway } from '../components/ui'
 import { POLICY, SERIES, INK } from '../theme'
 import { usd, pct, mgal, monthLabel } from '../format'
 import { fmtM, planAt, totals } from '../riskModel'
+import { usePageViews } from '../components/Filters'
 
 // 05 · Plan. What the risk-aware model adds now for the next 12 fuel months, at the settings in
 // the shared model strip. Every setting is a precomputed notebook solve (risk_model.dial_grid).
-export default function Plan({ data, section, total, next, onNext, model, strip }) {
+export default function Plan({ data, section, total, next, onNext, model, strip, setContext }) {
   const rm = data.risk_model
   const s = rm.settings
   const g = planAt(rm, model)
@@ -24,22 +25,11 @@ export default function Plan({ data, section, total, next, onNext, model, strip 
     ...others.map((n) => [n === "MTA's usual buying" ? 'MTA’s usual buying' : n, rm.today.benchmarks[n]]),
   ]
 
-  return (
-    <>
-      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook numbers</span>}
-        lede="Starts from Market today. Change your model in the strip below; it stays put on Scenarios and Backtest."
-        right={<span className="pill">Next {s.horizon_months} months · {monthLabel(rm.months[0].month)} – {monthLabel(rm.months.at(-1).month)}</span>} />
-      {strip}
-      <div className="kpis">
-        <Kpi label="New gallons to hedge" value={`${mgal(t.newGallons)} gal`} foot={`next ${s.horizon_months} months · at ${usd(Math.min(...prices))}–${usd(Math.max(...prices))}/gal`} color={POLICY.risk.color} highlight />
-        <Kpi label={`Coverage, next ${s.horizon_months} months`} value={`${pct(t.existing)} → ${pct(t.coverage)}`} foot="existing → with the model plan" />
-        <Kpi label="Open gallons" value={`${mgal(t.Q - t.H)} → ${mgal(t.open)}`} foot="what still floats with spot" />
-        <Kpi label="If diesel moves ±$1.00/gal" value={`${fmtM(t.Q - t.H, 0)} → ${fmtM(t.open, 0)}`} foot="today → with plan" />
-        <Kpi label="Expected bill" value={fmtM(g.expected, 0)} foot={`vs ${fmtM(none.expected, 0)} with no new hedges`} />
-      </div>
-
-      <div className="grid fill" style={{ gridTemplateColumns: '1.55fr 1fr' }}>
-        <Card title="Today’s plan: coverage by fuel month"
+  const views = usePageViews({ setContext, page: 'plan', names: { coverage: 'Today’s plan: coverage by fuel month', bill: 'Bill for the next 12 months' } })
+  const focus = views.focus
+  const cards = {
+    coverage: (
+        <Card key="coverage" {...views.card('coverage')} title="Today’s plan: coverage by fuel month"
           sub={`Already hedged (fixed) + what the model adds now · price under each month = a new hedge today · ${fullMonths ? `${fullMonths} of ${g.coverage.length} months at the ${pct(s.max_coverage_effective)} ceiling` : `every month lands in between (${pct(lo)}–${pct(hi)})`}`}>
           <Legend items={[{ label: 'Already hedged', color: SERIES.budget, box: true }, { label: 'Model adds now', color: POLICY.risk.color, box: true },
             { label: 'MTA’s usual buying', color: POLICY.constant_50.color }, { label: '50% target', color: INK.muted, dash: true }]} />
@@ -51,7 +41,9 @@ export default function Plan({ data, section, total, next, onNext, model, strip 
           ]} layout={{ barmode: 'stack', yaxis: { tickformat: '.0%', range: [0, 1.02] },
             shapes: [{ type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 0.5, y1: 0.5, line: { color: INK.muted, dash: 'dash', width: 1 } }] }} />
         </Card>
-        <Card title={`Bill for the next ${s.horizon_months} months`} sub={`All 4 futures × 500 paths · ${mgal(t.Q)} expected gallons`}>
+    ),
+    bill: (
+        <Card key="bill" {...views.card('bill')} title={`Bill for the next ${s.horizon_months} months`} sub={`All 4 futures × 500 paths · ${mgal(t.Q)} expected gallons`}>
           <div className="scroll">
         <table className="t">
           <thead><tr><th>Plan</th><th className="num">Cover</th><th className="num">Expected</th><th className="num">Bad year</th><th className="num">Worst</th></tr></thead>
@@ -69,7 +61,26 @@ export default function Plan({ data, section, total, next, onNext, model, strip 
         </div>
           </div>
         </Card>
+    ),
+  }
+
+  return (
+    <>
+      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook numbers</span>}
+        lede="Starts from Market today. Change your model in the strip below; it stays put on Scenarios and Backtest."
+        right={<span className="pill">Next {s.horizon_months} months · {monthLabel(rm.months[0].month)} – {monthLabel(rm.months.at(-1).month)}</span>} />
+      {strip}
+      <div className="kpis">
+        <Kpi label="New gallons to hedge" value={`${mgal(t.newGallons)} gal`} foot={`next ${s.horizon_months} months · at ${usd(Math.min(...prices))}–${usd(Math.max(...prices))}/gal`} color={POLICY.risk.color} highlight />
+        <Kpi label={`Coverage, next ${s.horizon_months} months`} value={`${pct(t.existing)} → ${pct(t.coverage)}`} foot="existing → with the model plan" />
+        <Kpi label="Open gallons" value={`${mgal(t.Q - t.H)} → ${mgal(t.open)}`} foot="what still floats with spot" />
+        <Kpi label="If diesel moves ±$1.00/gal" value={`${fmtM(t.Q - t.H, 0)} → ${fmtM(t.open, 0)}`} foot="today → with plan" />
+        <Kpi label="Expected bill" value={fmtM(g.expected, 0)} foot={`vs ${fmtM(none.expected, 0)} with no new hedges`} />
       </div>
+
+      {focus ? <div className="grid fill">{cards[focus]}</div> : (<>
+      <div className="grid fill" style={{ gridTemplateColumns: '1.55fr 1fr' }}>{cards.coverage}{cards.bill}</div>
+      </>)}
 
       <Takeaway next={next} onNext={onNext}>
         <b>Takeaway.</b> With risk dial {model.dial.toFixed(2)} and regret {model.regret.toFixed(2)}, the model adds {mgal(t.newGallons)} gallons: coverage goes from {pct(t.existing)} to {pct(t.coverage)} ({pct(lo)}–{pct(hi)} by month). Expected bill {fmtM(g.expected, 0)} instead of {fmtM(none.expected, 0)}, and the bad-year bill goes from {fmtM(none.cvar, 0)} to {fmtM(g.cvar, 0)}.

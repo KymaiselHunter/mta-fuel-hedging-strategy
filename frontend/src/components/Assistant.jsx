@@ -24,12 +24,14 @@ export default function Assistant({ section, data, context, history, setHistory,
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const bodyRef = useRef(null)
-  // Can the assistant reach Claude (an API key or `ant auth login` on the computer running the notebook)?
+  // Can the assistant reach an AI model (Claude or GPT: a key pasted here, or set up on the computer running the notebook)?
   // null = still checking. Without it, suggested questions get prepared answers and typing is off.
   const [ai, setAi] = useState(null)
   const [pasted, setPasted] = useState(false) // the working key was pasted here (not from the computer's own setup)
+  const [model, setModel] = useState(null) // e.g. "Claude Sonnet 5.5", the model writing the answers
+  const applyStatus = (s) => { setAi(!!s.ai); setPasted(!!s.pasted_key); setModel(s.model || null) }
   useEffect(() => {
-    fetch('/api/status').then((r) => r.json()).then((s) => { setAi(!!s.ai); setPasted(!!s.pasted_key) }).catch(() => setAi(false))
+    fetch('/api/status').then((r) => r.json()).then(applyStatus).catch(() => setAi(false))
   }, [])
 
   // API key box: a password field. The key goes only to the local notebook server (127.0.0.1), which keeps it in
@@ -45,13 +47,13 @@ export default function Assistant({ section, data, context, history, setHistory,
     try {
       const res = await fetch('/api/key', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key }) })
       const s = await res.json()
-      setAi(!!s.ai); setPasted(!!s.pasted_key)
+      applyStatus(s)
       if (res.ok) { setKeyOpen(false); setKeyMsg('') } else setKeyMsg(s.error || 'That key was not accepted.')
     } catch { setKeyMsg('The app server is not reachable.') }
     if (keyRef.current) keyRef.current.value = '' // never kept in the page
   }
   async function clearKey() {
-    try { const s = await (await fetch('/api/key', { method: 'DELETE' })).json(); setAi(!!s.ai); setPasted(false) } catch { /* server gone */ }
+    try { applyStatus(await (await fetch('/api/key', { method: 'DELETE' })).json()) } catch { /* server gone */ }
   }
 
   // Add messages to the chat; the assistant's ones show "typing" first and are revealed after a moment.
@@ -89,6 +91,11 @@ export default function Assistant({ section, data, context, history, setHistory,
     })
     return () => cancelAnimationFrame(id)
   }, [history.length, busy, section.id, !!data, revealed])
+  // Picking a view (or clearing it) changes the questions: bring them into view.
+  useEffect(() => {
+    const body = bodyRef.current
+    if (body && context?.view !== undefined) body.querySelector('.sugs')?.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' })
+  }, [context?.view])
 
   const earlier = history.filter((m) => m.role === 'user' && m.page !== section.id).length
   // The page's takeaway is drawn in its latest explanation that has arrived (not one still typing).
@@ -124,7 +131,7 @@ export default function Assistant({ section, data, context, history, setHistory,
     try {
       const res = await fetch('/api/chat', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ page: section.id, context: context?.label || '', messages: next.filter((m) => !m.offline && m.role !== 'guide').map(({ role, content }) => ({ role, content })) }),
+        body: JSON.stringify({ page: section.id, context: [context?.view && `view: ${context.view}`, context?.label].filter(Boolean).join(' · '), messages: next.filter((m) => !m.offline && m.role !== 'guide').map(({ role, content }) => ({ role, content })) }),
       })
       const reply = await res.json()
       await beat()
@@ -170,13 +177,19 @@ export default function Assistant({ section, data, context, history, setHistory,
           <span className="bullet yellow">AI</span>
           <div><b>Hedging assistant</b><span>Explains each dashboard and answers questions</span></div>
         </div>
-        <div className="ctx"><span className="bullet ink">{section.num}</span>Viewing: {section.title}{context?.label ? ` · ${context.label}` : ''}</div>
       </div>
       <div className="chat-body" ref={bodyRef}>
         {earlier > 0 && <div className="typing">Earlier this session: {earlier} question{earlier > 1 ? 's' : ''} on other pages. The assistant remembers them.</div>}
         {items}
         {busy && <div className="msg-typing" aria-label="The assistant is thinking"><span /><span /><span /><em>Thinking</em></div>}
-        <div className="sugs">
+        {/* What the questions below are about: the dashboard, and (indented, like a reply) the view picked on it. */}
+        <div className="ctx"><span className="bullet ink">{section.num}</span>Viewing: {section.title}{context?.label ? ` · ${context.label}` : ''}</div>
+        {context?.view && (
+          <div className="ctx-view"><span className="ctx-view-label">Selected view</span><b>{context.view}</b>
+            {context.clearView && <button className="ctx-view-x" onClick={context.clearView} aria-label="Clear the selected view" title="Clear the selected view">✕</button>}
+          </div>
+        )}
+        <div className={`sugs${context?.view ? ' from-view' : ''}`}>
           {sugs.map((s) => <button key={qText(s)} className={`chip${s === SUMMARIZE ? ' sum' : ''}`} disabled={pending} onClick={() => ask(s)}>{qText(s)}</button>)}
         </div>
       </div>
@@ -191,7 +204,7 @@ export default function Assistant({ section, data, context, history, setHistory,
         </form>
         {keyOpen ? (
           <form className="key-form" onSubmit={sendKey}>
-            <input ref={keyRef} type="password" autoComplete="off" spellCheck={false} aria-label="Anthropic API key" placeholder="Paste an Anthropic API key" autoFocus />
+            <input ref={keyRef} type="password" autoComplete="off" spellCheck={false} aria-label="API key" placeholder="Paste an Anthropic or OpenAI API key" autoFocus />
             <button className="key-use">Use key</button>
             <button type="button" className="key-cancel" onClick={() => { setKeyOpen(false); setKeyMsg('') }} aria-label="Cancel">✕</button>
             <div className="key-note">{keyMsg || 'Sent only to the notebook running on this computer and kept in its memory until it stops. Never saved or shown again.'}</div>
@@ -199,7 +212,7 @@ export default function Assistant({ section, data, context, history, setHistory,
         ) : (
           <div className="disclaimer">{ai === false
             ? <>No API key: the suggested questions still answer, from prepared text built from this notebook run. <button className="link" onClick={() => setKeyOpen(true)}>Add API key</button></>
-            : <>Uses only numbers from this notebook run.{pasted && <> Using the key pasted here. <button className="link" onClick={clearKey}>Remove key</button></>}</>}</div>
+            : <>{model ? `Answers by ${model}, using` : 'Uses'} only numbers from this notebook run.{pasted && <> Using the key pasted here. <button className="link" onClick={clearKey}>Remove key</button></>}</>}</div>
         )}
       </div>
     </aside>

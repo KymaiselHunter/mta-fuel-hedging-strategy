@@ -3,8 +3,9 @@ import Chart from '../components/Chart'
 import { Card, SectionHead, Takeaway, Tip } from '../components/ui'
 import { POLICY, SERIES, INK, GOOD } from '../theme'
 import { usd, pct, monthLong, monthLabel } from '../format'
+import { usePageViews } from '../components/Filters'
 
-// 02 · Optimization: the hindsight LP laid out like the class Excel models.
+// 02 · Optimization: the hindsight LP laid out like an Excel Solver model.
 // Inputs dark gray · decision variables yellow · constraints green · objective blue · formulas uncolored.
 // Every number is a notebook value for that month; nothing is re-solved in the browser.
 const SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -39,20 +40,21 @@ export default function Optimization({ data, section, total, setContext, next, o
   }, [sel])
 
   // Tell the assistant which month is open; the explanations that used to sit on the page live there now.
-  useEffect(() => {
-    const flip = months.find((x) => x.optimum_coverage !== m.optimum_coverage)
-    // Month questions carry their prepared answer (shown when the assistant has no API key).
-    const why = (x) => (x.spot > x.hedge
-      ? `spot (${usd(x.spot)}) was above MTA’s hedge price (${usd(x.hedge)}), so every hedged gallon saved ${usd(x.spot - x.hedge)} and the cheapest choice is the upper bound, ${pct(x.optimum_coverage)}`
-      : `spot (${usd(x.spot)}) was at or below MTA’s hedge price (${usd(x.hedge)}), so every hedged gallon cost ${usd(x.hedge - x.spot)} extra and the cheapest choice is the lower bound, ${pct(x.optimum_coverage)}`)
-    setContext({ label: name, suggest: [
-      { q: `Why is ${name} ${pct(m.optimum_coverage)}?`, a: `In ${name} ${why(m)}. Cost per gallon is a straight line in coverage, so the answer is always one of the bounds.` },
-      'What are the spot price and hedge price?',
-      flip ? { q: `Why ${pct(m.optimum_coverage)} here but ${pct(flip.optimum_coverage)} in ${monthLong(flip.month)}?`,
-        a: `In ${name} ${why(m)}. In ${monthLong(flip.month)} ${why(flip)}. Only the sign of spot minus hedge price decides it.` } : 'Why is every answer 0% or 100%?',
-    ] })
-  }, [sel])
-  useEffect(() => () => setContext(null), [])
+  // Month questions carry their prepared answer (shown when the assistant has no API key). A picked view
+  // (picker, model sheet, selected month) swaps in that view's questions.
+  const flip = months.find((x) => x.optimum_coverage !== m.optimum_coverage)
+  const why = (x) => (x.spot > x.hedge
+    ? `spot (${usd(x.spot)}) was above MTA’s hedge price (${usd(x.hedge)}), so every hedged gallon saved ${usd(x.spot - x.hedge)} and the cheapest choice is the upper bound, ${pct(x.optimum_coverage)}`
+    : `spot (${usd(x.spot)}) was at or below MTA’s hedge price (${usd(x.hedge)}), so every hedged gallon cost ${usd(x.hedge - x.spot)} extra and the cheapest choice is the lower bound, ${pct(x.optimum_coverage)}`)
+  const monthQs = [
+    { q: `Why is ${name} ${pct(m.optimum_coverage)}?`, a: `In ${name} ${why(m)}. Cost per gallon is a straight line in coverage, so the answer is always one of the bounds.` },
+    'What are the spot price and hedge price?',
+    flip ? { q: `Why ${pct(m.optimum_coverage)} here but ${pct(flip.optimum_coverage)} in ${monthLong(flip.month)}?`,
+      a: `In ${name} ${why(m)}. In ${monthLong(flip.month)} ${why(flip)}. Only the sign of spot minus hedge price decides it.` } : 'Why is every answer 0% or 100%?',
+  ]
+  const views = usePageViews({ setContext, page: 'optimization', label: name, suggest: monthQs, extra: [sel],
+    names: { picker: 'Pick a month', sheet: 'Model sheet', selected: `Selected month · ${name}` } })
+  const focus = views.focus
 
   // Left/right arrow keys step through months.
   useEffect(() => {
@@ -70,48 +72,8 @@ export default function Optimization({ data, section, total, setContext, next, o
   const yMin = Math.min(m.spot, m.hedge), yMax = Math.max(m.spot, m.hedge)
   const pad = Math.max(0.08, (yMax - yMin) * 0.2)
 
-  return (
-    <>
-      <SectionHead section={section} total={total} tag={<span className="tag hind">Hindsight</span>}
-        lede="The hindsight model in the class format: inputs, decision, constraints, objective. Pick a month to see it solved."
-        right={<span className="pill">{monthLong(months[0].month)} – {monthLong(months.at(-1).month)} · {months.length} months</span>} />
-
-      <Card title="Pick a month" sub={`Bar = spot minus MTA's hedge price. Green: hedging paid, so the answer is ${pct(hi)}. Gray: spot was cheaper, so ${pct(lo)}. Benchmark, not a strategy: it uses prices nobody knew in advance.`}>
-        <div className="picker">
-          <button className="round" aria-label="Previous month" disabled={sel === 0} onClick={() => setSel(sel - 1)}>‹</button>
-          <div className={`months${dense ? ' dense' : ''}`} style={{ gridTemplateColumns: `repeat(${months.length}, minmax(0, 1fr))` }}>
-            {months.map((r, i) => {
-              const g = r.spot - r.hedge
-              const [, mo] = r.month.split('-')
-              return (
-                <button key={r.month} className={`mcol${i === sel ? ' sel' : ''}`} onClick={() => setSel(i)}
-                  title={`${monthLong(r.month)}: spot ${usd(r.spot, 3)}, hedge ${usd(r.hedge, 3)}, answer ${pct(r.optimum_coverage)}`}>
-                  <div className="barzone" style={{ height: 26 }}>
-                    <div className="bar" style={{ height: Math.max(2, Math.abs(g) / maxAbs * 22), background: g > 0 ? GOOD : INK.faint }} />
-                  </div>
-                  <div className="axis" />
-                  <span className={`mdot${r.optimum_coverage === hi ? ' full' : ''}`} />
-                  {!dense && <span>{SHORT[+mo - 1]}</span>}
-                </button>
-              )
-            })}
-            {/* Many months: one year label under each year's months instead of a name under every month */}
-            {dense && years.map(([y, start, n]) => (
-              <span key={y} className="yr-span" style={{ gridColumn: `${start + 1} / span ${n}`, gridRow: 2 }}>{n >= 3 ? y : ''}</span>
-            ))}
-          </div>
-          <button className="round" aria-label="Next month" disabled={sel === months.length - 1} onClick={() => setSel(sel + 1)}>›</button>
-        </div>
-        <div className="picker-legend">
-          <span><i className="o" style={{ background: GOOD }} />Answer {pct(hi)} ({nUpper} months)</span>
-          <span><i className="o" style={{ border: `2px solid ${INK.faint}` }} />Answer {pct(lo)} ({months.length - nUpper} months)</span>
-          <span><i className="o" style={{ background: 'var(--accent)' }} />Selected: <b>{name}</b>&nbsp;<b style={{ color: paid ? GOOD : INK.muted }}>{paid ? '+' : '−'}{usd(Math.abs(m.spot - m.hedge))}</b></span>
-          <span className="kbd">Keys ← → step through months</span>
-        </div>
-      </Card>
-
-      <div className="grid fill opt-grid">
-        <Card title={`Model sheet · all ${months.length} months`} sub="Solver changes the yellow cells to make the blue cell as small as possible, within the green rules. Click a row to select it."
+  const sheetCard = (
+        <Card key="sheet" {...views.card('sheet')} title={`Model sheet · all ${months.length} months`} sub="Solver changes the yellow cells to make the blue cell as small as possible, within the green rules. Click a row to select it."
           right={<div className="minilegend"><span className="cellchip c-input">Input</span><span className="cellchip c-decision">Decision</span><span className="cellchip c-constraint">Constraint</span><span className="cellchip c-objective">Objective</span><span className="cellchip c-calc">Calculated</span></div>}>
           <div className="scroll sheet-scroll" ref={sheetRef}>
           <table className="sheet">
@@ -153,8 +115,9 @@ export default function Optimization({ data, section, total, setContext, next, o
           </table>
           </div>
         </Card>
-
-        <Card title={`Selected: ${name}`}>
+  )
+  const selCard = (
+        <Card key="selected" {...views.card('selected')} title={`Selected: ${name}`}>
           <div className="solver-line">
             Solver: <span className="cellchip c-objective">Min</span> average cost · by changing <span className="cellchip c-decision">coverage</span> · <span className="cellchip c-calc">Simplex LP (linear)</span>
           </div>
@@ -187,7 +150,51 @@ export default function Optimization({ data, section, total, setContext, next, o
           </div>
           <p className="sub fine-print" style={{ marginTop: 6, marginBottom: 0 }}>{paid ? `Spot was above the hedge price, so every hedged gallon saved money.` : `Spot was below the hedge price, so every hedged gallon cost extra.`} Ask the assistant why the answer is always an end point.</p>
         </Card>
-      </div>
+  )
+
+  return (
+    <>
+      <SectionHead section={section} total={total} tag={<span className="tag hind">Hindsight</span>}
+        lede="The hindsight model laid out like an Excel Solver model: inputs, decision, constraints, objective. Pick a month to see it solved."
+        right={<span className="pill">{monthLong(months[0].month)} – {monthLong(months.at(-1).month)} · {months.length} months</span>} />
+
+      {!focus && (
+      <Card {...views.card('picker', { expand: false })} title="Pick a month" sub={`Bar = spot minus MTA's hedge price. Green: hedging paid, so the answer is ${pct(hi)}. Gray: spot was cheaper, so ${pct(lo)}. Benchmark, not a strategy: it uses prices nobody knew in advance.`}>
+        <div className="picker">
+          <button className="round" aria-label="Previous month" disabled={sel === 0} onClick={() => setSel(sel - 1)}>‹</button>
+          <div className={`months${dense ? ' dense' : ''}`} style={{ gridTemplateColumns: `repeat(${months.length}, minmax(0, 1fr))` }}>
+            {months.map((r, i) => {
+              const g = r.spot - r.hedge
+              const [, mo] = r.month.split('-')
+              return (
+                <button key={r.month} className={`mcol${i === sel ? ' sel' : ''}`} onClick={() => setSel(i)}
+                  title={`${monthLong(r.month)}: spot ${usd(r.spot, 3)}, hedge ${usd(r.hedge, 3)}, answer ${pct(r.optimum_coverage)}`}>
+                  <div className="barzone" style={{ height: 26 }}>
+                    <div className="bar" style={{ height: Math.max(2, Math.abs(g) / maxAbs * 22), background: g > 0 ? GOOD : INK.faint }} />
+                  </div>
+                  <div className="axis" />
+                  <span className={`mdot${r.optimum_coverage === hi ? ' full' : ''}`} />
+                  {!dense && <span>{SHORT[+mo - 1]}</span>}
+                </button>
+              )
+            })}
+            {/* Many months: one year label under each year's months instead of a name under every month */}
+            {dense && years.map(([y, start, n]) => (
+              <span key={y} className="yr-span" style={{ gridColumn: `${start + 1} / span ${n}`, gridRow: 2 }}>{n >= 3 ? y : ''}</span>
+            ))}
+          </div>
+          <button className="round" aria-label="Next month" disabled={sel === months.length - 1} onClick={() => setSel(sel + 1)}>›</button>
+        </div>
+        <div className="picker-legend">
+          <span><i className="o" style={{ background: GOOD }} />Answer {pct(hi)} ({nUpper} months)</span>
+          <span><i className="o" style={{ border: `2px solid ${INK.faint}` }} />Answer {pct(lo)} ({months.length - nUpper} months)</span>
+          <span><i className="o" style={{ background: 'var(--accent)' }} />Selected: <b>{name}</b>&nbsp;<b style={{ color: paid ? GOOD : INK.muted }}>{paid ? '+' : '−'}{usd(Math.abs(m.spot - m.hedge))}</b></span>
+          <span className="kbd">Keys ← → step through months</span>
+        </div>
+      </Card>
+      )}
+
+      <div className="grid fill opt-grid" style={focus ? { gridTemplateColumns: 'minmax(0,1fr)' } : undefined}>{focus === 'selected' ? null : sheetCard}{focus === 'sheet' ? null : selCard}</div>
 
       <Takeaway next={next} onNext={onNext}>
         <b>Takeaway.</b> In {name} Solver picks {pct(m.optimum_coverage)} coverage for {usd(m.optimum, 3)}/gal against MTA's {usd(m.reported, 3)}. Over all {months.length} months the objective is {usd(averages.optimum, 4)}/gal. The next station shows what that is worth against simpler rules.

@@ -10,9 +10,11 @@ from the notebook's in-memory results (`/api/payload`); no CSV or PNG is read.
 
 ## Assistant
 
-The assistant panel calls Claude (`claude-opus-5-5`) through the notebook's server, only on this
-computer. Sign in once with `ant auth login` (or set an `ANTHROPIC_API_KEY` environment variable),
-then rerun the dashboard cell. Without credentials, everything else still works.
+The assistant panel calls Claude (Anthropic, default) or GPT (OpenAI) through the notebook's server.
+Models are set in `ASSISTANT_MODELS` in the dashboard cell. Either set up this computer (`ant auth login`
+or `ANTHROPIC_API_KEY`; `OPENAI_API_KEY` plus `pip install openai` for GPT) and rerun the dashboard cell,
+or paste a key into the panel: it is held only in the kernel's memory. Without a key, the suggested
+questions get prepared answers and everything else still works.
 
 ## Editing the page
 

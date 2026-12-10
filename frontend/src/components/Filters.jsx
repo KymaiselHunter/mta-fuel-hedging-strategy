@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { monthLabel } from '../format'
+import { VIEW } from '../questions'
 
 // Dashboard filters, Tableau style. A page is a dashboard; each chart on it is a view.
 // Two filter actions run across every view on a page:
@@ -54,6 +55,8 @@ export function useMonthRange(keys, { outside = false } = {}) {
 
 // Full screen and Spotlight for the views on a page (the ⋯ menu on each card). Esc leaves either.
 // Spotlight marks the page's <main> so everything else on it dims (styles.css).
+let downAt = null
+
 export function useViewModes() {
   const [focus, setFocus] = useState(null)
   const [spot, setSpot] = useState(null)
@@ -163,8 +166,15 @@ export function FilterBar({ keys, range, children, active, onReset, hint }) {
 // Clicking a view picks it for the assistant, which then offers questions about that view.
 // Clicking anywhere off the views (page background, header), Esc, or a second click on the picked view's
 // title row un-picks it. Clicks in the assistant, the filter bar and the ⋯ menu keep the pick.
-export function useViewPick() {
+// keepCharts: the page's charts select months themselves (Data, Result), so a click on a chart never un-picks.
+export function useViewPick(keepCharts = false) {
   const [pick, setPick] = useState(null)
+  // A drag (zooming a chart, selecting text) is not a click on the view.
+  useEffect(() => {
+    const down = (e) => { downAt = [e.clientX, e.clientY] }
+    document.addEventListener('pointerdown', down, true)
+    return () => document.removeEventListener('pointerdown', down, true)
+  }, [])
   useEffect(() => {
     if (!pick) return
     const off = (e) => { if (!e.target.closest?.('.card, .chat, .xf, .more-menu, .nav')) setPick(null) }
@@ -173,8 +183,26 @@ export function useViewPick() {
     window.addEventListener('keydown', esc)
     return () => { document.removeEventListener('click', off); window.removeEventListener('keydown', esc) }
   }, [pick])
-  const props = (id) => ({ onPick: (e) => setPick(pick === id && e?.target?.closest?.('.card-head') ? null : id), picked: pick === id })
+  // Clicking the picked view again un-picks it, unless the click was on one of its controls (a chart mark, a
+  // button, a table row that selects a month...), which work as usual. Clicking off the views also un-picks.
+  const KEEP = `${keepCharts ? '.js-plotly-plot, ' : ''}button, select, input, a, label, .lg-btn, .picker, .sheet-scroll tbody tr, .more`
+  const dragged = (e) => e && downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5
+  const props = (id) => ({ onPick: (e) => { if (!dragged(e)) setPick(pick === id && !e?.target?.closest?.(KEEP) ? null : id) }, picked: pick === id })
   return { pick, props, clear: () => setPick(null) }
+}
+
+// Every dashboard's views, the same way: the ⋯ menu (Full screen, Spotlight) and click-a-view-for-questions.
+// Tells the assistant the page's scope (`label`) and the picked view (`view`, shown as its own chip with the
+// view's questions from questions.js VIEW[page]). `names`: view id -> name shown to the user and the assistant.
+export function usePageViews({ setContext, page, names, label = '', suggest = null, extra = [] }) {
+  const modes = useViewModes()
+  const { pick, props: pickProps, clear: clearPick } = useViewPick()
+  useEffect(() => {
+    setContext({ label, suggest: (pick && VIEW[page]?.[pick]) || suggest, view: pick ? names[pick] : null, clearView: clearPick })
+  }, [pick, label, ...extra])
+  useEffect(() => () => setContext(null), [])
+  const card = (id, o) => ({ ...modes.props(id, o), ...pickProps(id) })
+  return { focus: modes.focus, modes, pick, card, clear: () => { modes.clear(); clearPick() } }
 }
 
 // Opacity for a highlighted / dimmed mark.

@@ -27,7 +27,7 @@ export const GUIDE = {
     }
   },
   optimization: (d) => ({
-    what: 'The hindsight model, laid out like the class Excel models. Pick a month to see its inputs (spot price and MTA’s hedge price), the decision (how much of the month to hedge), the bounds, and the cost per gallon Solver minimizes.',
+    what: 'The hindsight model, laid out like an Excel Solver model. Pick a month to see its inputs (spot price and MTA’s hedge price), the decision (how much of the month to hedge), the bounds, and the cost per gallon Solver minimizes.',
     data: `${d.hindsight.months.length} fuel months of realized spot prices and MTA’s average locked-in hedge prices.`,
     limits: [
       'It uses prices nobody knew when hedges were bought, so it is a ceiling to compare against, not a strategy.',

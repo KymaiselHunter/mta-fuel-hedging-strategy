@@ -33,7 +33,7 @@ export default function Nav({ active, onGo, latestReport, theme, onTheme }) {
     <header className="nav">
       <div className="brand">
         <span className="bullet yellow">FH</span>
-        <div><b>Fuel Hedging Lab</b><span>MTA diesel · BUSA 630</span></div>
+        <div><b>Fuel Hedging Lab</b><span>MTA diesel fuel hedging</span></div>
       </div>
       <nav className="track" aria-label="Story timeline">
         <div className="rail" />

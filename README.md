@@ -65,8 +65,8 @@ The final section of the notebook builds one results payload from the in-memory 
 prebuilt React page in `frontend/dist/` at <http://127.0.0.1:8765> (FastAPI, local only). The page follows
 the notebook left to right: Past (01 Explore the data, 02 Hindsight benchmark), Present (03 Current
 exposure) and Future (04 Possible futures, 05 Risk-aware hedging). Pages 04 and 05 are labeled
-illustrative until the scenario model is built. An assistant panel on every page calls Claude when
-`ant auth login` or `ANTHROPIC_API_KEY` is set on this computer. See `frontend/README.md`.
+illustrative until the scenario model is built. An assistant panel on every page answers with Claude or GPT
+when a key is set up on this computer or pasted into the panel. See `frontend/README.md`.
 Set `LAUNCH_APP = False` in the last cell for a report-only run.
 
 ## Gradio presentation (previous app)

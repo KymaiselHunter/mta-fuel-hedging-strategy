@@ -28,7 +28,7 @@ export default function Result({ data, section, total, setContext, next, onNext 
   const [unit, setUnit] = useState('usd')
   const [costUnit, setCostUnit] = useState('usd')
   const [covUnit, setCovUnit] = useState('pct')
-  const { pick, props: pickProps, clear: clearPick } = useViewPick()
+  const { pick, props: pickProps, clear: clearPick } = useViewPick(true)
   const modes = useViewModes() // full screen / spotlight (the ⋯ menu on each view)
   const focus = modes.focus
 
@@ -71,7 +71,7 @@ export default function Result({ data, section, total, setContext, next, onNext 
   // picked, the page's own questions. The label tells the assistant the range and policies shown.
   const scope = [range, polLabel].filter(Boolean).join(' · ')
   const viewName = { avg: 'Average cost per gallon', total: 'Total fuel cost', saved: 'Saved vs not hedging', monthly: 'Monthly fuel cost', hedged: 'How much was hedged each month' }
-  useEffect(() => { setContext(pick ? { label: `${viewName[pick]} · ${scope}`, suggest: VIEW.result[pick] } : { label: scope }) }, [pick, from, to, polLabel])
+  useEffect(() => { setContext({ label: scope, view: pick ? viewName[pick] : null, suggest: pick ? VIEW.result[pick] : null, clearView: clearPick }) }, [pick, from, to, polLabel])
   useEffect(() => () => setContext(null), [])
   const expandProps = (id) => modes.props(id)
 

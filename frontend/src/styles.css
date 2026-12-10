@@ -760,3 +760,24 @@ table.t.tight td { padding: 2px 6px; line-height: 1.3; }
 /* Dark mode legibility: cards sit visibly above the page; crisper light-on-dark text. Light mode unchanged. */
 :root[data-theme='dark'] .card, :root[data-theme='dark'] .kpi { box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 2px 8px rgba(0,0,0,.45); }
 :root[data-theme='dark'] body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* What the suggested questions are about: "Viewing" sits right above them; a picked view hangs under it, indented
+   like a reply, in the accent color that also outlines the picked card on the dashboard. */
+.chat-body > .ctx { margin-top: 6px; }
+.ctx-view { position: relative; margin: -4px 0 0 24px; display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 10px;
+  background: var(--select); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; font-size: 12px; min-width: 0; }
+.ctx-view::before { content: ''; position: absolute; left: -17px; top: -8px; width: 12px; height: 19px;
+  border-left: 2px solid var(--line); border-bottom: 2px solid var(--line); border-bottom-left-radius: 7px; }
+.ctx-view b { overflow-wrap: anywhere; }
+.ctx-view-label { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.ctx-view-x { margin-left: auto; border: 0; background: none; color: var(--muted); padding: 0 4px; font-size: 12px; line-height: 1; }
+.ctx-view-x:hover { color: var(--ink); }
+.sugs.from-view { margin-left: 24px; padding-left: 10px; border-left: 3px solid var(--accent); }
+.card.picked { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .ctx-view { animation: msg-in .25s ease-out; } }
+
+/* No page ever scrolls sideways. The page slide moves the content 32px right for .3s; with overflow-y: auto
+   the browser made .main scroll sideways for it, and Chrome sometimes kept that extra width after the slide
+   ended (a horizontal scrollbar that came and went). Clip it instead: there is never content out there. */
+@media (min-width: 1081px) { .main { overflow-x: hidden; } }
+.shell { overflow-x: clip; }

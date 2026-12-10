@@ -10,4 +10,5 @@ plotly>=6,<7
 fastapi>=0.110
 uvicorn>=0.29
 anthropic>=2.0
+openai>=3.0  # optional: only for a GPT (OpenAI) key in the assistant
 pdfplumber>=0.11  # only for tools/fetch_mta_hedge_reports.py (older MTA hedge PDFs)
