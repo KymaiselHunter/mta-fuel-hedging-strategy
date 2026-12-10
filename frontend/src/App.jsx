@@ -8,14 +8,15 @@ import Explore from './sections/Explore'
 import Optimization from './sections/Optimization'
 import Result from './sections/Result'
 import Market from './sections/Market'
+import Decision from './sections/Decision'
 import Plan from './sections/Plan'
 import Scenarios from './sections/Scenarios'
 import Backtest from './sections/Backtest'
 import ModelStrip from './components/ModelStrip'
 import { GuideSlot } from './components/ui'
-import { defaultModel } from './riskModel'
+import { defaultModel, stops, stopIndex } from './riskModel'
 
-const VIEWS = { explore: Explore, optimization: Optimization, result: Result, market: Market, plan: Plan, scenarios: Scenarios, backtest: Backtest }
+const VIEWS = { explore: Explore, optimization: Optimization, result: Result, market: Market, decision: Decision, plan: Plan, scenarios: Scenarios, backtest: Backtest }
 const THEME_KEY = 'fh-theme'
 const CHAT_KEY = 'fh-chat' // the conversation survives a reload of this tab (sessionStorage), not a new tab
 
@@ -49,7 +50,7 @@ export default function App() {
   const [guideSlot, setGuideSlot] = useState(null)
   const [context, setContext] = useState(null) // e.g. the month picked on 02, shown to the assistant
   const [theme, mode, setTheme] = useTheme()
-  // Risk-aware model settings, shared by 05 Plan, 06 Scenarios and 07 Backtest.
+  // Risk-aware model settings, shared by 05 Decision, 06 Plan, 07 Scenarios and 08 Backtest.
   const [model, setModel] = useState(null)
 
   useEffect(() => {
@@ -85,12 +86,12 @@ export default function App() {
           {error && <div className="loading">{error}</div>}
           {!error && !payload && <div className="loading">Loading the notebook's results…</div>}
           {payload && (
-            <GuideSlot.Provider value={guideSlot}><View data={payload} section={section} total={SECTIONS.length} setContext={setContext} model={model}
+            <GuideSlot.Provider value={guideSlot}><View data={payload} section={section} total={SECTIONS.length} setContext={setContext} model={model} setModel={setModel}
               strip={section.model && model ? <ModelStrip rm={payload.risk_model} model={model} setModel={setModel} /> : null}
               next={SECTIONS[active + 1]?.name} onNext={() => go(active + 1)} onRestart={() => go(0)} /></GuideSlot.Provider>
           )}
         </main>
-        <Assistant section={section} context={section.model && model ? { ...(context || {}), label: [context?.label, `dial ${model.dial.toFixed(2)} · regret ${model.regret.toFixed(2)}${model.band ? ' · band on' : ''}`].filter(Boolean).join(' · ') } : context} history={history} setHistory={setHistory} data={payload} slotRef={setGuideSlot} />
+        <Assistant section={section} context={section.model && model ? { ...(context || {}), label: [context?.label, (() => { const l = stops(payload.risk_model), st = l[stopIndex(l, model)]; return `plan: ${Math.round(st.coverage * 100)}% locked in${st.balanced ? ' (balanced)' : ''}` })()].filter(Boolean).join(' · ') } : context} history={history} setHistory={setHistory} data={payload} slotRef={setGuideSlot} />
       </div>
     </>
   )

@@ -63,9 +63,7 @@ export default function Plan({ data, section, total, next, onNext, model, strip,
           </tbody>
         </table>
         <div className="note" style={{ marginTop: 8 }}>
-          {model.regret > 0
-            ? <>Why not lock in everything? Each extra gallon locked in would lose money if diesel fell (the Bear scenario), and “Avoid locking in before a fall” charges big new hedges for that, so months land in between. In the worst 1 in 20 years, a fall would cost this plan about {fmtM(g.regret_cvar)}.</>
-            : <>“Avoid locking in before a fall” is at 0, so nothing holds the plan back: every month goes to an extreme, either the {pct(s.max_coverage_effective)} maximum or the {pct(s.min_new)} minimum. Turn it up for in-between answers.</>}
+          Why not lock in everything? Each extra gallon locked in would lose money if diesel fell (the Bear scenario). The slider on Decision sets how far toward the Bull plan to go; in the worst 1 in 20 years a fall would cost this plan about {fmtM(g.regret_cvar)}.
         </div>
           </div>
           )}
@@ -77,7 +75,7 @@ export default function Plan({ data, section, total, next, onNext, model, strip,
   return (
     <>
       <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook numbers</span>}
-        lede="Starts from Market today. Change your model in the strip below; it stays put on Scenarios and Backtest."
+        lede="The plan picked on Decision, month by month. Move the slider to change it; it stays put on Scenarios and Backtest."
         right={<span className="pill">Next {s.horizon_months} months · {monthLabel(rm.months[0].month)} – {monthLabel(rm.months.at(-1).month)}</span>} />
       {strip}
       <div className="kpis">
@@ -93,7 +91,7 @@ export default function Plan({ data, section, total, next, onNext, model, strip,
       </>)}
 
       <Takeaway next={next} onNext={onNext}>
-        <b>Takeaway.</b> With spike protection at {model.dial.toFixed(2)} and fall avoidance at {model.regret.toFixed(2)}, the model adds {mgal(t.newGallons)} gallons: coverage goes from {pct(t.existing)} to {pct(t.coverage)} ({pct(lo)}–{pct(hi)} by month). Expected bill {fmtM(g.expected, 0)} instead of {fmtM(none.expected, 0)}, and the bad-year bill goes from {fmtM(none.cvar, 0)} to {fmtM(g.cvar, 0)}.
+        <b>Takeaway.</b> With the plan picked on Decision, the model adds {mgal(t.newGallons)} gallons: coverage goes from {pct(t.existing)} to {pct(t.coverage)} ({pct(lo)}–{pct(hi)} by month). Expected bill {fmtM(g.expected, 0)} instead of {fmtM(none.expected, 0)}, and the bad-year bill goes from {fmtM(none.cvar, 0)} to {fmtM(g.cvar, 0)}.
       </Takeaway>
     </>
   )

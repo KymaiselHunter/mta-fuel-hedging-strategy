@@ -6,7 +6,8 @@ export const SECTIONS = [
   { id: 'optimization', num: '02', era: 'Past', name: 'Optimization', title: 'Optimization' },
   { id: 'result', num: '03', era: 'Past', name: 'Result', title: 'Result: hindsight benchmark' },
   { id: 'market', num: '04', era: 'Present', name: 'Market today', title: 'Market today' },
-  { id: 'plan', num: '05', era: 'Risk-aware model', name: 'Plan', title: 'Plan: what to add now', model: true },
-  { id: 'scenarios', num: '06', era: 'Risk-aware model', name: 'Scenarios', title: 'Scenarios: how the plan holds up', model: true },
-  { id: 'backtest', num: '07', era: 'Risk-aware model', name: 'Backtest', title: 'Backtest: the rule on past months', model: true },
+  { id: 'decision', num: '05', era: 'Risk-aware model', name: 'Decision', title: 'Decision: where to land between Bear and Bull', model: true },
+  { id: 'plan', num: '06', era: 'Risk-aware model', name: 'Plan', title: 'Plan: what to add now', model: true },
+  { id: 'scenarios', num: '07', era: 'Risk-aware model', name: 'Scenarios', title: 'Scenarios: how the plan holds up', model: true },
+  { id: 'backtest', num: '08', era: 'Risk-aware model', name: 'Backtest', title: 'Backtest: the rule on past months', model: true },
 ]

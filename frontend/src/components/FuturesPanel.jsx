@@ -6,7 +6,7 @@ import { SCEN, SCEN_KEY } from '../riskModel'
 
 // The four scenarios from Market today, carried onto Plan and Scenarios in the same place. The faint lines are
 // the diesel price in each scenario (they never move); the bold lines are what MTA pays per gallon in that scenario
-// with the plan from the strip, so they move as the dials move. All-in price per month:
+// with the plan from the strip, so they move with the slider. All-in price per month:
 //   (already hedged share) × MTA's locked price + (new share) × price of a new hedge today + (open share) × that scenario's price
 // Arithmetic on notebook numbers only (risk_model.months, scenarios.centres, the solved coverage).
 const color = (n) => SCENARIO[SCEN_KEY[n]].color
@@ -34,7 +34,7 @@ export default function FuturesPanel({ rm, coverage, cardProps, title = 'What MT
   sorted.forEach(([n, y], k) => { labelY[n] = k ? Math.max(y, labelY[sorted[k - 1][0]] + gap) : y })
   return (
     <Card key="scenarios" {...cardProps} title={title}
-      sub={`Next ${months.length} months · dotted: diesel price in each scenario (from Market today) · bold: MTA’s all-in price with your plan, so it moves with the dials`}>
+      sub={`Next ${months.length} months · dotted: diesel price in each scenario (from Market today) · bold: MTA’s all-in price with your plan, so it moves with the slider`}>
       <Legend items={[...SCEN.map((n) => ({ label: n, color: color(n) })), { label: 'diesel price', color: INK.muted, dash: true }]} />
       <Chart fill min={150} data={traces} layout={{ hovermode: 'x unified', showlegend: false, margin: { r: 124 },
         yaxis: { tickprefix: '$', tickformat: '.2f', range: [lo - pad, hi + pad] }, xaxis: { tickformat: '%b ’%y', range: [x[0], x.at(-1)] },

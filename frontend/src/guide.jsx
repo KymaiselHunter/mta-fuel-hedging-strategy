@@ -55,8 +55,16 @@ export const GUIDE = {
       ],
     }
   },
+  decision: (d) => ({
+    what: 'The hedging choice as a decision tree: decide now how much to lock in, then chance picks a scenario (25% each), then you pay the bill. If you knew Bull was coming you would lock in the maximum; if you knew Bear was coming, as little as possible. Every plan between those two bounds is on the chart, with what each mistake costs. The slider in “Your model” picks the plan for the rest of the pages.',
+    data: 'Plans the notebook solved for every setting, each scored on 4 scenarios × 500 simulated price paths. Overpay = the plan’s average bill minus the best plan had you known the scenario.',
+    limits: [
+      'The four scenarios are treated as equally likely.',
+      `Every month gets at least ${pct(d.risk_model.settings.min_new)} new and at most ${pct(d.risk_model.settings.max_coverage_effective)} total coverage.`,
+    ],
+  }),
   plan: (d) => ({
-    what: `The decision: how much more of the next ${d.risk_model.settings.horizon_months} months to hedge now. The “Your model” strip sets two opposite worries, protecting against price spikes and avoiding locking in before a fall; the same settings carry over to Scenarios and Backtest.`,
+    what: `The decision: how much more of the next ${d.risk_model.settings.horizon_months} months to hedge now. The plan comes from the slider in “Your model” (chosen on Decision), shown month by month; the same plan carries over to Scenarios and Backtest.`,
     data: 'A notebook linear program solved for every strip setting ahead of time, on top of the hedges MTA already holds.',
     limits: [
       `Every month gets at least ${pct(d.risk_model.settings.min_new)} new and at most ${pct(d.risk_model.settings.max_coverage_effective)} total coverage (fuel volume can miss by ±${pct(d.risk_model.settings.volume_range)}).`,

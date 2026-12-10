@@ -1,5 +1,5 @@
 import { usd, pct, mgal, monthLong } from './format'
-import { SCEN, totals } from './riskModel'
+import { SCEN, totals, stops, fmtM } from './riskModel'
 
 // Suggested questions, with prepared answers built from this notebook run's payload.
 // With an API key the assistant answers them live (it can use the page's filters); without one,
@@ -32,7 +32,8 @@ export const PAGE = {
   optimization: ['What are the spot price and hedge price?', 'Why is every answer 0% or 100%?', 'Walk me through the cost formula'],
   result: ['Why is perfect foresight always 0% or 100%?', 'Could MTA have actually saved that much?', 'How does constant 50% compare with MTA?'],
   market: ['What is a new hedge price?', 'How were bear and bull built?', 'Why is so much still open?'],
-  plan: ['Why not hedge 100%?', 'What do the two settings do?', 'Explain CVaR simply'],
+  decision: ['Why not just hedge for the worst case?', 'What does “balanced” mean?', 'How is this a decision tree?'],
+  plan: ['Why not hedge 100%?', 'What does the slider do?', 'Explain CVaR simply'],
   scenarios: ['What is a required budget?', 'Why does the plan stop short of full cover?', 'Which scenario hurts the plan most?'],
   backtest: ['Why did it win in 2026?', 'Would it lose in a falling market?', 'Why can’t any rule reach perfect foresight?'],
 }
@@ -61,6 +62,10 @@ export const VIEW = {
     bill: ['Why show an average and a bad year?', 'Why does Bull cost the most?'],
     futures: ['What is the hedge-price scenario?', 'Why not just forecast one price?'],
     made: ['How were bear and bull built?', 'Why only past high-price months?'],
+  },
+  decision: {
+    line: ['Why do the two lines cross?', 'Why is a Bull mistake bigger than a Bear mistake?'],
+    tree: ['How do I read the tree?', 'What is a perfect forecast worth?'],
   },
   plan: {
     coverage: ['Why not hedge 100%?', 'What is the gray Bear-to-Bull bar?', 'What do Expected, Bad year and Worst mean?'],
@@ -129,9 +134,18 @@ export const PREPARED = {
   'How were bear and bull built?': (d) => { const p = d.risk_model.scenarios.past, s = d.risk_model.settings; return `Look back at every month since ${p ? p.history_from.slice(0, 4) : '2006'} when diesel was expensive, like now (over ${p ? usd(p.threshold) : 'the median'}/gal; ${p ? p.ratios.length : 'about 100'} months). For each one, see where the price went over the following months, and scale it to start at today’s ${usd(s.spot)}. Line those outcomes up from worst to best: Bear is the one only 1 in 10 fell below, Bull the one only 1 in 10 rose above. The gray lines in “How the scenarios were made” are those past outcomes.` },
   'Why is so much still open?': (d) => { const k = d.exposure.kpis; return `MTA layers hedges in over about a year, so later months are only partly covered. The next 12 months are ${pct(k.next12_coverage)} hedged, leaving about ${mgal(k.next12_open)} gallons open.` },
 
-  // 05 Plan
+  // 05 Decision
+  'Why not just hedge for the worst case?': (d) => { const l = stops(d.risk_model), b = l.at(-1); return `The worst case for the bill is Bull, and the plan for Bull locks in the maximum (${pct(b.coverage)}). But nobody knows Bull is coming: if Bear happens instead, that plan overpays ${fmtM(b.by.Bear)} against the Bear plan. Hedging for one scenario only moves the mistake to the other one.` },
+  'What does “balanced” mean?': (d) => { const l = stops(d.risk_model), b = l.find((x) => x.balanced); return `For every plan, take its biggest mistake over the four scenarios (how much more it costs than the best plan had you known). Balanced is the plan whose biggest mistake is smallest: ${pct(b.coverage)} locked in, worst mistake ${fmtM(b.worst)} if ${b.worstOf} happens. In class terms this is the minimax-regret choice.` },
+  'How is this a decision tree?': () => 'The square is the decision you make now: how much of the next 12 months to lock in. Each circle is chance: which scenario happens, 25% each. The leaves are the payoff, the average 12-month bill. Each leaf is the average of 500 simulated price paths in that scenario, not a single guess. The dashed branch is the “buy information” branch: what you would pay with a perfect forecast.',
+  'Why do the two lines cross?': () => 'Moving right locks in more. That makes a Bull year cheaper (less fuel bought at high prices) and a Bear year dearer (more fuel locked above where prices fall). One mistake shrinks as the other grows, so they cross; near the crossing neither mistake is large.',
+  'Why is a Bull mistake bigger than a Bear mistake?': (d) => { const l = stops(d.risk_model); return `In Bull, diesel can rise far above today’s hedge prices, so every gallon left open costs a lot: the Bear plan overpays up to ${fmtM(l[0].by.Bull)} if Bull comes. In Bear, prices fall less far below the hedge price, so locking in too much costs at most ${fmtM(l.at(-1).by.Bear)}. That is why the balanced plan sits closer to the Bull side.` },
+  'How do I read the tree?': () => 'Start at the square on the left (your choice), follow a branch to its circle (chance), then read the four leaves: the average bill in each scenario and, in small type, how much more it costs than the best plan had you known that scenario. The bold number is that branch’s worst mistake.',
+  'What is a perfect forecast worth?': (d) => { const rm = d.risk_model, w = rm.settings.weights, p = SCEN.reduce((s, n) => s + w[n] * rm.today.best_if_known[n].expected, 0), g = rm.dial_grid.find((x) => x.dial === rm.settings.dial && x.regret === rm.settings.regret && !x.band); return `If you knew which scenario was coming, you would pick its best plan every time and average ${fmtM(p)}. The default plan averages ${fmtM(g.expected)}, so a perfect forecast is worth at most ${fmtM(g.expected - p)} a year. That is small next to the mistakes on the chart, and no forecast is perfect.` },
+
+  // 06 Plan
   'Why not hedge 100%?': (d) => `Two reasons. Fuel use can miss by ±${pct(d.risk_model.settings.volume_range)}, so total coverage is capped at ${pct(d.risk_model.settings.max_coverage_effective)}. And “Avoid locking in before a fall” charges large new hedges for what they would lose if prices dropped, so the plan stops in between unless that setting is at 0.`,
-  'What do the two settings do?': () => 'They are two opposite worries. “Protect against price spikes” makes the plan care more about the worst years, which mostly come from the Bull scenario, so it locks in more. “Avoid locking in before a fall” charges big new hedges for what they would lose if prices dropped (the Bear scenario), so it locks in less. The plan balances the two.',
+  'What does the slider do?': () => 'It picks one plan between the Bear plan (lock in little: cheap if prices fall, costly if they spike) and the Bull plan (lock in the maximum: the reverse). Every stop is a plan the notebook already solved. Behind it are two settings, spike protection and fall avoidance, which both just move you along this line.',
   'Explain CVaR simply': () => 'CVaR 95% is the average bill in the worst 1 in 20 simulated years: a bad-year budget. “Protect against price spikes” moves the plan from aiming at the average bill (0) to aiming at this bad-year bill (1).',
 
   'What do the bold lines show?': () => 'What MTA actually pays per gallon in each scenario with your plan: the share already hedged at MTA’s locked price, the new hedges at today’s new-hedge price, and the rest at that scenario’s diesel price. The dotted lines are the diesel price itself, the same scenarios as on Market today.',
