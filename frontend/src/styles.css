@@ -1057,7 +1057,7 @@ table.xl thead .xl-row, table.xl .xl-corner { left: 0; z-index: 2; position: sti
 .stack { display: flex; flex-direction: column; gap: 12px; min-height: 0; min-width: 0; }
 .stack > .card { flex: 1 1 0; min-height: 0; }
 .pick-box.round { border-radius: 50%; }
-@media (max-height: 960px) { .dset-who, .dset-what { display: none; } }
+@media (max-height: 1060px) { .dset-who, .dset-what { display: none; } }
 @media (max-height: 800px) { .dset { padding: 4px 10px; } .dsets { gap: 4px; } }
 .imp-pick { display: inline-flex; gap: 8px; align-items: center; } .imp-pick select { max-width: 340px; }
 
@@ -1077,3 +1077,4 @@ table.xl thead .xl-row, table.xl .xl-corner { left: 0; z-index: 2; position: sti
 }
 @media (max-height: 920px) { .dsets { gap: 4px; } .ov-kpis .kpi { padding: 6px 12px; } }
 @media (max-width: 1080px) { .stack > .card { flex: none; } .ov-mid > .card { flex: none !important; } }
+.ov-mid .dsets { flex: 0 1 auto; }
