@@ -65,8 +65,7 @@ Dial 0 is *cheapest on average*, 0.5 *balanced*, 1 *safest*. A linear program (H
 using only prices known on that date, and its bills are compared with what MTA actually paid.
 
 **Part 7. The dashboard's model: 50% plus a margin.** MTA's 50% stays as a floor, and the model decides how
-much extra (0 to +20%) to add. The decision tree on the Decision page tests each margin against the four
-scenarios.
+much extra (0 to +20%) to add. Tuned on 2021–2025, the best fixed margin is +20% (70% in total).
 
 **Part 8. Two rules, every method.** Each method makes MTA's monthly hedging decision on the 70 months and is
 scored in dollars against MTA's real bill:
@@ -74,13 +73,14 @@ scored in dollars against MTA's real bill:
 - *Free hedge*: the method picks 0–95% coverage.
 - *50% floor + up to 20%*: the method keeps MTA's 50% and picks a margin.
 
-The methods are fixed rules (flat 50%, +5%), the three optimizer settings, the futures tilt (add coverage
+The methods are fixed rules (flat 50%, a fixed +20% margin), the three optimizer settings, the futures tilt (add coverage
 when the scenarios sit above the hedge price; "fear of a spike" counts Bull double), and forecasting models
 from class: moving average, exponential smoothing, linear and logistic regression, k-nearest neighbours,
 decision tree and a neural network. Perfect foresight is shown as the ceiling.
 
 Forecasting models are trained on **2012–2020** and judged on **2021–2026**. MTA's hedge price only exists
-from 2021, so each training month pretends a decision 12 months earlier at that day's spot price. Because we
+from 2021, so each training month uses the NY Harbor futures price 12 months earlier as a stand-in (EIA's
+contracts 1–4, carried out to 12 months; about $0.05/gal from MTA's real prices where both exist). Because we
 compared methods and picked winners on 2021–2026, that period is a validation set, not an untouched test,
 so the winners' savings are optimistic.
 
@@ -92,9 +92,11 @@ importance, confusion matrices, precision, recall and AUC for "will hedging pay 
 | Method | Free hedge (0–95%) | 50% floor + up to 20% |
 | --- | ---: | ---: |
 | Perfect foresight (ceiling) | +$133.6M | +$53.0M |
+| Fixed +20% margin (tuned on 2021–25, so in-sample) | | +$47.9M |
 | Futures tilt: fear of a spike | | **+$36.6M** |
 | Optimization: safest (dial 1) | +$33.8M | +$33.0M |
-| Logistic regression | **+$40.3M** (but −$14.0M in the 2026 spike) | +$24.1M |
+| Logistic regression | **+$36.1M** (but −$14.2M in the 2026 spike) | +$22.6M |
+| Decision tree | +$12.3M | +$20.7M |
 | Optimization: balanced (dial 0.5) | +$9.2M | +$9.2M |
 | Flat 50% | +$1.6M | +$1.6M |
 | No hedging | −$118.0M | |
@@ -110,14 +112,15 @@ The navbar is a timeline from data, through the past and today, to prediction an
 
 | # | Page | What it shows |
 | --- | --- | --- |
-| 01 | Overview | The question, the main numbers, the road through the pages and a glossary |
+| 01 | Overview | The cover page: what hedging is, how to read the numbers, the nine pages, and the four original datasets (each opens as a spreadsheet) |
 | 02 | Data | MTA's hedges and diesel prices month by month; how coverage builds up report by report |
 | 03 | Optimization | The hindsight model in the class Excel layout, for any month |
 | 04 | Result | MTA vs no hedging, constant 50% and perfect foresight, in dollars and $/gal |
 | 05 | Market today | What MTA holds now, the new-hedge prices and the four price scenarios |
 | 06 | Forecasts | Each forecasting model on one timeline: training months, then validation months |
-| 07 | Scoreboard | Every method scored in dollars against MTA, by rule and period, with risk and skill views |
-| 08 | Decision | The decision tree for the next 12 months and the resulting plan |
+| 07 | Risk-aware optimization | How the optimizer decides without a forecast, the risk dial, and what each setting locked in |
+| 08 | Scoreboard | Every method scored in dollars against MTA, by rule and period, with risk and skill views |
+| 09 | Decision | Pick up to three methods: MTA's locked-in line vs each method's, with monthly savings behind, and the next 12 months |
 
 Each page has a takeaway and a **Next** button. The **hedging assistant** on the right explains every page
 and every chart and answers suggested questions with prepared text built from this notebook run. Custom
