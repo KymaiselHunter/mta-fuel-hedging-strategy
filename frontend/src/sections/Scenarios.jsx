@@ -60,7 +60,7 @@ export default function Scenarios({ data, section, total, next, onNext, model, s
   return (
     <>
       <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook numbers</span>}
-        lede="The plan from 05, tested against each scenario from Market today."
+        lede="The plan from Plan, tested against each price scenario: what a bad year would cost and what budget it needs."
         right={<span className="pill">Next {s.horizon_months} months · {monthLabel(rm.months[0].month)} – {monthLabel(rm.months.at(-1).month)}</span>} />
       {strip}
       <div className="kpis">

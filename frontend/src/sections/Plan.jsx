@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import Chart from '../components/Chart'
-import FuturesPanel from '../components/FuturesPanel'
+import { DecisionCard } from './DecisionTree'
 import { Card, Chips, Kpi, Legend, SectionHead, Takeaway } from '../components/ui'
 import { POLICY, SERIES, INK } from '../theme'
 import { usd, pct, mgal, monthLabel } from '../format'
-import { fmtM, planAt, totals } from '../riskModel'
+import { fmtM, planAt, totals, pickMargin, signPct } from '../riskModel'
 import { usePageViews } from '../components/Filters'
 
-// 05 · Plan. What the risk-aware model adds now for the next 12 fuel months, at the settings in
+// Plan (act now). What to add now for the next 12 fuel months, at the settings in
 // the shared model strip. Every setting is a precomputed notebook solve (risk_model.dial_grid).
-export default function Plan({ data, section, total, next, onNext, model, strip, setContext }) {
+export default function Plan({ data, section, total, next, onNext, model, setModel, strip, setContext }) {
   const rm = data.risk_model
   const s = rm.settings
   const g = planAt(rm, model)
@@ -32,7 +32,7 @@ export default function Plan({ data, section, total, next, onNext, model, strip,
     ...others.map((n) => [n === "MTA's usual buying" ? 'MTA’s usual buying' : n, rm.today.benchmarks[n]]),
   ]
 
-  const views = usePageViews({ setContext, page: 'plan', names: { coverage: 'Today’s plan: coverage by fuel month', futures: 'What MTA pays in each scenario' } })
+  const views = usePageViews({ setContext, page: 'plan', names: { coverage: 'Today’s plan: coverage by fuel month', tree: 'Decision tree' } })
   const focus = views.focus
   const cards = {
     coverage: (
@@ -49,7 +49,7 @@ export default function Plan({ data, section, total, next, onNext, model, strip,
             { x, y: g.coverage.map((c, i) => Math.max(0, c - existing[i])), base: existing, type: 'bar', name: 'Model adds', marker: { color: POLICY.risk.color }, width: 0.55, offsetgroup: 'plan',
               customdata: g.coverage, hovertemplate: '+%{y:.0%} new → %{customdata:.0%} total<extra></extra>' },
             { x, y: rm.today.plans["MTA's usual buying"], type: 'scatter', mode: 'markers', name: 'MTA’s usual buying', marker: { symbol: 'line-ew-open', size: 30, line: { width: 3, color: POLICY.constant_50.color } }, hovertemplate: '%{y:.0%} with MTA’s usual buying<extra></extra>' },
-          ]} layout={{ barmode: 'overlay', hovermode: 'x unified', yaxis: { tickformat: '.0%', range: [0, 1.02] },
+          ]} layout={{ barmode: 'overlay', hovermode: 'x unified', xaxis: { tickfont: { size: 10 } }, yaxis: { tickformat: '.0%', range: [0, 1.02] },
             shapes: [{ type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 0.5, y1: 0.5, line: { color: INK.muted, dash: 'dash', width: 1 } }] }} />
           </>) : (
           <div className="scroll">
@@ -69,13 +69,13 @@ export default function Plan({ data, section, total, next, onNext, model, strip,
           )}
         </Card>
     ),
-    futures: <FuturesPanel key="scenarios" rm={rm} coverage={g.coverage} cardProps={views.card('futures')} />,
+    tree: <DecisionCard key="tree" data={data} model={model} setModel={setModel} cardProps={views.card('tree')} />,
   }
 
   return (
     <>
       <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook numbers</span>}
-        lede="Your plan month by month: each month topped up to 50% plus your margin. Move the slider to change it; it stays put on Scenarios."
+        lede={`What to lock in now for the next 12 months. The slider starts at the Verdict’s pick (${signPct(pickMargin(rm))} on top of MTA’s 50%, from today’s futures prices); move it to see the trade-off.`}
         right={<span className="pill">Next {s.horizon_months} months · {monthLabel(rm.months[0].month)} – {monthLabel(rm.months.at(-1).month)}</span>} />
       {strip}
       <div className="kpis">
@@ -87,11 +87,11 @@ export default function Plan({ data, section, total, next, onNext, model, strip,
       </div>
 
       {focus ? <div className="grid fill">{cards[focus]}</div> : (<>
-      <div className="grid fill" style={{ gridTemplateColumns: '1.55fr 1fr' }}>{cards.coverage}{cards.futures}</div>
+      <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.15fr) minmax(0,1fr)' }}>{cards.coverage}{cards.tree}</div>
       </>)}
 
       <Takeaway next={next} onNext={onNext}>
-        <b>Takeaway.</b> With your margin, the plan adds {mgal(t.newGallons)} gallons: coverage goes from {pct(t.existing)} to {pct(t.coverage)} ({pct(lo)}–{pct(hi)} by month). Expected bill {fmtM(g.expected, 0)} instead of {fmtM(none.expected, 0)}, and the bad-year bill goes from {fmtM(none.cvar, 0)} to {fmtM(g.cvar, 0)}.
+        <b>Takeaway.</b> With a {signPct(g.margin)} margin, the plan adds {mgal(t.newGallons)} gallons: coverage goes from {pct(t.existing)} to {pct(t.coverage)} ({pct(lo)}–{pct(hi)} by month). Expected bill {fmtM(g.expected, 0)} instead of {fmtM(none.expected, 0)}, and the bad-year bill goes from {fmtM(none.cvar, 0)} to {fmtM(g.cvar, 0)}.
       </Takeaway>
     </>
   )

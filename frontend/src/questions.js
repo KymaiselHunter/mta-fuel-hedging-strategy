@@ -1,5 +1,5 @@
 import { usd, pct, mgal, monthLong } from './format'
-import { SCEN, totals, stops, fmtM, signPct } from './riskModel'
+import { SCEN, totals, stops, fmtM, signPct, pickMargin } from './riskModel'
 
 // Suggested questions, with prepared answers built from this notebook run's payload.
 // With an API key the assistant answers them live (it can use the page's filters); without one,
@@ -32,8 +32,7 @@ export const PAGE = {
   optimization: ['What are the spot price and hedge price?', 'Why is every answer 0% or 100%?', 'Walk me through the cost formula'],
   result: ['Why is perfect foresight always 0% or 100%?', 'Could MTA have actually saved that much?', 'How does constant 50% compare with MTA?'],
   market: ['What is a new hedge price?', 'How were bear and bull built?', 'Why is so much still open?'],
-  decision: ['Why a 50% base?', 'Why is the default margin what it is?', 'Why do the rules disagree?'],
-  plan: ['What does the margin do?', 'Why not hedge 100%?', 'Explain CVaR simply'],
+  plan: ['Why is the default margin what it is?', 'Why do the rules disagree?', 'Why not hedge 100%?'],
   scenarios: ['What is a required budget?', 'Why does the plan stop short of full cover?', 'Which scenario hurts the plan most?'],
   trackA: ['What is Track A?', 'What is walk-forward?', 'Why did the neural network overfit?'],
   trackB: ['Why keep the 50% floor?', 'Why not just use the best model?', 'What are train and validate?'],
@@ -65,13 +64,9 @@ export const VIEW = {
     futures: ['What is the hedge-price scenario?', 'Why not just forecast one price?'],
     made: ['How were bear and bull built?', 'Why only past high-price months?'],
   },
-  decision: {
-    tree: ['How do I read the tree?', 'How is this a decision tree?'],
-    table: ['Why do the rules disagree?', 'What is a perfect forecast worth?'],
-  },
   plan: {
     coverage: ['Why not hedge 100%?', 'What is the gray Bear-to-Bull bar?', 'What do Expected, Bad year and Worst mean?'],
-    futures: ['What do the bold lines show?', 'Why do the bold lines sit closer together?'],
+    tree: ['How do I read the tree?', 'Why do the rules disagree?'],
   },
   scenarios: {
     budget: ['What is a required budget?', 'How does MTA’s adopted budget compare?', 'What does “best if you knew the future” mean?'],
@@ -155,7 +150,7 @@ export const PREPARED = {
 
   // 05 Decision · 50% base + margin
   'Why a 50% base?': (d) => { const i = d.risk_model.margin.ideas, f = i.find((r) => r.idea.startsWith('Futures view, neutral')); return `It is MTA’s own policy: hedge about half of each month’s fuel. We tested letting price scenarios decide the amount instead, and on the 2026 months it was never tuned on that “forecast view” came out ${f['validate vs_mta'] < 0 ? 'behind' : 'ahead of'} MTA by ${fmtM(Math.abs(f['validate vs_mta']))} (and ${fmtM(Math.abs(f['train vs_mta']))} ${f['train vs_mta'] < 0 ? 'behind' : 'ahead'} in training). So the model keeps the 50% and only lets you add a margin on top.` },
-  'Why is the default margin what it is?': (d) => { const M = d.risk_model.margin, g = M.grid, st = g.find((x) => Math.abs(x.margin - M.steadiest) < 1e-9), z = g.find((x) => Math.abs(x.margin) < 1e-9); return `It is tuned on risk, not cost. Over 2009–2026 (hedge priced 12 months ahead), a ${signPct(st.margin)} margin had the steadiest cost per gallon: month-to-month spread ${usd(st.backtest.long.sd, 3)} against ${usd(z.backtest.long.sd, 3)} at a plain 50%, for about the same average. Tuning on cost instead would just pick whichever way prices happened to move.` },
+  'Why is the default margin what it is?': (d) => `It is the Verdict’s pick. On past months the futures tilt leaning toward a price spike held up best (Track B), so the default applies it to today’s futures prices: the spike-weighted scenarios sit above today’s hedge prices, which gives ${signPct(pickMargin(d.risk_model))} on top of MTA’s 50%. The “Steadiest” mark (${signPct(d.risk_model.margin.default)}) is the margin whose cost swung least over 2009–2026.`,
   'Why do the rules disagree?': () => 'Expected value and worst case both lean on the four scenarios, which mostly sit above today’s hedge price, so they say lock in as much as possible. Least regret balances a Bear mistake against a Bull mistake and lands in the middle. Steadiest past ignores the scenarios and asks which margin swung least in real history. When the rules disagree, the choice is about risk tolerance, which is what the margin slider is for.',
   'How is this a decision tree?': () => 'The square is the decision you make now: how big a margin to add on top of MTA’s 50%. Each branch is one margin. Each circle is chance: which scenario happens, 25% each. The triangles are the payoff, the average 12-month bill in that scenario (500 simulated price paths each). The dashed branch is the “buy information” branch: what you would pay with a perfect forecast.',
   'How do I read the tree?': () => 'Start at the square (your choice of margin), follow a branch to its circle (chance), then read the four triangles: the 12-month bill in each scenario. The number over each circle is the branch rolled back by the rule you picked (its expected bill, worst bill, biggest regret, or past swing). The bold branch is the rule’s choice; your margin is in purple.',

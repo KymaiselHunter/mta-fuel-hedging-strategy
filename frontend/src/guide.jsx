@@ -55,16 +55,8 @@ export const GUIDE = {
       ],
     }
   },
-  decision: (d) => ({
-    what: `MTA hedges about ${pct(d.risk_model.margin.base)} of its fuel. The decision is how much extra (or less) to lock in on top: the margin. Drawn like a TreePlan decision tree in Excel: the square is the margin, each branch one margin’s plan, each circle which scenario happens (0.25 each), each triangle the 12-month bill. Pick a decision rule (expected value, worst case, least regret, or steadiest past) to roll the tree back; the bold branch is its choice. The scoreboard is the same tree as a payoff table.`,
-    data: 'Each margin’s plan scored on 4 scenarios × 500 simulated price paths; “steadiest past” uses the 2009–2026 backtest.',
-    limits: [
-      'The four scenarios are treated as equally likely, and they sit mostly above today’s hedge price, which is why expected value always wants more.',
-      'Existing hedges are never sold, so a negative margin only adds less.',
-    ],
-  }),
   plan: (d) => ({
-    what: `Your plan month by month: each of the next ${d.risk_model.settings.horizon_months} months topped up to 50% plus your margin from “Your model”. The same plan carries over to Scenarios.`,
+    what: `Act now: what to lock in for the next ${d.risk_model.settings.horizon_months} months. Each month is topped up to 50% plus the margin in “Your model”, which starts at the Verdict’s pick (the futures tilt leaning toward a spike, applied to today’s futures prices). The decision tree on the right compares margins under four rules (expected value, worst case, least regret, steadiest past); click a table row to use one. The same plan carries over to Scenarios.`,
     data: 'Notebook Part 7: target coverage = 50% + margin per month, on top of the hedges MTA already holds.',
     limits: [
       `Every month gets at least ${pct(d.risk_model.settings.min_new)} new and at most ${pct(d.risk_model.settings.max_coverage_effective)} total coverage (fuel volume can miss by ±${pct(d.risk_model.settings.volume_range)}).`,
@@ -87,7 +79,7 @@ export const GUIDE = {
     limits: ['About 170 examples is very little for machine learning, so models overfit easily.', 'Diesel mostly rose over 2021–2026, which favours hedging more; a falling market would flip some rankings.'],
   }),
   trackB: (d) => ({
-    what: 'Track B, 50% + margin: the same methods, but MTA keeps its 50% and each method only chooses the extra margin (−20% to +20%). The dashed line is the margin from “Your model” on Decision.',
+    what: 'Track B, 50% + margin: the same methods, but MTA keeps its 50% and each method only chooses the extra margin (−20% to +20%). The dashed line is the margin from “Your model” on Plan.',
     data: `The same ${d.risk_model.tracks.months.length} months and walk-forward forecasts as Track A.`,
     limits: ['The held-out window is 10 months with a price spike: a check, not proof.', 'Margins are added at each decision report’s hedge price; MTA’s own later purchases stay as they were.'],
   }),

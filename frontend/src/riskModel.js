@@ -12,7 +12,20 @@ export const SCEN_NOTE = {
 }
 export const DIALS = [0, 0.25, 0.5, 0.75, 1]
 
-export const defaultModel = (rm) => (rm.margin ? { margin: rm.margin.default } : { dial: snap(rm.settings.dial), regret: snap(rm.settings.regret ?? 0.5), band: !!rm.settings.band })
+// The Verdict's default pick (Track B futures tilt, fear of a spike) applied to today's market: the margin =
+// average over the next 12 months of how far the spike-weighted scenario price sits above the hedge price
+// (weights: hedge price 0.25, Bear 0, Bull 0.5, Flat 0.25), capped at +/-20% and snapped to the slider grid.
+export function tiltToday(rm, fear = 1) {
+  const S = rm.scenarios, w = [0.25, 0.25 * (1 - fear), 0.25 * (1 + fear), 0.25]
+  const v = rm.months.map((m) => {
+    const k = S.months.indexOf(m.month), F = m.new_hedge_price
+    const c = ['Hedge price', 'Bear', 'Bull', 'Flat'].map((n) => S.centres[n][k])
+    return Math.max(-0.2, Math.min(0.2, (c.reduce((a, x, j) => a + w[j] * x, 0) - F) / F))
+  })
+  return v.reduce((a, b) => a + b, 0) / v.length
+}
+export const pickMargin = (rm) => (rm.tracks && rm.scenarios ? rm.margin.grid.reduce((b, g) => (Math.abs(g.margin - tiltToday(rm)) < Math.abs(b.margin - tiltToday(rm)) ? g : b)).margin : rm.margin.default)
+export const defaultModel = (rm) => (rm.margin ? { margin: pickMargin(rm) } : { dial: snap(rm.settings.dial), regret: snap(rm.settings.regret ?? 0.5), band: !!rm.settings.band })
 export function snap(v) { return DIALS.reduce((b, d) => (Math.abs(d - v) < Math.abs(b - v) ? d : b), DIALS[0]) }
 
 const near = (a, b) => Math.abs(a - b) < 1e-6
