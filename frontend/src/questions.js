@@ -32,8 +32,8 @@ export const PAGE = {
   optimization: ['What are the spot price and hedge price?', 'Why is every answer 0% or 100%?', 'Walk me through the cost formula'],
   result: ['Why is perfect foresight always 0% or 100%?', 'Could MTA have actually saved that much?', 'How does constant 50% compare with MTA?'],
   market: ['What is a new hedge price?', 'How were bear and bull built?', 'Why is so much still open?'],
-  plan: ['Why is the default margin what it is?', 'Why do the rules disagree?', 'Why not hedge 100%?'],
-  scenarios: ['What is a required budget?', 'Why does the plan stop short of full cover?', 'Which scenario hurts the plan most?'],
+  plan: ['Why is the default margin what it is?', 'What is a required budget?', 'Why not hedge 100%?'],
+  models: ['What is RMSE?', 'Why does the hedge price win?', 'What are train and test?'],
   trackA: ['What is Track A?', 'What is walk-forward?', 'Why did the neural network overfit?'],
   trackB: ['Why keep the 50% floor?', 'Why not just use the best model?', 'What are train and validate?'],
   verdict: ['What is AHP?', 'What is the consistency ratio?', 'Why does the winner change?'],
@@ -66,11 +66,11 @@ export const VIEW = {
   },
   plan: {
     coverage: ['Why not hedge 100%?', 'What is the gray Bear-to-Bull bar?', 'What do Expected, Bad year and Worst mean?'],
-    tree: ['How do I read the tree?', 'Why do the rules disagree?'],
-  },
-  scenarios: {
     budget: ['What is a required budget?', 'How does MTA’s adopted budget compare?', 'What does “best if you knew the future” mean?'],
-    futures: ['What do the bold lines show?', 'Which scenario calls for the most hedging?'],
+  },
+  models: {
+    board: ['What is RMSE?', 'What is R²?', 'What is AUC?'],
+    fit: ['Why does the hedge price win?', 'Why did the neural network overfit?'],
   },
   trackA: {
     replay: ['What is walk-forward?', 'Why did the models miss 2026?'],
@@ -162,6 +162,11 @@ export const PREPARED = {
   'What are train and validate?': (d) => { const P = d.risk_model.margin.past, n = P.train.filter(Boolean).length; return `Every knob was tuned only on the ${n} fuel months of 2021–2025 (train). The ${P.train.length - n} months after that (validate) were kept aside and only scored at the end. An idea that wins on train but not on validate was fitting the past, not learning anything.` },
   'Why did bigger margins win lately?': () => 'From 2021 to 2026 diesel mostly ended above the hedge price set a year earlier (the 2022 and 2026 spikes), so every extra gallon locked in saved money. Over 2009–2026, with falls like 2009, 2015 and 2020 included, bigger margins come out about even on average and have worse worst months. That is why the default is picked on steadiness, not on recent savings.',
   // 09 Machine learning
+  'What is RMSE?': () => 'Root mean squared error: the typical size of a forecast’s miss, here in dollars per gallon. Each month’s miss is squared (so big misses count extra), averaged, then square-rooted back to $/gal. Lower is better.',
+  'What is R²?': () => 'How much of the month-to-month variation a forecast explains. 1 means perfect, 0 means no better than always guessing the average, and below 0 means worse than that. On new months most models here are below 0.',
+  'What is AUC?': () => 'Area under the ROC curve: how well a model ranks months where locking in paid off above months where it did not. 0.5 is a coin flip, 1.0 is perfect. It only looks at direction, not dollar size.',
+  'What are train and test?': (d) => `Train = the months a model learned from (2012–2025), scored on those same months, so it flatters the model. Backtest = 2021–2025 again, but each month predicted only from earlier data (walk-forward). Test = ${monthLong(d.risk_model.tracks.test_from)} on, held out until the end. A model that is great on train and poor on backtest/test has overfit.`,
+  'Why does the hedge price win?': () => 'The hedge price is the futures market’s own forecast, built by thousands of traders with far more information than five price signals. With about 170 monthly examples, the models mostly learn noise, so their price forecasts miss by more than the market does. That is a common, honest result for commodity prices. Calling the direction is easier, and direction is what drives the hedge.',
   'What is AHP?': () => 'The Analytic Hierarchy Process ranks options on several criteria at once. You compare the criteria two at a time (is steadiness more important than savings, and by how much on a 1–9 scale); AHP turns those comparisons into weights, scores every strategy on every criterion, and adds it up. Here the strategy scores come from the backtest and simplicity is a judgment.',
   'What is the consistency ratio?': () => 'It checks whether your comparisons agree with each other. If steadiness beats savings and savings beats simplicity, steadiness should beat simplicity by even more. A ratio of 0.10 or less is considered consistent; above that, some comparisons contradict each other and the weights should not be trusted.',
   'Why does the winner change?': () => 'Because the strategies trade off. Logistic regression saved the most overall but lost money in 2026 and swings the most; MTA as it is is the simplest but saves nothing; the futures tilt is steadier with smaller gains. Weight savings and the ranking moves toward prediction; weight steadiness and the worst month and it moves toward the protective strategies.',

@@ -29,7 +29,7 @@ export default function ModelStrip({ rm, model, setModel }) {
     <section className="model-strip" aria-label="Your model settings">
       <div className="ms-head">
         <b>Your model</b>
-        <span className="ms-pill">50% base + your margin · same plan on Plan · Scenarios</span>
+        <span className="ms-pill">50% base + your margin · drives the Decision page</span>
       </div>
       <div className="ms-one">
         <div className="ms-slider">

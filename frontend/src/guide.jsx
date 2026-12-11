@@ -56,17 +56,17 @@ export const GUIDE = {
     }
   },
   plan: (d) => ({
-    what: `Act now: what to lock in for the next ${d.risk_model.settings.horizon_months} months. Each month is topped up to 50% plus the margin in “Your model”, which starts at the Verdict’s pick (the futures tilt leaning toward a spike, applied to today’s futures prices). The decision tree on the right compares margins under four rules (expected value, worst case, least regret, steadiest past); click a table row to use one. The same plan carries over to Scenarios.`,
+    what: `Decision: what to lock in for the next ${d.risk_model.settings.horizon_months} months. Each month is topped up to 50% plus the margin in “Your model”, which starts at the Verdict’s pick (the futures tilt leaning toward a spike, applied to today’s futures prices). The card on the right tests the plan against each of the four price scenarios: the budget a bad year would need, compared with no new hedges, MTA’s usual buying and a 50% target.`,
     data: 'Notebook Part 7: target coverage = 50% + margin per month, on top of the hedges MTA already holds.',
     limits: [
       `Every month gets at least ${pct(d.risk_model.settings.min_new)} new and at most ${pct(d.risk_model.settings.max_coverage_effective)} total coverage (fuel volume can miss by ±${pct(d.risk_model.settings.volume_range)}).`,
       'The four scenarios are treated as equally likely, and a bad year is the average of the worst 1 in 20.',
     ],
   }),
-  scenarios: () => ({
-    what: 'The plan from your strip settings, tested against each scenario on its own: what a bad year would need as a budget with your plan, compared with no new hedges, MTA’s usual buying, a 50% target, and the best plan if that scenario were known.',
-    data: 'Required budget = the average bill in the worst 5% of simulated years (CVaR 95%) for that scenario.',
-    limits: ['“Best if known” uses the scenario it is tested on, so it is a ceiling, not a choice you could make today.'],
+  models: (d) => ({
+    what: 'Before any hedging: how well does each forecast predict the diesel price? Every model predicts what a fuel month will cost, at the moment MTA had to decide, and is scored in $/gal (RMSE, MAE, R²) and on direction (up or down vs the hedge price, AUC). Train = in-sample 2012–2025; backtest = 2021–2025 walk-forward; test = 2026, held out. The baseline simply trusts the hedge price.',
+    data: `${d.risk_model.tracks.rows} monthly decisions since ${d.risk_model.tracks.first.slice(0, 4)}; five signals: diesel change over 3 and 12 months, volatility, price vs its 5-year average, and the gap between the hedge price and diesel.`,
+    limits: ['About 170 examples is very little for machine learning, so the models overfit.', 'The 2026 test months all moved the same way, so test AUC cannot be computed.'],
   }),
   verdict: () => ({
     what: 'An Analytic Hierarchy Process (AHP) over the strongest strategies from Tracks A and B plus MTA as it is. You compare five criteria two at a time (savings, the held-out 2026 test, steadiness, worst month, simplicity); the page turns those comparisons into weights, checks their consistency, and ranks the strategies live.',

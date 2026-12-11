@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import Chart from '../components/Chart'
-import { DecisionCard } from './DecisionTree'
+import { BudgetCard } from './Scenarios'
 import { Card, Chips, Kpi, Legend, SectionHead, Takeaway } from '../components/ui'
-import { POLICY, SERIES, INK } from '../theme'
+import { POLICY, SERIES, INK, SCENARIO } from '../theme'
 import { usd, pct, mgal, monthLabel } from '../format'
 import { fmtM, planAt, totals, pickMargin, signPct } from '../riskModel'
 import { usePageViews } from '../components/Filters'
 
 // Plan (act now). What to add now for the next 12 fuel months, at the settings in
 // the shared model strip. Every setting is a precomputed notebook solve (risk_model.dial_grid).
-export default function Plan({ data, section, total, next, onNext, model, setModel, strip, setContext }) {
+export default function Plan({ data, section, total, next, onNext, model, setModel, strip, setContext, onRestart }) {
   const rm = data.risk_model
   const s = rm.settings
   const g = planAt(rm, model)
@@ -32,7 +32,7 @@ export default function Plan({ data, section, total, next, onNext, model, setMod
     ...others.map((n) => [n === "MTA's usual buying" ? 'MTA’s usual buying' : n, rm.today.benchmarks[n]]),
   ]
 
-  const views = usePageViews({ setContext, page: 'plan', names: { coverage: 'Today’s plan: coverage by fuel month', tree: 'Decision tree' } })
+  const views = usePageViews({ setContext, page: 'plan', names: { coverage: 'Today’s plan: coverage by fuel month', budget: 'Required budget by scenario and plan' } })
   const focus = views.focus
   const cards = {
     coverage: (
@@ -69,29 +69,29 @@ export default function Plan({ data, section, total, next, onNext, model, setMod
           )}
         </Card>
     ),
-    tree: <DecisionCard key="tree" data={data} model={model} setModel={setModel} cardProps={views.card('tree')} />,
+    budget: <BudgetCard key="budget" data={data} model={model} cardProps={views.card('budget')} />,
   }
 
   return (
     <>
-      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook numbers</span>}
+      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook numbers · 4 scenarios</span>}
         lede={`What to lock in now for the next 12 months. The slider starts at the Verdict’s pick (${signPct(pickMargin(rm))} on top of MTA’s 50%, from today’s futures prices); move it to see the trade-off.`}
         right={<span className="pill">Next {s.horizon_months} months · {monthLabel(rm.months[0].month)} – {monthLabel(rm.months.at(-1).month)}</span>} />
       {strip}
       <div className="kpis">
         <Kpi label="New gallons to hedge" value={`${mgal(t.newGallons)} gal`} foot={`next ${s.horizon_months} months · at ${usd(Math.min(...prices))}–${usd(Math.max(...prices))}/gal`} color={POLICY.risk.color} highlight />
         <Kpi label={`Coverage, next ${s.horizon_months} months`} value={`${pct(t.existing)} → ${pct(t.coverage)}`} foot="existing → with the model plan" />
-        <Kpi label="Open gallons" value={`${mgal(t.Q - t.H)} → ${mgal(t.open)}`} foot="what still floats with spot" />
         <Kpi label="If diesel moves ±$1.00/gal" value={`${fmtM(t.Q - t.H, 0)} → ${fmtM(t.open, 0)}`} foot="today → with plan" />
+        <Kpi label="Bull year · budget needed" value={fmtM(g.by_scenario.Bull.cvar, 0)} foot={`${fmtM(none.by_scenario.Bull.cvar, 0)} with no new hedges · MTA budget ${fmtM(rm.mta_budget, 0)}`} color={SCENARIO.bull?.color} />
         <Kpi label="Expected bill" value={fmtM(g.expected, 0)} foot={`vs ${fmtM(none.expected, 0)} with no new hedges`} />
       </div>
 
       {focus ? <div className="grid fill">{cards[focus]}</div> : (<>
-      <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.15fr) minmax(0,1fr)' }}>{cards.coverage}{cards.tree}</div>
+      <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.15fr) minmax(0,1fr)' }}>{cards.coverage}{cards.budget}</div>
       </>)}
 
-      <Takeaway next={next} onNext={onNext}>
-        <b>Takeaway.</b> With a {signPct(g.margin)} margin, the plan adds {mgal(t.newGallons)} gallons: coverage goes from {pct(t.existing)} to {pct(t.coverage)} ({pct(lo)}–{pct(hi)} by month). Expected bill {fmtM(g.expected, 0)} instead of {fmtM(none.expected, 0)}, and the bad-year bill goes from {fmtM(none.cvar, 0)} to {fmtM(g.cvar, 0)}.
+      <Takeaway next={next} onNext={next ? onNext : onRestart} label={next ? undefined : 'Back to the start ↺'}>
+        <b>Takeaway.</b> With a {signPct(g.margin)} margin, the plan adds {mgal(t.newGallons)} gallons: coverage goes from {pct(t.existing)} to {pct(t.coverage)} ({pct(lo)}–{pct(hi)} by month). Expected bill {fmtM(g.expected, 0)} instead of {fmtM(none.expected, 0)}, and the bad-year bill goes from {fmtM(none.cvar, 0)} to {fmtM(g.cvar, 0)}. In a bull year it needs {fmtM(g.by_scenario.Bull.cvar, 0)} instead of {fmtM(none.by_scenario.Bull.cvar, 0)}.
       </Takeaway>
     </>
   )

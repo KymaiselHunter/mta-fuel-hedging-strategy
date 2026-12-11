@@ -5,6 +5,7 @@ import { POLICY, INK } from '../theme'
 import { usd, pct, monthLong, toDate } from '../format'
 import { fmtM, marginAt, signPct } from '../riskModel'
 import { usePageViews } from '../components/Filters'
+import { PLAIN as MODEL_PLAIN } from './Models'
 
 // Two backtest pages, one per track (notebook Part 8, risk_model.tracks). Every method gives, at each past
 // decision and with only what was known then, a chance p that locking in pays off:
@@ -20,7 +21,20 @@ const FAMILY = {
   ceiling: { label: 'Hindsight', color: '#059669' },
 }
 const PALETTE = ['#2563eb', '#db2777', '#d97706', '#0891b2', '#7c3aed', '#16a34a']
-const SHOW = [{ value: 'optimization', label: 'Optimization' }, { value: 'smoothing', label: 'Smoothing' }, { value: 'machine learning', label: 'ML' }]
+const SHOW = [{ value: 'result', label: 'Picked' }, { value: 'optimization', label: 'Optimization' }, { value: 'smoothing', label: 'Smoothing' }, { value: 'machine learning', label: 'ML' }]
+// Plain-language description of every method (shown on hover and under the chart).
+export const PLAIN = {
+  ...MODEL_PLAIN,
+  'Flat 50%': 'MTA’s stated policy: always hedge half',
+  'Fixed +5% margin': 'always 5% more than MTA’s 50%, no forecast',
+  'Optimization: cheapest on average': 'the risk-aware optimization on futures scenarios, tuned for the lowest average bill',
+  'Optimization: balanced': 'the risk-aware optimization, halfway between cheapest and safest',
+  'Optimization: safest': 'the risk-aware optimization, tuned to protect against a bad year',
+  'Futures tilt: neutral': 'margin = how far the futures price scenarios sit above today’s hedge price',
+  'Futures tilt: fear of a spike': 'the same, with a price spike weighted more',
+  'Futures tilt: fear of a fall': 'the same, with a price fall weighted more',
+  'Perfect foresight': 'knows the future; a ceiling, not a real choice',
+}
 
 const TRACKS = {
   A: { page: 'trackA', short: 'free hedge', what: 'each method picks the whole coverage, 0–95%, with no 50% floor', cover: 'Cover' },
@@ -32,7 +46,7 @@ function TrackPage({ track, data, section, total, next, onNext, model, setContex
   const info = TRACKS[track]
   const rows = T.table.filter((r) => r.track === track)
   const series = T.series[track]
-  const [fam, setFam] = useState(track === 'A' ? 'optimization' : 'machine learning')
+  const [fam, setFam] = useState('result')
   const [tab, setTab] = useState('saved')
   const [pick, setPick] = useState(null)
   const x = T.months.map(toDate)
@@ -60,26 +74,52 @@ function TrackPage({ track, data, section, total, next, onNext, model, setContex
   ]
   if (pick && !famRows.some((r) => r.method === pick) && series[pick]) lines.push({ name: pick, y: cum(series[pick].saved), color: '#111827', width: 3, dash: 'solid' })
 
+  // Picked method: its hedge each month vs MTA's, the monthly win or loss, and the running total.
+  const chosen = pick && series[pick] ? pick : T.best[track]
+  const cs = series[chosen], mta = series['MTA as reported'].coverage
+  const won = cs.saved.filter((v) => v > 0).length
+  const cRow = rows.find((r) => r.method === chosen)
+  const ax = { gridcolor: INK.grid, zeroline: true, zerolinecolor: INK.line, linecolor: 'rgba(0,0,0,0)', automargin: true }
+  const lbl = (y, t) => ({ xref: 'paper', yref: 'paper', x: 0, y, text: t, showarrow: false, xanchor: 'left', yanchor: 'bottom', font: { size: 10.5, color: INK.text } })
+  const result = {
+    data: [
+      { x, y: mta, type: 'scatter', mode: 'lines', name: 'MTA actual', line: { color: INK.muted, width: 1.6, dash: 'dot' }, yaxis: 'y', hovertemplate: 'MTA %{y:.0%}<extra></extra>' },
+      { x, y: cs.coverage, type: 'scatter', mode: 'lines', name: chosen, line: { color: FAMILY[cRow.family].color, width: 2.2, shape: 'hv' }, yaxis: 'y', hovertemplate: 'method %{y:.0%}<extra></extra>' },
+      { x, y: cs.saved.map((v) => v / 1e6), type: 'bar', name: 'Saved that month', marker: { color: cs.saved.map((v) => (v >= 0 ? '#059669' : '#dc2626')) }, yaxis: 'y2', hovertemplate: '%{y:$,.2f}M that month<extra></extra>' },
+      { x, y: cum(cs.saved), type: 'scatter', mode: 'lines', name: 'Running', line: { color: INK.text, width: 2 }, fill: 'tozeroy', fillcolor: 'rgba(37,99,235,0.08)', yaxis: 'y3', hovertemplate: '%{y:$,.1f}M so far<extra></extra>' },
+    ],
+    layout: { hovermode: 'x unified', margin: { t: 16 }, xaxis: { anchor: 'y3' },
+      yaxis: { domain: [0.7, 0.97], tickformat: '.0%', range: [0, 1] },
+      yaxis2: { ...ax, domain: [0.36, 0.63], tickprefix: '$', ticksuffix: 'M' },
+      yaxis3: { ...ax, domain: [0, 0.29], tickprefix: '$', ticksuffix: 'M' },
+      shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: testAt, x1: x.at(-1), y0: 0, y1: 1, fillcolor: INK.faint, opacity: 0.18, line: { width: 0 } }],
+      annotations: [lbl(0.975, '<b>Hedge %</b> · method (solid) vs MTA actual (dotted)'), lbl(0.635, '<b>Saved vs MTA each month</b> · green = beat MTA, red = lost'), lbl(0.295, '<b>Running savings vs MTA</b>'),
+        { xref: 'x', yref: 'paper', x: testAt, y: 0.97, text: 'held out', showarrow: false, xanchor: 'left', yanchor: 'top', font: { size: 10, color: INK.muted } }] },
+  }
+
   const views = usePageViews({ setContext, page: info.page, names: { replay: 'Running savings against MTA', board: 'Every method, scored' } })
   const focus = views.focus
   const order = ['reference', 'optimization', 'smoothing', 'machine learning', 'ceiling']
   const sorted = [...rows].filter((r) => !['MTA as reported', 'Unhedged'].includes(r.method)).sort((a, b) => order.indexOf(a.family) - order.indexOf(b.family) || b['saved total'] - a['saved total'])
   const cards = {
     replay: (
-      <Card key="replay" {...views.card('replay')} title="Running savings against what MTA actually paid"
-        sub={`Each method decided ~12 months ahead with only what was known then · shaded: ${monthLong(T.test_from)} on, held out · click a table row to add it`}
-        right={<span onClick={(e) => e.stopPropagation()}><Chips value={fam} onChange={(v) => { setFam(v); setPick(null) }} options={SHOW} /></span>}>
+      <Card key="replay" {...views.card('replay')} title={fam === 'result' ? `Results: ${chosen}` : 'Running savings against what MTA actually paid'}
+        sub={fam === 'result' ? `${PLAIN[chosen] ? PLAIN[chosen] + ' · ' : ''}beat MTA in ${won} of ${cs.saved.length} months · ${signM(cRow['saved total'])} in total · click a table row to pick another`
+          : `Each method decided ~12 months ahead with only what was known then · shaded: ${monthLong(T.test_from)} on, held out · click a table row to add it`}
+        right={<span onClick={(e) => e.stopPropagation()}><Chips value={fam} onChange={(v) => { setFam(v); if (v !== 'result') setPick(null) }} options={SHOW} /></span>}>
+        {fam === 'result' ? <Chart fill min={200} data={result.data} layout={result.layout} /> : (<>
         <Legend items={lines.map((l) => ({ label: l.name, color: l.color, dash: l.dash !== 'solid' }))} />
         <Chart fill min={150} data={lines.map((l) => ({ x, y: l.y, type: 'scatter', mode: 'lines', name: l.name,
           line: { color: l.color, width: l.width, dash: l.dash }, hovertemplate: '%{y:$,.1f}M<extra>' + l.name + '</extra>' }))}
           layout={{ yaxis: { tickprefix: '$', ticksuffix: 'M', zeroline: true, zerolinecolor: INK.muted }, hovermode: 'x unified',
             shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: testAt, x1: x.at(-1), y0: 0, y1: 1, fillcolor: INK.faint, opacity: 0.18, line: { width: 0 } }],
             annotations: [{ xref: 'x', yref: 'paper', x: testAt, y: 1, text: 'held out', showarrow: false, xanchor: 'left', yanchor: 'top', font: { size: 10, color: INK.muted } }] }} />
+        </>)}
       </Card>
     ),
     board: (
       <Card key="board" {...views.card('board')} title="Every method, scored"
-        sub={tab === 'saved' ? 'Saved vs MTA · 2021–25, held-out 2026, total · swing = month-to-month spread of the cost per gallon (lower = steadier)' : 'Right direction = called whether locking in would pay off · fit = match to its own training data (high fit + low right = overfit)'}
+        sub={tab === 'saved' ? `Saved vs what MTA paid (MTA = $0) · swing = spread of the cost per gallon, lower = steadier${track === 'A' ? ` · unhedged ${signM(rows.find((r) => r.method === 'Unhedged')['saved total'])}` : ''}` : 'Right dir. = called whether locking in paid off · fit = match to its own training data (high fit, low right = overfit)'}
         right={<span onClick={(e) => e.stopPropagation()}><Chips value={tab} onChange={setTab} options={[{ value: 'saved', label: 'Savings' }, { value: 'acc', label: 'Accuracy' }]} /></span>}>
         <div className="scroll">
           <table className="t tight numnowrap">
@@ -87,9 +127,9 @@ function TrackPage({ track, data, section, total, next, onNext, model, setContex
               ? <tr><th>Method</th><th className="num">2021–25</th><th className="num">2026</th><th className="num">Total</th><th className="num">Swing</th><th className="num">{info.cover}</th></tr>
               : <tr><th>Method</th><th className="num">Right dir.</th><th className="num">Fit</th><th className="num">Worst month</th><th className="num">Avg $/gal</th></tr>}</thead>
             <tbody>{sorted.map((r) => (
-              <tr key={r.method} className={r.method === T.best[track] ? 'hl' : ''} style={{ cursor: 'pointer', fontWeight: pick === r.method ? 700 : undefined }}
-                title={r.note} onClick={() => setPick(pick === r.method ? null : r.method)}>
-                <td><span className="fdot" style={{ background: FAMILY[r.family].color }} />{r.method}</td>
+              <tr key={r.method} className={r.method === (fam === 'result' ? chosen : T.best[track]) ? 'hl' : ''} style={{ cursor: 'pointer', fontWeight: pick === r.method ? 700 : undefined }}
+                title={PLAIN[r.method] || r.note} onClick={() => setPick(pick === r.method && fam !== 'result' ? null : r.method)}>
+                <td><span className="fdot" style={{ background: FAMILY[r.family].color }} />{r.method.replace('cheapest on average', 'cheapest').replace(' (12 months)', '')}</td>
                 {tab === 'saved' ? (<>
                   <td className="num">{r.method === 'MTA as reported' ? '–' : signM(r['saved 2021-25'])}</td>
                   <td className="num" style={{ color: r['saved 2026'] < 0 ? 'var(--bad, #dc2626)' : undefined }}>{r.method === 'MTA as reported' ? '–' : signM(r['saved 2026'])}</td>
@@ -105,10 +145,6 @@ function TrackPage({ track, data, section, total, next, onNext, model, setContex
               </tr>
             ))}</tbody>
           </table>
-        </div>
-        <div style={{ marginTop: 6, fontSize: 11, color: "var(--text-muted, #6b7280)" }}>
-          {Object.entries(FAMILY).filter(([k]) => k !== 'reference').map(([k, f]) => <span key={k} style={{ marginRight: 10 }}><span className="fdot" style={{ background: f.color }} />{f.label}</span>)}
-          <span>· MTA itself = $0{track === 'A' ? ` · unhedged: ${signM(rows.find((r) => r.method === 'Unhedged')['saved total'])}` : ''}</span>
         </div>
       </Card>
     ),

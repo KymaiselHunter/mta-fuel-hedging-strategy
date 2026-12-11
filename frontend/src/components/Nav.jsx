@@ -6,8 +6,8 @@ const ERAS = [
   { label: 'DATA', at: 4 },
   { label: 'PAST · HINDSIGHT', at: 20.5 },
   { label: 'PRESENT', at: 37 },
-  { label: 'BACKTEST · VERDICT', at: 59 },
-  { label: 'ACT NOW', at: 88, verdict: true },
+  { label: 'PREDICTION', at: 59 },
+  { label: 'DECISION MAKING', at: 88, verdict: true },
 ]
 const TICKS = [9.5, 31.5, 42.5, 76]
 const MODES = [
@@ -34,7 +34,7 @@ export default function Nav({ active, onGo, latestReport, theme, onTheme }) {
     <header className="nav">
       <div className="brand">
         <span className="bullet yellow">FH</span>
-        <div><b>Fuel Hedging Lab</b><span>MTA diesel fuel hedging</span></div>
+        <div><b>Fuel Hedging Lab</b><span>Decision making &amp; prediction</span></div>
       </div>
       <nav className="track" aria-label="Story timeline">
         <div className="rail" />

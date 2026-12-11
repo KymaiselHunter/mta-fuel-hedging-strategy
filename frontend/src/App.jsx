@@ -9,14 +9,14 @@ import Optimization from './sections/Optimization'
 import Result from './sections/Result'
 import Market from './sections/Market'
 import Plan from './sections/Plan'
-import Scenarios from './sections/Scenarios'
 import { TrackA, TrackB } from './sections/Tracks'
 import Verdict from './sections/Verdict'
+import Models from './sections/Models'
 import ModelStrip from './components/ModelStrip'
 import { GuideSlot } from './components/ui'
 import { defaultModel, marginAt, signPct } from './riskModel'
 
-const VIEWS = { explore: Explore, optimization: Optimization, result: Result, market: Market, plan: Plan, scenarios: Scenarios, trackA: TrackA, trackB: TrackB, verdict: Verdict }
+const VIEWS = { explore: Explore, optimization: Optimization, result: Result, market: Market, plan: Plan, models: Models, trackA: TrackA, trackB: TrackB, verdict: Verdict }
 const THEME_KEY = 'fh-theme'
 const CHAT_KEY = 'fh-chat' // the conversation survives a reload of this tab (sessionStorage), not a new tab
 
@@ -50,7 +50,7 @@ export default function App() {
   const [guideSlot, setGuideSlot] = useState(null)
   const [context, setContext] = useState(null) // e.g. the month picked on 02, shown to the assistant
   const [theme, mode, setTheme] = useTheme()
-  // Risk-aware model settings, shared by Plan and Scenarios (and the Track B chart).
+  // Risk-aware model settings, shared by the Decision page (and the Track B chart).
   const [model, setModel] = useState(null)
 
   useEffect(() => {

@@ -96,7 +96,7 @@ button { font: inherit; cursor: pointer; }
 .track { position: relative; height: 70px; }
 .track .rail { position: absolute; top: 34px; left: 0; right: 0; height: 3px; background: var(--nav-rail); }
 .track .rail-done { position: absolute; top: 34px; left: 0; height: 3px; background: #fff; transition: width .3s; }
-.era { position: absolute; top: 4px; font-size: 10px; letter-spacing: .16em; color: #A7A9AC; font-weight: 600; transform: translateX(-50%); }
+.era { position: absolute; top: 4px; font-size: 10px; letter-spacing: .16em; color: #A7A9AC; font-weight: 600; transform: translateX(-50%); white-space: nowrap; }
 .era-tick { position: absolute; top: 18px; width: 1px; height: 34px; background: var(--nav-rail); }
 .era.verdict { color: var(--accent); }
 .station { position: absolute; top: 22px; transform: translateX(-50%); background: none; border: 0; color: #A7A9AC;

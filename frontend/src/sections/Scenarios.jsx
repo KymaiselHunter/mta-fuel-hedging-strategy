@@ -1,14 +1,12 @@
 import { useState } from 'react'
 import Chart from '../components/Chart'
-import FuturesPanel from '../components/FuturesPanel'
-import { Card, Chips, Kpi, Legend, SectionHead, Takeaway } from '../components/ui'
+import { Card, Chips, Legend } from '../components/ui'
 import { POLICY, SCENARIO, SERIES, INK } from '../theme'
 import { usd, pct, monthLabel } from '../format'
 import { DIALS, SCEN, SCEN_KEY, fmtM, planAt, totals } from '../riskModel'
-import { usePageViews } from '../components/Filters'
 
-// 06 · Scenarios. The plan from 05 (same settings) tested against each scenario from 04 on its own.
-export default function Scenarios({ data, section, total, next, onNext, model, strip, setContext, onRestart }) {
+// Budget-by-scenario card for the Decision page: the plan tested against each price scenario on its own.
+export function BudgetCard({ data, model, cardProps }) {
   const rm = data.risk_model
   const s = rm.settings
   const g = planAt(rm, model)
@@ -26,11 +24,8 @@ export default function Scenarios({ data, section, total, next, onNext, model, s
   const knownCov = (n) => totals(rm, rm.today.best_if_known[n].coverage).coverage
 
   const [show, setShow] = useState('chart')
-  const views = usePageViews({ setContext, page: 'scenarios', names: { budget: 'Required budget by scenario and plan', futures: 'What MTA pays in each scenario' } })
-  const focus = views.focus
-  const cards = {
-    budget: (
-        <Card key="budget" {...views.card('budget')} title={show === 'chart' ? `Budget needed for the next ${s.horizon_months} months, by scenario and plan` : 'Best plan if you knew the future'}
+  return (
+        <Card {...cardProps} title={show === 'chart' ? `Budget needed for the next ${s.horizon_months} months, by scenario and plan` : 'Best plan if you knew the future'}
           sub={show === 'chart' ? 'Budget needed = the bad-year bill (worst 1 in 20) if that scenario happens · dashed line = MTA’s adopted budget' : `Cheapest on average if that scenario were certain · same ${pct(s.min_new)}–${pct(s.max_coverage_effective)} bounds`}
           right={<span onClick={(e) => e.stopPropagation()}><Chips value={show} onChange={setShow} options={[{ value: 'chart', label: 'Budgets' }, { value: 'known', label: 'If you knew the future' }]} /></span>}>
           {show === 'chart' ? (<>
@@ -53,31 +48,5 @@ export default function Scenarios({ data, section, total, next, onNext, model, s
           </div>
           )}
         </Card>
-    ),
-    futures: <FuturesPanel key="scenarios" rm={rm} coverage={g.coverage} cardProps={views.card('futures')} />,
-  }
-
-  return (
-    <>
-      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook numbers</span>}
-        lede="The plan from Plan, tested against each price scenario: what a bad year would cost and what budget it needs."
-        right={<span className="pill">Next {s.horizon_months} months · {monthLabel(rm.months[0].month)} – {monthLabel(rm.months.at(-1).month)}</span>} />
-      {strip}
-      <div className="kpis">
-        {SCEN.map((n, i) => (
-          <Kpi key={n} label={`${n} · required budget`} value={fmtM(req[i], 0)} color={SCENARIO[SCEN_KEY[n]].color} highlight={i === 0}
-            foot={`plan · ${fmtM(b['No new hedges'].by_scenario[n].cvar, 0)} with no new hedges`} />
-        ))}
-        <Kpi label="MTA adopted budget" value={fmtM(rm.mta_budget, 0)} foot="budget price × expected gallons" />
-      </div>
-
-      {focus ? <div className="grid fill">{cards[focus]}</div> : (
-      <div className="grid fill" style={{ gridTemplateColumns: '1.55fr 1fr' }}>{cards.budget}{cards.futures}</div>
-      )}
-
-      <Takeaway next={next} onNext={next ? onNext : onRestart} label={next ? undefined : 'Back to the start ↺'}>
-        <b>Takeaway.</b> Without new hedges a bull year needs {fmtM(b['No new hedges'].by_scenario.Bull.cvar, 0)} and a flat-price year {fmtM(b['No new hedges'].by_scenario.Flat.cvar, 0)}, far above MTA’s {fmtM(rm.mta_budget, 0)}. The {pct(t.coverage)} plan keeps every scenario between {fmtM(Math.min(...req), 0)} and {fmtM(Math.max(...req), 0)}. {bull > 1e6 ? `Because it stops short of full cover, a bull year costs about ${fmtM(bull, 0)} more than if you had known it was coming.` : 'In a bull year it is as good as knowing the scenario.'}
-      </Takeaway>
-    </>
-  )
+    )
 }
