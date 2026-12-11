@@ -68,6 +68,11 @@ export const GUIDE = {
     data: `${d.risk_model.tracks.rows} monthly decisions since ${d.risk_model.tracks.first.slice(0, 4)}; five signals: diesel change over 3 and 12 months, volatility, price vs its 5-year average, and the gap between the hedge price and diesel.`,
     limits: ['About 170 examples is very little for machine learning, so the models overfit.', 'Before 2021 there is no MTA hedge price, so the futures gap is zero in every training month.'],
   }),
+  scoreboard: (d) => ({
+    what: 'One yardstick for optimization and prediction: every method makes MTA’s hedging decisions on the 2021–2026 validation months, which no model trained on, and is scored in dollars against what MTA actually paid. Track A lets each method choose 0–95% coverage; Track B keeps MTA’s 50% floor and lets it add 0 to +20%. The table puts forecast skill (price miss, right direction) next to decision skill (dollars saved).',
+    data: `${d.risk_model.tracks.months.length} validation months, MTA’s reported coverage, hedge prices and fuel volumes.`,
+    limits: ['Optimization makes no price forecast, so it has no price-miss score.', 'Six years of months: one big 2022 spike drives a lot of the totals.'],
+  }),
   toolkit: (d) => ({
     what: 'Each class technique, tuned and inspected like the course notebooks: coefficients for linear and logistic regression, error vs k for KNN, error vs depth for the decision tree, the neural network’s loss curve, and the smoothing weight and window. Right: which signals each model leans on (permutation importance).',
     data: `Train 2012–${d.risk_model.class_eval.train_end} (${d.risk_model.class_eval.train_n} months) · validation 2021–2026 (${d.risk_model.class_eval.val_n} months). Errors in $/gal.`,

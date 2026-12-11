@@ -12,13 +12,12 @@ import Plan from './sections/Plan'
 import { TrackA, TrackB } from './sections/Tracks'
 import Verdict from './sections/Verdict'
 import Models from './sections/Models'
-import Toolkit from './sections/Toolkit'
-import Classify from './sections/Classify'
+import Scoreboard from './sections/Scoreboard'
 import ModelStrip from './components/ModelStrip'
 import { GuideSlot } from './components/ui'
 import { defaultModel, marginAt, signPct } from './riskModel'
 
-const VIEWS = { explore: Explore, optimization: Optimization, result: Result, market: Market, plan: Plan, models: Models, toolkit: Toolkit, classify: Classify, trackA: TrackA, trackB: TrackB, verdict: Verdict }
+const VIEWS = { explore: Explore, optimization: Optimization, result: Result, market: Market, plan: Plan, models: Models, scoreboard: Scoreboard, trackA: TrackA, trackB: TrackB, verdict: Verdict }
 const THEME_KEY = 'fh-theme'
 const CHAT_KEY = 'fh-chat' // the conversation survives a reload of this tab (sessionStorage), not a new tab
 
