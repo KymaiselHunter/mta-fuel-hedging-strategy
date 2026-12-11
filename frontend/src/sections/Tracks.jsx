@@ -20,6 +20,19 @@ const FAMILY = {
   'machine learning': { label: 'Machine learning', color: '#d97706' },
   ceiling: { label: 'Hindsight', color: '#059669' },
 }
+// Reference rows say what they are: MTA's real result is the $0 baseline; perfect foresight knows the future (a ceiling, not a strategy).
+// Downside vs MTA from a method's monthly savings (MTA = 0 every month).
+export function riskOf(months, saved) {
+  if (!saved) return null
+  const yr = {}
+  saved.forEach((v, i) => { const y = months[i].slice(0, 4); yr[y] = (yr[y] || 0) + v })
+  const worstY = Object.entries(yr).reduce((a, e) => (e[1] < a[1] ? e : a))
+  const tot = saved.reduce((a, v) => a + v, 0)
+  return { worstMonth: Math.min(...saved), worstYear: worstY[1], worstYearLabel: worstY[0], lost: saved.filter((v) => v < -5e3).length, n: saved.length,
+    verdict: tot < -5e4 ? 'Worse overall' : worstY[1] < -5e4 ? `Lost in ’${worstY[0].slice(2)}` : 'No losing year' }
+}
+export const VERDICT_COLOR = (v) => (v.startsWith('Worse') ? 'var(--bad, #dc2626)' : v.startsWith('Lost') ? '#d97706' : '#059669')
+export const refName = (m) => ({ 'MTA as reported': 'MTA actual ($0)', Unhedged: 'Unhedged', 'Perfect foresight': 'Perfect foresight (ceiling)' }[m] || m.replace('cheapest on average', 'cheapest').replace(' (12 months)', ''))
 const PALETTE = ['#2563eb', '#db2777', '#d97706', '#0891b2', '#7c3aed', '#16a34a']
 const SHOW = [{ value: 'result', label: 'Picked' }, { value: 'optimization', label: 'Optimization' }, { value: 'smoothing', label: 'Smoothing' }, { value: 'machine learning', label: 'ML' }]
 // Plain-language description of every method (shown on hover and under the chart).
@@ -48,6 +61,7 @@ function TrackPage({ track, data, section, total, next, onNext, model, setContex
   const series = T.series[track]
   const [fam, setFam] = useState('result')
   const [tab, setTab] = useState('saved')
+  const risk = Object.fromEntries(rows.map((r) => [r.method, riskOf(T.months, T.series[track][r.method]?.saved)]))
   const [pick, setPick] = useState(null)
   const x = T.months.map(toDate)
   const testAt = toDate(T.test_from)
@@ -100,7 +114,9 @@ function TrackPage({ track, data, section, total, next, onNext, model, setContex
   const views = usePageViews({ setContext, page: info.page, names: { replay: 'Running savings against MTA', board: 'Every method, scored' } })
   const focus = views.focus
   const order = ['reference', 'optimization', 'smoothing', 'machine learning', 'ceiling']
-  const sorted = [...rows].filter((r) => !['MTA as reported', 'Unhedged'].includes(r.method)).sort((a, b) => order.indexOf(a.family) - order.indexOf(b.family) || b['saved total'] - a['saved total'])
+  const key = (r) => (tab === 'risk' ? (risk[r.method] ? risk[r.method].worstYear : -1e12) : r['saved total'])
+  const sorted = [...rows].sort((a, b) => key(b) - key(a))
+  const rank = (r) => (['reference', 'ceiling'].includes(r.family) ? '' : contenders.filter((c) => key(c) > key(r)).length + 1)
   const cards = {
     replay: (
       <Card key="replay" {...views.card('replay')} title={fam === 'result' ? `Results: ${chosen}` : 'Running savings against what MTA actually paid'}
@@ -119,21 +135,29 @@ function TrackPage({ track, data, section, total, next, onNext, model, setContex
     ),
     board: (
       <Card key="board" {...views.card('board')} title="Every method, scored"
-        sub={tab === 'saved' ? `Saved vs what MTA paid (MTA = $0) · swing = spread of the cost per gallon, lower = steadier${track === 'A' ? ` · unhedged ${signM(rows.find((r) => r.method === 'Unhedged')['saved total'])}` : ''}` : 'Right dir. = called whether locking in paid off · fit = match to its own training data (high fit, low right = overfit)'}
-        right={<span onClick={(e) => e.stopPropagation()}><Chips value={tab} onChange={setTab} options={[{ value: 'saved', label: 'Savings' }, { value: 'acc', label: 'Accuracy' }]} /></span>}>
+        sub={tab === 'saved' ? 'Ranked by total saved vs what MTA actually paid (MTA = $0) · every method decides without knowing the future, except perfect foresight (a ceiling)' : tab === 'risk' ? 'Downside vs MTA, safest first (ranked by worst calendar year) · worst month, months behind MTA · 2026 = Jan–Oct' : 'Right dir. = called whether locking in paid off · fit = match to its own training data (high fit, low right = overfit)'}
+        right={<span onClick={(e) => e.stopPropagation()}><Chips value={tab} onChange={setTab} options={[{ value: 'saved', label: 'Savings' }, { value: 'risk', label: 'Risk' }, { value: 'acc', label: 'Accuracy' }]} /></span>}>
         <div className="scroll">
           <table className="t tight numnowrap">
-            <thead>{tab === 'saved'
-              ? <tr><th>Method</th><th className="num">2021–25</th><th className="num">2026</th><th className="num">Total</th><th className="num">Swing</th><th className="num">{info.cover}</th></tr>
-              : <tr><th>Method</th><th className="num">Right dir.</th><th className="num">Fit</th><th className="num">Worst month</th><th className="num">Avg $/gal</th></tr>}</thead>
+            <thead>{tab === 'risk'
+              ? <tr><th className="num">#</th><th>Method</th><th className="num">Worst month</th><th className="num">Worst year</th><th className="num">Behind</th><th>Verdict</th></tr>
+              : tab === 'saved'
+              ? <tr><th className="num">#</th><th>Method</th><th className="num">2021–25</th><th className="num">2026</th><th className="num">Total</th><th className="num">Swing</th><th className="num">{info.cover}</th></tr>
+              : <tr><th className="num">#</th><th>Method</th><th className="num">Right dir.</th><th className="num">Fit</th><th className="num">Worst month</th><th className="num">Avg $/gal</th></tr>}</thead>
             <tbody>{sorted.map((r) => (
               <tr key={r.method} className={r.method === (fam === 'result' ? chosen : T.best[track]) ? 'hl' : ''} style={{ cursor: 'pointer', fontWeight: pick === r.method ? 700 : undefined }}
                 title={PLAIN[r.method] || r.note} onClick={() => setPick(pick === r.method && fam !== 'result' ? null : r.method)}>
-                <td><span className="fdot" style={{ background: FAMILY[r.family].color }} />{r.method.replace('cheapest on average', 'cheapest').replace(' (12 months)', '')}</td>
-                {tab === 'saved' ? (<>
-                  <td className="num">{r.method === 'MTA as reported' ? '–' : signM(r['saved 2021-25'])}</td>
-                  <td className="num" style={{ color: r['saved 2026'] < 0 ? 'var(--bad, #dc2626)' : undefined }}>{r.method === 'MTA as reported' ? '–' : signM(r['saved 2026'])}</td>
-                  <td className="num" style={{ fontWeight: 700 }}>{r.method === 'MTA as reported' ? '–' : signM(r['saved total'])}</td>
+                <td className="num" style={{ color: INK.muted }}>{rank(r)}</td>
+                <td style={{ whiteSpace: 'nowrap', fontStyle: r.family === 'ceiling' ? 'italic' : undefined, fontWeight: r.method === 'MTA as reported' ? 700 : undefined }}><span className="fdot" style={{ background: FAMILY[r.family].color }} />{refName(r.method)}</td>
+                {tab === 'risk' ? (() => { const k = risk[r.method]; return k ? (<>
+                  <td className="num" style={{ color: k.worstMonth < -5e4 ? 'var(--bad, #dc2626)' : undefined }}>{signM(k.worstMonth)}</td>
+                  <td className="num" style={{ fontWeight: 700, color: k.worstYear < -5e4 ? 'var(--bad, #dc2626)' : undefined }}>{signM(k.worstYear)} <span style={{ color: INK.muted, fontWeight: 400 }}>{k.worstYearLabel.slice(2)}</span></td>
+                  <td className="num">{k.lost} / {k.n}</td>
+                  <td style={{ color: r.method === 'MTA as reported' ? INK.muted : VERDICT_COLOR(k.verdict), whiteSpace: 'nowrap' }}>{r.method === 'MTA as reported' ? 'baseline' : k.verdict}</td>
+                </>) : <><td className="num">–</td><td className="num" style={{ color: 'var(--bad, #dc2626)' }}>{signM(r['saved total'])}</td><td className="num">–</td><td style={{ color: 'var(--bad, #dc2626)' }}>Worse overall</td></> })() : tab === 'saved' ? (<>
+                  <td className="num">{signM(r['saved 2021-25'])}</td>
+                  <td className="num" style={{ color: r['saved 2026'] < 0 ? 'var(--bad, #dc2626)' : undefined }}>{signM(r['saved 2026'])}</td>
+                  <td className="num" style={{ fontWeight: 700 }}>{signM(r['saved total'])}</td>
                   <td className="num">{usd(r['swing $/gal'], 3)}</td>
                   <td className="num">{pct(r['avg coverage'])}</td>
                 </>) : (<>
