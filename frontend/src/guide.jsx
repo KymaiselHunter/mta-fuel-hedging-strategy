@@ -1,4 +1,6 @@
 import { usd, pct, monthLabel, monthLong } from './format'
+import { roadAnswers } from './road'
+import { SECTIONS } from './sections'
 
 // "About this dashboard": the fixed explanation the assistant posts the first time each page is opened
 // (and again from "Summarize this dashboard"). Not AI: plain text built from this notebook run's payload.
@@ -45,7 +47,8 @@ export const GUIDE = {
     ],
   }),
   overview: (d) => ({
-    what: 'The question this dashboard answers, and the road to the answer: what happened (Data), the best possible in hindsight (Optimization, Result), where MTA stands today (Market today), whether models can predict the price (Forecasts), which method saves the most against MTA (Scoreboard), and what to lock in next (Decision). Click any stop to go there.',
+    what: 'The cover page: what hedging is, how to read the savings numbers, the nine pages and the four original datasets (click one to see it as a spreadsheet).',
+    pages: Object.entries(roadAnswers(d)).filter(([k]) => k !== 'overview').map(([k, a]) => { const x = SECTIONS.find((y) => y.id === k); return [`${x.num} ${x.name}`, a] }),
     data: `MTA’s monthly fuel hedge reports (Dec 2020 – ${monthLong(d.meta.latest_report)}), NY Harbor diesel prices from FRED (2006–2026), and the notebook’s models.`,
     limits: ['Every dollar figure is against what MTA actually paid, on NY Harbor prices before delivery charges.'],
   }),
@@ -139,6 +142,8 @@ export function GuideBody({ page, data, slotRef }) {
   return (
     <>
       <p>{g.what}</p>
+      {g.pages && <><div className="g-h">What each page answers</div>
+        <ul className="g-pages">{g.pages.map(([n, t]) => <li key={n}><b>{n}.</b> {t}</li>)}</ul></>}
       <div className="g-h">The data</div>
       <p>{g.data}</p>
       {g.table}

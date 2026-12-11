@@ -1,77 +1,119 @@
+import { useEffect, useState } from 'react'
 import { Card, Kpi, SectionHead, Takeaway } from '../components/ui'
-import { INK, SERIES } from '../theme'
-import { usd, pct, mgal } from '../format'
-import { fmtM } from '../riskModel'
+import { SERIES } from '../theme'
+import { usd, mgal } from '../format'
 import { SECTIONS } from '../sections'
+import { roadFacts } from '../road'
 
-// Overview: the question, why it matters, and the road through the dashboard, each stop with its one-line answer.
-const signM = (v) => `${v >= 0 ? '+' : '−'}${fmtM(Math.abs(v))}`
+// Overview: the cover page. What hedging is and how to read the numbers, every page by its station number,
+// and the original datasets (click one for a spreadsheet view of its first rows).
+const SHORT = {
+  overview: 'This page', explore: 'What MTA hedged and what diesel cost', optimization: 'The best possible, with hindsight',
+  result: 'MTA vs no hedge, 50% and perfect foresight', market: 'Holdings, hedge prices and 4 scenarios',
+  models: 'Can models predict the price?', riskopt: 'Deciding without a forecast', scoreboard: 'Every method vs MTA, in dollars',
+  plan: 'Pick a method, see it month by month',
+}
+const COLS = (n) => Array.from({ length: n }, (_, i) => (i < 26 ? '' : String.fromCharCode(64 + Math.floor(i / 26))) + String.fromCharCode(65 + (i % 26)))
+
+function Sheet({ ds, onClose }) {
+  useEffect(() => {
+    const k = (e) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [onClose])
+  const letters = COLS(ds.columns.length)
+  return (
+    <div className="sheet-modal" onClick={onClose} role="dialog" aria-label={ds.name}>
+      <div className="sheet-win" onClick={(e) => e.stopPropagation()}>
+        <div className="sheet-top">
+          <div><b>{ds.name}</b> <span className="fine">· {ds.file}</span>
+            <div className="fine">{ds.who} · {ds.rows.toLocaleString()} rows × {ds.cols} columns · {ds.note || `first ${ds.sample.length} rows shown`}</div></div>
+          <button className="chip" onClick={onClose} aria-label="Close">Close ✕</button>
+        </div>
+        <div className="xl-wrap">
+          <table className="xl">
+            <thead>
+              <tr><th className="xl-corner" />{letters.map((l) => <th key={l} className="xl-col">{l}</th>)}</tr>
+              <tr><th className="xl-row">1</th>{ds.columns.map((c) => <th key={c} className="xl-head">{c}</th>)}</tr>
+            </thead>
+            <tbody>{ds.sample.map((r, i) => (
+              <tr key={i}><th className="xl-row">{i + 2}</th>{r.map((v, j) => <td key={j} className={typeof v === 'number' ? 'num' : ''}>{typeof v === 'number' ? (Number.isInteger(v) && Math.abs(v) < 10000 ? v : v.toLocaleString(undefined, { maximumFractionDigits: 6 })) : v}</td>)}</tr>
+            ))}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function Overview({ data, section, total, next, onNext, onGo }) {
   const rm = data.risk_model
-  const T = rm.tracks
-  const P = Object.fromEntries(T.perf.table.map((r) => [r.model, r]))
-  const row = (tr, m) => T.table.find((r) => r.track === tr && r.method === m)
-  const real = (tr) => T.table.filter((r) => r.track === tr && !['reference', 'ceiling'].includes(r.family))
-  const best = (tr) => real(tr).reduce((a, r) => (r['saved total'] > a['saved total'] ? r : a))
+  const { bestB, ceilB, signM } = roadFacts(data)
   const gallons = rm.months.reduce((a, m) => a + m.expected, 0)
-  const base = P['Hedge price is right (baseline)']['val rmse']
-  const bestModel = T.perf.table.filter((r) => r['val rmse'] != null && !r.model.startsWith('Hedge')).reduce((a, r) => (r['val rmse'] < a['val rmse'] ? r : a))
-  const bB = best('B'), ceilB = row('B', 'Perfect foresight')
-  const at = (id) => SECTIONS.findIndex((s) => s.id === id)
-
-  const steps = [
-    { id: 'explore', q: 'What happened?', a: `MTA hedged about half its diesel from 2021 to 2026. Hedging saved money in the big 2022 and 2026 spikes and cost a little in calm months.` },
-    { id: 'optimization', q: 'What was the best possible?', a: 'An optimizer that knows the real prices picks the cheapest hedge. It is a ceiling, not a strategy: nobody knows the future.', also: 'result' },
-    { id: 'market', q: 'Where do we stand today?', a: `Diesel is ${usd(rm.settings.spot)}/gal. Four price scenarios (Hedge price, Bear, Bull, Flat) show what the next 12 months could cost.` },
-    { id: 'models', q: 'Can models predict the price?', a: `No. Trusting the market’s hedge price misses by ${usd(base)}/gal; the best model (${bestModel.model.toLowerCase()}) misses by ${usd(bestModel['val rmse'])}.` },
-    { id: 'riskopt', q: 'Can we decide without a forecast?', a: 'Yes: a risk-aware optimizer plans for 2,000 possible price paths and trades the average bill against a bad year.' },
-    { id: 'scoreboard', q: 'Which method saves the most?', a: `Optimization with the market’s prices: ${bB.method.toLowerCase()} saved ${signM(bB['saved total'])} vs MTA with a 50% floor, on months no model trained on.` },
-    { id: 'plan', q: 'So what should MTA do next year?', a: 'Pick any method and see, month by month, how much it locked in compared with MTA and when that helped or cost money.' },
-  ]
-  const words = [
-    ['Hedge', 'locking in today the price of fuel MTA will burn later.'],
-    ['Hedge price', 'the locked-in price (a swap, which works like a futures contract): the market’s own price for future diesel.'],
-    ['Coverage', 'the share of a month’s fuel that is locked in. MTA aims for about 50%.'],
-    ['Saved vs MTA', 'what a method’s bill would have been, minus what MTA actually paid. MTA itself = $0.'],
-    ['Train / validation', 'models learn from 2012–2020 and are judged on 2021–2026, months they never saw.'],
-    ['Perfect foresight', 'knows the future. Shown only as the ceiling of what was possible.'],
-  ]
+  const [open, setOpen] = useState(null)
+  const sets = data.datasets || []
+  const eras = []
+  SECTIONS.forEach((s, i) => {
+    if (eras.at(-1)?.era !== s.era) eras.push({ era: s.era, items: [] })
+    eras.at(-1).items.push({ ...s, i })
+  })
 
   return (
     <>
-      <SectionHead section={section} total={total} lede="MTA buys diesel for buses every month. Should it lock in more of the price ahead of time, less, or keep doing what it does? Seven stops answer that, in order."
+      <SectionHead section={section} total={total}
+        lede="MTA buys diesel for its buses every month. Should it lock in more of the price ahead of time, less, or keep doing what it does? Nine pages answer that, from MTA’s own hedge reports and market prices."
         right={<span className="pill">NYIT BUSA 630 · Decision making &amp; prediction</span>} />
       <div className="kpis">
         <Kpi label="Diesel, next 12 months" value={`${mgal(gallons, 0)} gal`} foot="what MTA expects to burn" color={SERIES.spot} highlight />
         <Kpi label="MTA’s policy" value="≈ 50%" foot="of each month’s fuel locked in" />
         <Kpi label="Spot diesel today" value={`${usd(rm.settings.spot)}/gal`} foot="NY Harbor, the price MTA is exposed to" />
-        <Kpi label="Best real method vs MTA" value={signM(bB['saved total'])} foot={`${bB.method} · 50% floor · 2021–26`} color="#7c3aed" />
+        <Kpi label="Best real method vs MTA" value={signM(bestB['saved total'])} foot={`${bestB.method} · 50% floor · 2021–26`} color="#7c3aed" />
         <Kpi label="Perfect foresight (ceiling)" value={signM(ceilB['saved total'])} foot="knows the future · can’t be reached" color="#059669" />
       </div>
-      <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.5fr) minmax(0,1fr)' }}>
-        <Card title="The road through this dashboard" sub="Click a stop to go there · each line is that page’s answer">
-          <ol className="road">
-            {steps.map((s, i) => {
-              const sec = SECTIONS[at(s.id)]
-              return (
-                <li key={s.id} onClick={() => onGo(at(s.id))} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && onGo(at(s.id))}>
-                  <span className="road-n">{i + 1}</span>
-                  <div><div className="road-q"><b>{s.q}</b> <span className="road-era">{sec.era} · {sec.name}{s.also ? ` + ${SECTIONS[at(s.also)].name}` : ''}</span></div>
-                    <div className="road-a">{s.a}</div></div>
-                </li>
-              )
-            })}
-          </ol>
+      <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.25fr) minmax(0,0.9fr) minmax(0,1fr)' }}>
+        <Card title="Before you start" sub="Four ideas used on every page">
+          <div className="intro">
+            <section><h4>What is hedging?</h4>
+              <p>Locking in today the price of fuel MTA will burn later, with a swap that works like a futures contract. If diesel then rises, the locked price saves money; if it falls, MTA pays more than it would have. MTA locks in about <b>half</b> of each month’s fuel, a few percent at a time, up to two years ahead.</p></section>
+            <section><h4>Why compare against MTA?</h4>
+              <p>The useful question is whether a method would have done better than what MTA really did. Every “saved” number is what MTA actually paid minus that method’s bill, so MTA itself is <b>$0</b>.</p></section>
+            <section><h4>What is perfect foresight?</h4>
+              <p>A method that already knows next month’s price. Nobody can do that, so it is only the <b>ceiling</b>: the most any method could have saved.</p></section>
+            <section><h4>Train and validation</h4>
+              <p>Forecasting models learn from 2012–2020 and are judged on MTA’s 2021–2026 months, which they never saw. Methods were also compared on those months, so treat the winners’ savings as optimistic.</p></section>
+          </div>
         </Card>
-        <Card title="Words you will see" sub="The same terms are used on every page">
-          <dl className="gloss">
-            {words.map(([w, d]) => <div key={w}><dt>{w}</dt><dd>{d}</dd></div>)}
-          </dl>
+        <Card title="The nine pages" sub="Same numbers as the timeline above · click to go there">
+          <div className="pages">
+            {eras.map((g) => (
+              <div key={g.era} className="pages-era">
+                <div className="pages-era-name">{g.era}</div>
+                {g.items.map((s) => (
+                  <button key={s.id} className={`pages-row${s.id === section.id ? ' here' : ''}`} onClick={() => onGo(s.i)}>
+                    <span className="pages-n">{s.num}</span><span className="pages-t"><b>{s.name}</b><span>{SHORT[s.id]}</span></span>
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        </Card>
+        <Card title="Datasets in this project" sub="The original files, never edited · click one to see it as a spreadsheet">
+          <div className="dsets">
+            {sets.map((d) => (
+              <button key={d.id} className="dset" onClick={() => setOpen(d)}>
+                <span className="dset-name"><b>{d.name}</b><span className="dset-size">{d.rows.toLocaleString()} rows × {d.cols} cols</span></span>
+                <span className="dset-who">{d.who}</span>
+                <span className="dset-what">{d.what}</span>
+                <span className="dset-used">Used for: {d.used}</span>
+              </button>
+            ))}
+            {!sets.length && <div className="note">Rerun the notebook to load the dataset previews.</div>}
+          </div>
         </Card>
       </div>
+      {open && <Sheet ds={open} onClose={() => setOpen(null)} />}
       <Takeaway next={next} onNext={onNext}>
-        <b>The short answer.</b> No model forecasts diesel better than the market’s own hedge price, so better guessing is not the way to save. Using the market’s prices to decide how much extra to lock in is: with MTA’s 50% kept as a floor, it beat MTA by {signM(bB['saved total'])} on 2021–2026, out of a possible {signM(ceilB['saved total'])}.
+        <b>The short answer.</b> No model forecasts diesel better than the market’s own hedge price, so better guessing is not the way to save. Using the market’s prices to decide how much extra to lock in is: with MTA’s 50% kept as a floor, it beat MTA by {signM(bestB['saved total'])} on 2021–2026, out of a possible {signM(ceilB['saved total'])}.
       </Takeaway>
     </>
   )

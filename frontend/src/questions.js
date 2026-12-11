@@ -1,4 +1,6 @@
 import { usd, pct, mgal, monthLong } from './format'
+import { roadAnswers, roadFacts } from './road'
+import { SECTIONS } from './sections'
 import { SCEN, totals, stops, fmtM, signPct, pickMargin } from './riskModel'
 
 // Suggested questions, with prepared answers built from this notebook run's payload.
@@ -31,7 +33,7 @@ export const PAGE = {
   explore: ['What does “coverage” mean?', 'When did hedging save the most?', 'How does MTA buy its hedges?'],
   optimization: ['What are the spot price and hedge price?', 'Why is every answer 0% or 100%?', 'Walk me through the cost formula'],
   result: ['Why is perfect foresight always 0% or 100%?', 'Could MTA have actually saved that much?', 'How does constant 50% compare with MTA?'],
-  overview: ['What is hedging?', 'Why compare against MTA?', 'What is perfect foresight?'],
+  overview: ['What does each page answer?', 'What is the short answer?', 'Where does the data come from?'],
   market: ['What is a new hedge price?', 'How were bear and bull built?', 'Why is so much still open?'],
   riskopt: ['What does the risk dial do?', 'What is the futures tilt?', 'Why does safer save more here?'],
   plan: ['What do the bars mean?', 'Why can’t forecasts plan ahead?', 'Why does optimization win?'],
@@ -149,6 +151,10 @@ export const PREPARED = {
   'Why are later months less hedged?': (d) => { const ps = d.exposure.positions, a = ps[0], b = ps.at(-1); return `MTA buys each month in small layers over about a year, so near months are close to the ~50% target and far months are only partly covered: ${monthLong(a.month)} is ${pct(a.coverage)} hedged, ${monthLong(b.month)} ${pct(b.coverage)}.` },
   'What price has MTA locked in?': (d) => { const k = d.exposure.kpis; return `Across its ${k.open_positions} open delivery months MTA holds ${mgal(k.hedged_gallons)} gallons hedged at a weighted ${usd(k.weighted_hedge_price)}/gal, well below today’s spot of ${usd(d.risk_model.settings.spot)}/gal.` },
   'What is a new hedge price?': () => 'What MTA would pay today to lock in a gallon for a future month: the cost of the insurance. It is backed out from MTA’s own recent purchases; months closer than about 10 months are filled in between today’s spot and those prices, which is an assumption. It is also the “Scenarios curve” scenario.',
+  'What does each page answer?': (d) => Object.entries(roadAnswers(d)).filter(([k]) => k !== 'overview')
+    .map(([k, a]) => { const s = SECTIONS.find((x) => x.id === k); return `${s.num} ${s.name}: ${a}` }).join('\n\n'),
+  'What is the short answer?': (d) => { const { bestB, ceilB, signM } = roadFacts(d); return `No model forecasts diesel better than the market’s own hedge price, so better guessing is not the way to save. Using the market’s prices to decide how much extra to lock in is: keeping MTA’s 50% as a floor, ${bestB.method.toLowerCase()} beat MTA by ${signM(bestB['saved total'])} on 2021–2026, out of a possible ${signM(ceilB['saved total'])} with perfect foresight. The risk-aware optimizer (safest setting) came close without any forecast.` },
+  'Where does the data come from?': (d) => (d.datasets || []).map((x) => `${x.name} (${x.who}): ${x.rows.toLocaleString()} rows. ${x.what}`).join('\n\n') || 'MTA’s hedge reports, MTA’s financial plan and FRED diesel prices.',
   'What is hedging?': () => 'Locking in today the price MTA will pay for fuel it burns later. If diesel then rises, the locked price saves money; if it falls, MTA pays more than it would have. MTA locks in about half of each month’s fuel.',
   'Why compare against MTA?': () => 'Because the useful question is whether a method would have done better than what MTA really did. Every saving on the Scoreboard is that method’s bill minus MTA’s actual bill, so MTA itself sits at $0.',
   'What is perfect foresight?': () => 'A method that already knows whether diesel will end above or below the hedge price, and locks in exactly when that pays. Nobody can do that, so it is shown only as the ceiling: the most any method could have saved under the same rules.',
