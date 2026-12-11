@@ -27,7 +27,7 @@ export function roadAnswers(d) {
     market: `Diesel is ${usd(rm.settings.spot)}/gal. Four price scenarios (Hedge price, Bear, Bull, Flat) show what the next 12 months could cost.`,
     models: `No model predicts the price better than the market: trusting the hedge price misses by ${usd(base)}/gal, the best model (${bestModel.model.toLowerCase()}) by ${usd(bestModel['val rmse'])}.`,
     riskopt: 'How the risk model is built: Bear and Bull from what diesel did after past high prices, 2,000 possible futures around them, and a dial that trades the average bill against a bad year.',
-    impact: 'What the winner means for MTA: how much to lock in next year, the budget a price spike would need, and MTA’s 2021–26 fuel bill with and without it.',
+    impact: 'What any method means for MTA: what to lock in for every month MTA has hedges for, the budget a price spike would need, and MTA’s 2021–26 fuel bill with it.',
     scoreboard: `Every method against MTA on 2021–26, and how much each locked in: ${bestB.method.toLowerCase()} saved the most with MTA’s 50% floor, ${signM(bestB['saved total'])}.`,
     plan: 'One method in depth: how much it locked in each month compared with MTA, what each gallon cost, and when it helped or cost money.',
   }

@@ -14,6 +14,14 @@ const SHORT = {
   plan: 'One method vs MTA, month by month',
   impact: 'What it means for MTA’s budget',
 }
+// Why each file is in the project and which pages use it (short; the notebook's longer note is in the spreadsheet view).
+const WHY = {
+  hedges: 'MTA’s real hedges and locked-in prices, Mar 2025 on · Data, Result, Market today, Scoreboard',
+  older: 'The same hedges back to Dec 2020, so 2021–26 can be scored · Data, Result, Scoreboard',
+  prices: 'The price MTA pays on fuel it did not hedge, and what every forecast is scored against · all pages',
+  futures: 'The hedge price for 2012–2020, so the forecast models can be trained before MTA’s reports start · Forecasts',
+  operations: 'MTA’s adopted fuel budget, to compare against what a bad year would need · Impact',
+}
 const COLS = (n) => Array.from({ length: n }, (_, i) => (i < 26 ? '' : String.fromCharCode(64 + Math.floor(i / 26))) + String.fromCharCode(65 + (i % 26)))
 
 function Sheet({ ds, onClose }) {
@@ -64,18 +72,40 @@ export default function Overview({ data, section, total, next, onNext, onGo }) {
       <SectionHead section={section} total={total}
         lede="MTA buys diesel for its buses every month. Should it lock in more of the price ahead of time, less, or keep doing what it does? Ten pages answer that, from MTA’s own hedge reports and market prices."
         right={<span className="pill">NYIT BUSA 630 · Decision making &amp; prediction</span>} />
-      <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.25fr) minmax(0,0.9fr) minmax(0,1fr)' }}>
+      <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,0.72fr) minmax(0,0.85fr)' }}>
         <Card title="What this dashboard is for" sub="Start here">
           <div className="intro">
             <section><h4>The question</h4>
               <p>MTA runs thousands of diesel buses. To keep its fuel budget steady it <b>hedges</b>: months ahead, it locks in the price of part of the fuel it will burn, about <b>half</b> of each month. If diesel then rises, the locked price saves money; if it falls, MTA pays more than it had to. Would a different rule have saved MTA money, and how much should it lock in next?</p></section>
             <section><h4>How the pages answer it</h4>
-              <p><b>Past:</b> what MTA did, and the best it could have done with hindsight. <b>Today:</b> what MTA already holds and what diesel could cost next year. <b>Prediction:</b> can models forecast the price, and can we decide without a forecast? <b>Decision making:</b> every method side by side, then one method in depth.</p></section>
+              <p><b>Past:</b> what MTA did, and the best it could have done with hindsight. <b>Today:</b> what MTA already holds and what diesel could cost next year. <b>Prediction:</b> can models forecast the price, and can we decide without a forecast? <b>Decision making:</b> one method in depth, every method side by side, then what the pick means for MTA’s budget.</p></section>
             <section><h4>How to read the numbers</h4>
               <p>Every “saved” figure is what MTA actually paid minus what a method would have paid, on MTA’s 2021–2026 months, so MTA itself is <b>$0</b>. <b>Perfect foresight</b> knows the future and is shown only as the ceiling. Models learned from 2012–2020; methods were also compared on 2021–26, so treat the winners’ savings as optimistic.</p></section>
           </div>
         </Card>
-        <Card title="The ten pages" sub="Same numbers as the timeline above · click to go there">
+        <Card title="Datasets in this project" sub="The original files, never edited · why each is used · click one to see it as a spreadsheet">
+          <div className="dsets">
+            {sets.map((d) => (
+              <button key={d.id} className="dset" onClick={() => setOpen(d)}>
+                <span className="dset-name"><b>{d.name}</b><span className="dset-size">{d.rows.toLocaleString()} rows × {d.cols} cols</span></span>
+                <span className="dset-who">{d.who}</span>
+                <span className="dset-what">{d.what}</span>
+                <span className="dset-used"><b>Why:</b> {WHY[d.id] || d.used}</span>
+              </button>
+            ))}
+            {!sets.length && <div className="note">Rerun the notebook to load the dataset previews.</div>}
+          </div>
+        </Card>
+        <Card title="In short" sub="The headline numbers">
+          <div className="ov-kpis">
+            <Kpi label="Diesel, next 12 months" value={`${mgal(gallons, 0)} gal`} foot="what MTA expects to burn" color={SERIES.spot} highlight />
+            <Kpi label="MTA’s policy" value="≈ 50%" foot="of each month’s fuel locked in" />
+            <Kpi label="Spot diesel today" value={`${usd(rm.settings.spot)}/gal`} foot="NY Harbor, the price MTA is exposed to" />
+            <Kpi label="Best real method vs MTA" value={signM(bestB['saved total'])} foot={`${bestB.method} · 50% floor · 2021–26`} color="#7c3aed" />
+            <Kpi label="Perfect foresight" value={signM(ceilB['saved total'])} foot="knows the future · can’t be reached" color="#059669" />
+          </div>
+        </Card>
+        <Card title="The ten pages" sub="Table of contents · same numbers as the timeline · click to go">
           <div className="pages">
             {eras.map((g) => (
               <div key={g.era} className="pages-era">
@@ -89,26 +119,6 @@ export default function Overview({ data, section, total, next, onNext, onGo }) {
             ))}
           </div>
         </Card>
-        <Card title="Datasets in this project" sub="The original files, never edited · click one to see it as a spreadsheet">
-          <div className="dsets">
-            {sets.map((d) => (
-              <button key={d.id} className="dset" onClick={() => setOpen(d)}>
-                <span className="dset-name"><b>{d.name}</b><span className="dset-size">{d.rows.toLocaleString()} rows × {d.cols} cols</span></span>
-                <span className="dset-who">{d.who}</span>
-                <span className="dset-what">{d.what}</span>
-                <span className="dset-used">Used for: {d.used}</span>
-              </button>
-            ))}
-            {!sets.length && <div className="note">Rerun the notebook to load the dataset previews.</div>}
-          </div>
-        </Card>
-      </div>
-      <div className="kpis">
-        <Kpi label="Diesel, next 12 months" value={`${mgal(gallons, 0)} gal`} foot="what MTA expects to burn" color={SERIES.spot} highlight />
-        <Kpi label="MTA’s policy" value="≈ 50%" foot="of each month’s fuel locked in" />
-        <Kpi label="Spot diesel today" value={`${usd(rm.settings.spot)}/gal`} foot="NY Harbor, the price MTA is exposed to" />
-        <Kpi label="Best real method vs MTA" value={signM(bestB['saved total'])} foot={`${bestB.method} · 50% floor · 2021–26`} color="#7c3aed" />
-        <Kpi label="Perfect foresight (ceiling)" value={signM(ceilB['saved total'])} foot="knows the future · can’t be reached" color="#059669" />
       </div>
       {open && <Sheet ds={open} onClose={() => setOpen(null)} />}
       <Takeaway next={next} onNext={onNext}>

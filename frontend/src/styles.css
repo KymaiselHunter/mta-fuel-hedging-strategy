@@ -1030,7 +1030,8 @@ table.pick td { padding-top: 5px; padding-bottom: 5px; }
 .dset-size { font-size: 11px; color: var(--muted); white-space: nowrap; }
 .dset-who { font-size: 11px; color: var(--faint); }
 .dset-what { font-size: 12px; color: var(--muted); line-height: 1.35; }
-.dset-used { font-size: 11px; color: var(--ink); opacity: .75; }
+.dset-used { font-size: 11.5px; color: var(--ink); line-height: 1.35; }
+.dset-used b { color: #7c3aed; }
 .sheet-modal { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.45); display: grid; place-items: center; padding: 3vh 3vw; }
 .sheet-win { background: var(--card); color: var(--ink); border-radius: 12px; width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
 .sheet-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
@@ -1052,9 +1053,15 @@ table.xl thead .xl-row, table.xl .xl-corner { left: 0; z-index: 2; position: sti
 .g-pages { padding-left: 16px; }
 .g-pages li { margin-bottom: 4px; }
 .intro, .pages, .dsets { flex: 1 1 0; }
-@media (max-height: 800px) { .dset-who, .dset-used { display: none; } .pages-row { padding: 1px 6px; } .pages-t { line-height: 1.15; } .pages-t span { font-size: 11px; } .pages { gap: 2px; } .pages-era-name { margin: 0; } .intro p { font-size: 12.5px; } .intro { gap: 6px; } }
+@media (max-height: 800px) { .dset-who, .dset-what { display: none; } .pages-row { padding: 1px 6px; } .pages-t { line-height: 1.15; } .pages-t span { font-size: 11px; } .pages { gap: 2px; } .pages-era-name { margin: 0; } .intro p { font-size: 12.5px; } .intro { gap: 6px; } }
 .stack { display: flex; flex-direction: column; gap: 12px; min-height: 0; min-width: 0; }
 .stack > .card { flex: 1 1 0; min-height: 0; }
 .pick-box.round { border-radius: 50%; }
-@media (max-height: 1000px) { .dset-used { display: none; } }
+@media (max-height: 960px) { .dset-who, .dset-what { display: none; } }
 @media (max-height: 800px) { .dset { padding: 4px 10px; } .dsets { gap: 4px; } }
+.imp-pick { display: inline-flex; gap: 8px; align-items: center; } .imp-pick select { max-width: 340px; }
+
+.ov-kpis { display: flex; flex-direction: column; gap: 8px; flex: 1 1 0; min-height: 0; overflow-y: auto; }
+.ov-kpis .kpi { padding: 8px 12px; }
+.ov-kpis .kpi .k-value { font-size: 22px; margin: 2px 0 0; }
+@media (max-height: 800px) { .ov-kpis { gap: 5px; } .ov-kpis .kpi { padding: 5px 10px; } .ov-kpis .kpi .k-value { font-size: 19px; } }

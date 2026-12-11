@@ -47,7 +47,7 @@ export const GUIDE = {
     ],
   }),
   overview: (d) => ({
-    what: 'The cover page: what hedging is, how to read the savings numbers, the ten pages and the five original datasets (click one to see it as a spreadsheet).',
+    what: 'The cover page: what hedging is, how to read the savings numbers, the five original datasets and why each is used (click one to see it as a spreadsheet), the headline numbers, and the ten pages as a table of contents.',
     pages: Object.entries(roadAnswers(d)).filter(([k]) => k !== 'overview').map(([k, a]) => { const x = SECTIONS.find((y) => y.id === k); return [`${x.num} ${x.name}`, a] }),
     data: `MTA’s monthly fuel hedge reports (Dec 2020 – ${monthLong(d.meta.latest_report)}), NY Harbor diesel prices from FRED (2006–2026), and the notebook’s models.`,
     limits: ['Every dollar figure is against what MTA actually paid, on NY Harbor prices before delivery charges.'],
@@ -74,9 +74,9 @@ export const GUIDE = {
     limits: ['Forecasting models give no plan for the next 12 months here; only the optimizations and fixed rules do.', '2021–26 was used to compare and pick methods, so it is a validation set, not an untouched test.'],
   }),
   impact: (d) => ({
-    what: `The result for MTA: the Scoreboard’s winner (keep MTA’s 50%, add the futures-tilt margin) in budget terms. Top left: what MTA holds for the next ${d.risk_model.settings.horizon_months} months and what it would add now. Top right: the budget needed in a bad year (worst 1 in 20) in each price scenario, against MTA’s adopted fuel budget. Bottom: MTA’s fuel bill each year 2021–26 as it happened and with the winning rule. The chips at the top try other margins; ★ marks what the tilt says today.`,
-    data: 'Notebook Parts 3–8: MTA’s November 2026 hedge report, the four price scenarios, MTA’s adopted budget (Statement of Operations) and the 2021–26 validation months.',
-    limits: ['Budgets cover the fuel itself; fees and collateral for the swaps are not included.', '2021–26 was used to pick the winner, so its savings there are optimistic.'],
+    what: `The result for MTA, for any Scoreboard method (pick it at the top; it starts on the winner, ★). Top left: what MTA already holds for every fuel month in its latest report and the method’s target: the first ${d.risk_model.impact?.horizon || 12} months are locked in now, the later months are bought report by report as they come closer, as MTA does today. Top right: the budget the next 12 months need in a bad year (worst 1 in 20) in each price scenario, against MTA’s adopted fuel budget. Bottom: MTA’s fuel bill each year 2021–26 as it happened and with the method. Forecasting models (smoothing and machine learning) are run forward on today’s prices to give their plan.`,
+    data: 'Notebook Parts 3–8 and the Impact cell: MTA’s November 2026 hedge report, the four price scenarios and 2,000 paths, the Part 8 models fit on 2012–2020, MTA’s adopted budget (Statement of Operations) and the 2021–26 validation months.',
+    limits: ['Budgets cover the fuel itself; fees and collateral for the swaps are not included.', '2021–26 was used to pick the winner, so its savings there are optimistic.', 'Existing hedges are never sold, so a method that wants less than MTA already holds just adds nothing.'],
   }),
   planOld: (d) => ({
     what: `Decision theory for the next ${d.risk_model.settings.horizon_months} months. The decision (square) is the margin on top of MTA’s 50% floor; the chance node (circle) is which of four price scenarios happens; the leaf is the 12-month bill. Pick a rule (expected value, worst case, least regret, steadiest past) to roll the tree back; click a table row to use a margin. It starts at the futures-based optimization that saved the most in the 50% floor + margin rule. Right: the plan month by month, its bills, and the budget each scenario would need.`,
