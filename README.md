@@ -42,7 +42,7 @@ Each page ends with a one-line takeaway and a **Next** button.
 | 07 | Risk-aware | How a risk model is built from history and simulated futures, and how a risk dial picks a plan |
 | 08 | Method deep dive | One strategy against MTA, month by month: what it locked in and what each gallon cost |
 | 09 | Scoreboard | Every strategy side by side, in dollars, with running totals and downside risk |
-| 10 | Impact | What the winner means for MTA's budget next year, and for its fuel bill in 2021–26 |
+| 10 | Impact | What any method (the winner by default) means for MTA: what to lock in through Sep 2028, the budget a spike needs, the 2021–26 fuel bill |
 
 ![Risk-aware](docs/img/riskopt.png)
 
@@ -63,8 +63,9 @@ point.
 
 ![Impact](docs/img/impact.png)
 
-**Impact** turns the winner into budget terms. It shows the gallons to lock in now, the budget a price spike
-would need against MTA's adopted budget, and MTA's fuel bill each year with and without the rule.
+**Impact** turns any method into budget terms, starting on the winner. It shows what to lock in for every
+fuel month in MTA's latest report (the next 12 months now, the rest built up as they come closer), the budget
+a price spike would need against MTA's adopted budget, and MTA's fuel bill each year with and without it.
 
 ### The hedging assistant
 
