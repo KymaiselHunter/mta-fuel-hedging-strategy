@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { SECTIONS } from '../sections'
 import { GuideBody } from '../guide'
 import { PAGE, qText, preparedAnswer } from '../questions'
+import { STATIC, getStatus, setKey, clearKey as dropKey, chat } from '../api'
 
 const SUMMARIZE = 'Summarize this dashboard'
 const PLACEHOLDER = {
@@ -31,7 +32,7 @@ export default function Assistant({ section, data, context, history, setHistory,
   const [model, setModel] = useState(null) // e.g. "Claude Sonnet 5.5", the model writing the answers
   const applyStatus = (s) => { setAi(!!s.ai); setPasted(!!s.pasted_key); setModel(s.model || null) }
   useEffect(() => {
-    fetch('/api/status').then((r) => r.json()).then(applyStatus).catch(() => setAi(false))
+    getStatus().then(applyStatus).catch(() => setAi(false))
   }, [])
 
   // API key box: a password field. The key goes only to the local notebook server (127.0.0.1), which keeps it in
@@ -45,15 +46,14 @@ export default function Assistant({ section, data, context, history, setHistory,
     if (!key) return
     setKeyMsg('Checking…')
     try {
-      const res = await fetch('/api/key', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key }) })
-      const s = await res.json()
+      const { ok, status: s } = await setKey(key)
       applyStatus(s)
-      if (res.ok) { setKeyOpen(false); setKeyMsg('') } else setKeyMsg(s.error || 'That key was not accepted.')
+      if (ok) { setKeyOpen(false); setKeyMsg('') } else setKeyMsg(s.error || 'That key was not accepted.')
     } catch { setKeyMsg('The app server is not reachable.') }
     if (keyRef.current) keyRef.current.value = '' // never kept in the page
   }
   async function clearKey() {
-    try { applyStatus(await (await fetch('/api/key', { method: 'DELETE' })).json()) } catch { /* server gone */ }
+    try { applyStatus(await dropKey()) } catch { /* server gone */ }
   }
 
   // Add messages to the chat; the assistant's ones show "typing" first and are revealed after a moment.
@@ -129,11 +129,7 @@ export default function Assistant({ section, data, context, history, setHistory,
     const started = Date.now()
     const beat = () => new Promise((r) => setTimeout(r, Math.max(0, (reduced() ? 350 : TYPE_MS.answer) - (Date.now() - started))))
     try {
-      const res = await fetch('/api/chat', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ page: section.id, context: [context?.view && `view: ${context.view}`, context?.label].filter(Boolean).join(' · '), messages: next.filter((m) => !m.offline && m.role !== 'guide').map(({ role, content }) => ({ role, content })) }),
-      })
-      const reply = await res.json()
+      const reply = await chat({ page: section.id, context: [context?.view && `view: ${context.view}`, context?.label].filter(Boolean).join(' · '), messages: next.filter((m) => !m.offline && m.role !== 'guide').map(({ role, content }) => ({ role, content })) })
       await beat()
       if (reply.ai === false) setAi(false)
       // The key stopped working mid-session: fall back to the prepared answer when there is one.
@@ -141,7 +137,7 @@ export default function Assistant({ section, data, context, history, setHistory,
     } catch {
       await beat()
       setHistory((h) => [...h, preparedAnswer(item, data) ? prepared()
-        : { role: 'assistant', content: 'The app server is not reachable. Rerun the notebook\'s dashboard cell.', page: section.id, offline: true }])
+        : { role: 'assistant', content: STATIC ? 'The AI service could not be reached. Try again.' : 'The app server is not reachable. Rerun the notebook\'s dashboard cell.', page: section.id, offline: true }])
     } finally {
       setBusy(false)
     }
@@ -209,7 +205,9 @@ export default function Assistant({ section, data, context, history, setHistory,
             <input ref={keyRef} type="password" autoComplete="off" spellCheck={false} aria-label="API key" placeholder="Paste an Anthropic or OpenAI API key" autoFocus />
             <button className="key-use">Use key</button>
             <button type="button" className="key-cancel" onClick={() => { setKeyOpen(false); setKeyMsg('') }} aria-label="Cancel">✕</button>
-            <div className="key-note">{keyMsg || 'Sent only to the notebook running on this computer and kept in its memory until it stops. Never saved or shown again.'}</div>
+            <div className="key-note">{keyMsg || (STATIC
+              ? 'Your own key, sent only from this browser to Anthropic or OpenAI and kept in this page until you reload. Never saved or sent to this site. Usage is billed to your account.'
+              : 'Sent only to the notebook running on this computer and kept in its memory until it stops. Never saved or shown again.')}</div>
           </form>
         ) : (
           <div className="disclaimer">{ai === false

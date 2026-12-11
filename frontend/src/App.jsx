@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { loadPayload } from './api'
 import Nav from './components/Nav'
 import Assistant from './components/Assistant'
 import { SECTIONS } from './sections'
@@ -68,7 +69,7 @@ export default function App() {
   }, [chatOpen])
 
   useEffect(() => {
-    fetch('/api/payload').then((r) => { if (!r.ok) throw new Error(r.status); return r.json() })
+    loadPayload()
       .then((p) => { setPayload(p); if (p.risk_model) setModel(defaultModel(p.risk_model)) }).catch(() => setError('Could not load results. Run the notebook (Run All) and open the link it prints.'))
   }, [])
 
