@@ -24,3 +24,4 @@ Desktop.ini
 
 # React frontend dependencies (dist/ is committed)
 /frontend/node_modules/
+/frontend/site/

@@ -6,6 +6,8 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   base: process.env.VITE_STATIC === '1' ? './' : '/',
+  // public/payload.json (written by the notebook) goes only into the website build.
+  publicDir: process.env.VITE_STATIC === '1' ? 'public' : false,
   server: { proxy: { '/api': 'http://127.0.0.1:8765' } },
   build: { chunkSizeWarningLimit: 2000 },
 })

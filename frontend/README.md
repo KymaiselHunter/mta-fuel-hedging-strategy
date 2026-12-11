@@ -45,8 +45,12 @@ The navbar switch picks Auto (follows the system setting), Light or Dark; the ch
 
 ## Public copy (GitHub Pages)
 
-`VITE_STATIC=1 npx vite build` makes a copy that needs no notebook server: it reads `payload.json` from the same
-folder (save it from a running notebook's `/api/payload`) and uses relative paths so it works under
-`<user>.github.io/<repo>/`. Its assistant still gives the prepared answers; visitors who paste their own Anthropic
-or OpenAI key get live answers, sent straight from their browser to that company (see `src/api.js`). No key ships
-with the site. The `gh-pages` branch holds that build plus `payload.json` and an empty `.nojekyll`.
+The website at https://kymaiselhunter.github.io/mta-fuel-hedging-strategy/ is rebuilt by
+`.github/workflows/pages.yml` on every push to `main` that changes `frontend/`. Its numbers come from
+`frontend/public/payload.json`, which the notebook's last cell writes on every run. To update the site:
+run the notebook, commit `frontend/public/payload.json` (and any app changes), and push to `main`.
+
+`VITE_STATIC=1 npx vite build` makes that copy locally: relative paths, the bundled `payload.json`, and no
+notebook server. Its assistant gives the prepared answers; if the key box is turned on, visitors who paste their
+own Anthropic or OpenAI key get live answers sent straight from their browser to that company (`src/api.js`).
+No key ships with the site.
