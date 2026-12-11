@@ -6,6 +6,7 @@ import { usd, pct, toDate, monthLabel } from '../format'
 import { fmtM } from '../riskModel'
 import { usePageViews } from '../components/Filters'
 import { PLAIN, refName, riskOf, VERDICT_COLOR } from './Tracks'
+import { backdrop, BACKDROP_OPTIONS } from './backdrop'
 
 // Scoreboard: optimization vs prediction on one yardstick (notebook Part 8). Every method acts on MTA's
 // 2021-2026 validation months and is scored against what MTA actually paid. Forecast columns (price miss,
@@ -25,6 +26,7 @@ export default function Scoreboard({ data, section, total, next, onNext, setCont
   const [view, setView] = useState('lines')
   const [shown, setShown] = useState(null)
   const [allLines, setAllLines] = useState(false)
+  const [bg, setBg] = useState('saved')
   const both = track === 'AB'
   const tk = both ? 'B' : track
   const all = T.table.filter((r) => r.track === tk)
@@ -51,6 +53,7 @@ export default function Scoreboard({ data, section, total, next, onNext, setCont
   const toggle = (x) => { setShown((p) => { const cur = (p || [winner.method]).filter((y) => methods.includes(y)); return cur.includes(x) ? cur.filter((y) => y !== x) : [...cur, x].slice(-3) }); setView('lines') }
   const xm = T.months.map(toDate)
   const mtaCov = T.series.A['MTA as reported'].coverage
+  const back = backdrop(bg, { x: xm, past: data.risk_model.margin.past, methods: picks.map((x) => T.series[tk][x].saved), colors: LINE, names: picks.map(nice) })
   const rowOf = (tr, m) => T.table.find((r) => r.track === tr && r.method === m)
 
   const cards = {
@@ -84,17 +87,23 @@ export default function Scoreboard({ data, section, total, next, onNext, setCont
     table: (
       <Card key="table" {...views.card('table')} title={view === 'lines' ? 'How much each method locked in vs MTA' : view === 'risk' ? 'Downside risk vs MTA' : 'Forecast skill vs decision skill'}
         right={<span onClick={(e) => e.stopPropagation()}><Chips value={view} onChange={setView} options={[{ value: 'lines', label: 'Hedging' }, { value: 'risk', label: 'Risk' }, { value: 'skill', label: 'Skill' }]} /></span>}
-        sub={view === 'lines' ? `${TRACK_NAME[tk]} · share of each month’s fuel locked in · black = MTA actual · click up to 3 bars on the left to compare · one method in depth on the next page` : view === 'risk' ? 'Safest first, ranked by worst calendar year vs MTA (2026 = Jan–Oct) · red = lost money against MTA' : '# = rank among real strategies · every method decides without knowing the future except perfect foresight · optimization makes no price forecast, so it has no price miss'}>
+        sub={view === 'lines' ? `${TRACK_NAME[tk]} · lines = share of each month’s fuel locked in · click up to 3 bars on the left to compare · bars behind = each pick’s saving that month, or market vs hedge price` : view === 'risk' ? 'Safest first, ranked by worst calendar year vs MTA (2026 = Jan–Oct) · red = lost money against MTA' : '# = rank among real strategies · every method decides without knowing the future except perfect foresight · optimization makes no price forecast, so it has no price miss'}>
         {view === 'lines' ? (<>
           <div className="mstep" onClick={(e) => e.stopPropagation()}>
-            <Chips value={allLines ? 'all' : 'picked'} onChange={(v) => setAllLines(v === 'all')} options={[{ value: 'picked', label: 'Picked' }, { value: 'all', label: 'All methods' }]} />
+            <span className="chip-lbl">Lines</span><Chips value={allLines ? 'all' : 'picked'} onChange={(v) => setAllLines(v === 'all')} options={[{ value: 'picked', label: 'Picked' }, { value: 'all', label: 'All methods' }]} />
+            <span className="chip-lbl">Bars</span><Chips value={bg} onChange={setBg} options={BACKDROP_OPTIONS} />
+          </div>
+          <Legend items={[{ label: 'MTA actual', color: INK.text }, ...back.legend]} />
+          <div className="mstep" style={{ marginTop: 0 }}>
             <span className="mstep-sum">{picks.map((x, i) => <span key={x} style={{ marginRight: 10 }}><span className="fdot" style={{ background: LINE[i] }} /><b>{nice(x)}</b> <span style={{ color: gr(rowOf(tk, x)[metric]) }}>{signM(rowOf(tk, x)[metric])}</span></span>)}</span>
           </div>
-          <Chart fill min={170} data={[
+          <Chart fill min={150} data={[
+            ...back.traces,
             ...(allLines ? methods.filter((x) => !picks.includes(x) && T.series[tk][x]).map((x) => ({ x: xm, y: T.series[tk][x].coverage, type: 'scatter', mode: 'lines', line: { color: rgba(FAMILY[rowOf(tk, x).family].color, 0.35), width: 1, shape: 'hv' }, name: nice(x), hovertemplate: `${nice(x)} %{y:.0%}<extra></extra>` })) : []),
             { x: xm, y: mtaCov, type: 'scatter', mode: 'lines', line: { color: INK.text, width: 2.5, shape: 'hv' }, name: 'MTA', hovertemplate: 'MTA %{y:.0%}<extra></extra>' },
             ...picks.map((x, i) => ({ x: xm, y: T.series[tk][x].coverage, type: 'scatter', mode: 'lines', line: { color: LINE[i], width: 2.2, shape: 'hv' }, name: nice(x), hovertemplate: `${nice(x)} %{y:.0%}<extra></extra>` })),
-          ]} layout={{ hovermode: 'x unified', showlegend: false, yaxis: { tickformat: '.0%', range: [0, 1] }, xaxis: { tickformat: '%Y' },
+          ]} layout={{ hovermode: 'x unified', showlegend: false, barmode: 'group', bargap: 0.1, margin: { r: 56 }, yaxis: { tickformat: '.0%', range: [0, 1] }, xaxis: { tickformat: '%Y' },
+            yaxis2: { overlaying: 'y', side: 'right', showgrid: false, zeroline: true, zerolinecolor: INK.faint, ...back.y2 },
             shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: toDate('2026-01'), x1: xm.at(-1), y0: 0, y1: 1, fillcolor: rgba(INK.muted, 0.08), line: { width: 0 } }],
             annotations: [{ x: toDate('2026-01'), yref: 'paper', y: 1, text: '2026 spike', showarrow: false, xanchor: 'left', yanchor: 'top', font: { size: 10 } }] }} />
           <div className="note" style={{ marginTop: 4 }}><b>{nice(sel)}</b>: {PLAIN[sel] || T.table.find((r) => r.method === sel)?.note}.</div>

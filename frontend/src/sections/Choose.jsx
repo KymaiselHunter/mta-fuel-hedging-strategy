@@ -7,6 +7,7 @@ import { fmtM, tiltToday, totals } from '../riskModel'
 import { usePageViews } from '../components/Filters'
 import { refName, riskOf, PLAIN } from './Tracks'
 import { TRACK_NAME } from './Scoreboard'
+import { backdrop, BACKDROP_OPTIONS } from './backdrop'
 
 // Method deep dive: one Scoreboard method against MTA, month by month on 2021-26. Top: how much of each month's
 // fuel it locked in vs MTA, with what it saved (green) or cost (red) behind. Bottom: what that made each gallon
@@ -22,6 +23,7 @@ export default function Choose({ data, section, total, setContext, onRestart }) 
   const past = rm.margin.past
   const [track, setTrack] = useState('B')
   const [unit, setUnit] = useState('pct')
+  const [bg, setBg] = useState('saved')
   const [picked, setPicked] = useState(T.best.B)
   const views = usePageViews({ setContext, page: 'plan', names: { list: 'Pick a method', cov: 'How much it locked in vs MTA', price: 'What each gallon cost vs MTA' } })
   const focus = views.focus
@@ -48,6 +50,7 @@ export default function Choose({ data, section, total, setContext, onRestart }) 
   const ahead = m in dialOf ? (track === 'A' ? front(dialOf[m]) : Math.min(0.7, Math.max(0.5, front(dialOf[m]))))
     : m === 'Futures tilt: neutral' ? 0.5 + Math.max(0, tiltToday(rm, 0)) : m === 'Futures tilt: fear of a spike' ? 0.5 + Math.max(0, tiltToday(rm, 1))
     : m === 'Flat 50%' ? 0.5 : m.startsWith('Fixed +') ? 0.5 + rm.margin.default : null
+  const back = backdrop(bg, { x: xm, past, methods: [sv], colors: [COL], names: [nice(m)] })
   const stop = (el) => <span onClick={(e) => e.stopPropagation()}>{el}</span>
 
   const cards = {
@@ -68,16 +71,16 @@ export default function Choose({ data, section, total, setContext, onRestart }) 
     ),
     cov: (
       <Card key="cov" {...views.card('cov')} title={`How much ${nice(m)} locked in vs MTA`}
-        sub={`${TRACK_NAME[track]} · lines = ${unit === 'pct' ? 'share of each month’s fuel locked in' : 'dollars of fuel locked in (gallons × hedge price)'} · bars = saved (green) or cost (red) vs MTA that month`}
-        right={stop(<Chips value={unit} onChange={setUnit} options={[{ value: 'pct', label: '% of fuel' }, { value: 'usd', label: '$ locked in' }]} />)}>
-        <Legend items={[{ label: 'MTA actual', color: INK.text }, { label: nice(m), color: COL }, { label: 'Saved', color: GOOD, box: true }, { label: 'Cost', color: BAD, box: true }]} />
+        sub={`${TRACK_NAME[track]} · lines = ${unit === 'pct' ? 'share of each month’s fuel locked in' : 'dollars of fuel locked in (gallons × hedge price)'} · bars = ${bg === 'saved' ? 'saved (green) or cost (red) vs MTA that month' : 'diesel minus the hedge price that month (blue = locking in paid)'}`}
+        right={stop(<span style={{ display: 'inline-flex', gap: 6 }}><Chips value={bg} onChange={setBg} options={BACKDROP_OPTIONS} /><Chips value={unit} onChange={setUnit} options={[{ value: 'pct', label: '%' }, { value: 'usd', label: '$' }]} /></span>)}>
+        <Legend items={[{ label: 'MTA actual', color: INK.text }, { label: nice(m), color: COL }, ...back.legend]} />
         <Chart fill min={120} data={[
-          { x: xm, y: sv.map((v) => v / 1e6), type: 'bar', yaxis: 'y2', marker: { color: sv.map((v) => rgba(v >= 0 ? GOOD : BAD, 0.35)) }, name: 'Saved vs MTA', hovertemplate: 'saved vs MTA %{y:$,.2f}M<extra></extra>' },
+          ...back.traces,
           { x: xm, y: y(mtaCov), type: 'scatter', mode: 'lines', line: { color: INK.text, width: 2.5, shape: 'hv' }, name: 'MTA', hovertemplate: unit === 'pct' ? 'MTA %{y:.0%}<extra></extra>' : 'MTA %{y:$,.1f}M<extra></extra>' },
           { x: xm, y: y(cov), type: 'scatter', mode: 'lines', line: { color: COL, width: 2, shape: 'hv' }, name: nice(m), hovertemplate: `${nice(m)} ${unit === 'pct' ? '%{y:.0%}' : '%{y:$,.1f}M'}<extra></extra>` },
         ]} layout={{ hovermode: 'x unified', showlegend: false, margin: { r: 56 }, bargap: 0.1,
           yaxis: unit === 'pct' ? { tickformat: '.0%', range: [0, 1] } : { tickprefix: '$', ticksuffix: 'M', rangemode: 'tozero' },
-          yaxis2: { overlaying: 'y', side: 'right', tickprefix: '$', ticksuffix: 'M', showgrid: false, zeroline: true, zerolinecolor: INK.faint },
+          yaxis2: { overlaying: 'y', side: 'right', showgrid: false, zeroline: true, zerolinecolor: INK.faint, ...back.y2 },
           xaxis: { tickformat: '%Y' } }} />
       </Card>
     ),
