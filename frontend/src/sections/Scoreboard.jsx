@@ -57,9 +57,9 @@ export default function Scoreboard({ data, section, total, next, onNext, setCont
     bars: (
       <Card key="bars" {...views.card('bars')} title="Saved vs MTA"
         sub={`${both ? 'Free hedge (0–95%) vs 50% floor + up to 20%, side by side' : track === 'A' ? 'Free hedge: each method picks any coverage from 0% to 95%' : '50% floor: MTA’s 50% kept, each method adds 0 to 20% on top'} · MTA actual = $0 · green = beat MTA, red = worse · striped = knows the future (ceiling) · click a bar to see its months`}>
-        <div onClick={(e) => e.stopPropagation()} style={{ margin: '0 0 4px', display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <Chips value={track} onChange={setTrack} options={[{ value: 'A', label: 'Free hedge' }, { value: 'B', label: '50% floor' }, { value: 'AB', label: 'Compare' }]} />
-          <Chips value={metric} onChange={setMetric} options={[{ value: 'saved total', label: '2021–26' }, { value: 'saved 2026', label: '2026 spike' }]} />
+        <div onClick={(e) => e.stopPropagation()} style={{ margin: '0 0 4px', display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+          <span className="chip-lbl">Rule</span><Chips value={track} onChange={setTrack} options={[{ value: 'A', label: 'Free hedge' }, { value: 'B', label: '50% floor' }, { value: 'AB', label: 'Compare' }]} />
+          <span className="chip-lbl">Period</span><Chips value={metric} onChange={setMetric} options={[{ value: 'saved total', label: '2021–26' }, { value: 'saved 2026', label: '2026 spike' }]} />
         </div>
         {both ? (() => {
           const ms = sorted.map((r) => r.method).filter((m) => rowOf('A', m))

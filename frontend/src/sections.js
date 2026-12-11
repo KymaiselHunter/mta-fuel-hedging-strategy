@@ -8,6 +8,7 @@ export const SECTIONS = [
   { id: 'result', num: '04', era: 'Past', name: 'Result', title: 'Result: hindsight benchmark' },
   { id: 'market', num: '05', era: 'Today', name: 'Market today', title: 'Market today' },
   { id: 'models', num: '06', era: 'Prediction', name: 'Forecasts', title: 'Forecasts: train vs validation' },
-  { id: 'scoreboard', num: '07', era: 'Decision making', name: 'Scoreboard', title: 'Scoreboard: optimization vs prediction' },
-  { id: 'plan', num: '08', era: 'Decision making', name: 'Decision', title: 'Decision: the next 12 months' },
+  { id: 'riskopt', num: '07', era: 'Prediction', name: 'Risk-aware', title: 'Risk-aware optimization' },
+  { id: 'scoreboard', num: '08', era: 'Decision making', name: 'Scoreboard', title: 'Scoreboard: optimization vs prediction' },
+  { id: 'plan', num: '09', era: 'Decision making', name: 'Decision', title: 'Decision: pick a method' },
 ]

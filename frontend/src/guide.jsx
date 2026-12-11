@@ -60,7 +60,17 @@ export const GUIDE = {
       ],
     }
   },
+  riskopt: () => ({
+    what: 'Where the Scoreboard’s optimization rows come from. The risk-aware optimization never forecasts a price: it works out the fuel bill on 2,000 possible price paths (four scenarios × 500) and picks the gallons that minimise (1 − dial) × average bill + dial × bad-year bill, with a penalty for over-hedging. Dial 0 = cheapest, 0.5 = balanced, 1 = safest. The futures tilt keeps MTA’s 50% and adds a margin from how far the scenarios sit above the hedge price.',
+    data: 'Notebook Parts 4–7: FRED diesel 2006–2026 for the scenarios, MTA’s hedge prices and volumes 2021–2026. On the Scoreboard the optimizer ran at every MTA report using only prices known then.',
+    limits: ['The four scenarios are weighted equally.', 'A linear fuel bill means any weight on the bad year pushes coverage up; the over-hedging penalty is what keeps it below 95%.'],
+  }),
   plan: (d) => ({
+    what: 'Pick up to three methods from the Scoreboard. The lines show how much of each month’s fuel MTA locked in versus each method (as a share, or in dollars); the bars behind show what the first method saved (green) or cost (red) against MTA that month. The last card says what that method would lock in for the next 12 months, where it can plan ahead.',
+    data: `${d.risk_model.tracks.months.length} validation months: MTA’s reported coverage, hedge prices and fuel volumes; each method’s coverage from notebook Part 8.`,
+    limits: ['Forecasting models give no plan for the next 12 months here; only the optimizations and fixed rules do.', '2021–26 was used to compare and pick methods, so it is a validation set, not an untouched test.'],
+  }),
+  planOld: (d) => ({
     what: `Decision theory for the next ${d.risk_model.settings.horizon_months} months. The decision (square) is the margin on top of MTA’s 50% floor; the chance node (circle) is which of four price scenarios happens; the leaf is the 12-month bill. Pick a rule (expected value, worst case, least regret, steadiest past) to roll the tree back; click a table row to use a margin. It starts at the futures-based optimization that saved the most in the 50% floor + margin rule. Right: the plan month by month, its bills, and the budget each scenario would need.`,
     data: 'Notebook Part 7: target coverage = 50% + margin per month, on top of the hedges MTA already holds.',
     limits: [
@@ -71,7 +81,7 @@ export const GUIDE = {
   models: (d) => ({
     what: 'How well does each forecast predict the diesel price a month will pay, at the moment MTA had to decide? Every model learns once from 2012–2020 (train) and is judged on MTA’s 2021–2026 months (validation), in $/gal (RMSE, R²) and on direction. The baseline trusts the hedge price. The chart puts both on one timeline: training months on the left, validation months shaded on the right.',
     data: `${d.risk_model.tracks.rows} monthly decisions since ${d.risk_model.tracks.first.slice(0, 4)}; five signals: diesel change over 3 and 12 months, volatility, price vs its 5-year average, and the gap between the hedge price and diesel.`,
-    limits: ['About 170 examples is very little for machine learning, so the models overfit.', 'Before 2021 there is no MTA hedge price, so the futures gap is zero in every training month.'],
+    limits: ['About 170 examples is very little for machine learning, so the models overfit.', 'Before 2021 there is no MTA hedge price: each training month pretends a decision 12 months earlier at that day’s spot price, so the futures gap is zero in training. Training and validation measure slightly different things.', '2021–26 was used to compare and pick methods, so it is a validation set, not an untouched test.'],
   }),
   scoreboard: (d) => ({
     what: 'One yardstick for optimization and prediction: every method makes MTA’s hedging decisions on the 2021–2026 validation months, which no model trained on, and is scored in dollars against what MTA actually paid. Free hedge (0–95%) lets each method choose 0–95% coverage; 50% floor + up to 20% keeps MTA’s 50% floor and lets it add 0 to +20%. The table puts forecast skill (price miss, right direction) next to decision skill (dollars saved).',

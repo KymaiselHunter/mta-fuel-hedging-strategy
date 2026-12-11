@@ -25,8 +25,9 @@ export default function Overview({ data, section, total, next, onNext, onGo }) {
     { id: 'optimization', q: 'What was the best possible?', a: 'An optimizer that knows the real prices picks the cheapest hedge. It is a ceiling, not a strategy: nobody knows the future.', also: 'result' },
     { id: 'market', q: 'Where do we stand today?', a: `Diesel is ${usd(rm.settings.spot)}/gal. Four price scenarios (Hedge price, Bear, Bull, Flat) show what the next 12 months could cost.` },
     { id: 'models', q: 'Can models predict the price?', a: `No. Trusting the market’s hedge price misses by ${usd(base)}/gal; the best model (${bestModel.model.toLowerCase()}) misses by ${usd(bestModel['val rmse'])}.` },
+    { id: 'riskopt', q: 'Can we decide without a forecast?', a: 'Yes: a risk-aware optimizer plans for 2,000 possible price paths and trades the average bill against a bad year.' },
     { id: 'scoreboard', q: 'Which method saves the most?', a: `Optimization with the market’s prices: ${bB.method.toLowerCase()} saved ${signM(bB['saved total'])} vs MTA with a 50% floor, on months no model trained on.` },
-    { id: 'plan', q: 'So what should MTA do next year?', a: 'Keep the 50% floor and add a margin on top. The page tests each margin against the four scenarios.' },
+    { id: 'plan', q: 'So what should MTA do next year?', a: 'Pick any method and see, month by month, how much it locked in compared with MTA and when that helped or cost money.' },
   ]
   const words = [
     ['Hedge', 'locking in today the price of fuel MTA will burn later.'],
@@ -39,7 +40,7 @@ export default function Overview({ data, section, total, next, onNext, onGo }) {
 
   return (
     <>
-      <SectionHead section={section} total={total} lede="MTA buys diesel for buses every month. Should it lock in more of the price ahead of time, less, or keep doing what it does? Six stops answer that, in order."
+      <SectionHead section={section} total={total} lede="MTA buys diesel for buses every month. Should it lock in more of the price ahead of time, less, or keep doing what it does? Seven stops answer that, in order."
         right={<span className="pill">NYIT BUSA 630 · Decision making &amp; prediction</span>} />
       <div className="kpis">
         <Kpi label="Diesel, next 12 months" value={`${mgal(gallons, 0)} gal`} foot="what MTA expects to burn" color={SERIES.spot} highlight />

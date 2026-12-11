@@ -2,15 +2,15 @@ import { useEffect, useRef } from 'react'
 import { SECTIONS } from '../sections'
 
 // Station positions along the track (percent), grouped by era.
-const POS = [4, 16.5, 29, 41.5, 54, 66.5, 79, 92]
+const POS = [4, 15, 26, 37, 48, 59, 70, 81, 92]
 const ERAS = [
-  { label: 'START · DATA', at: 10.25 },
-  { label: 'PAST · HINDSIGHT', at: 35.25 },
-  { label: 'TODAY', at: 54 },
-  { label: 'PREDICTION', at: 66.5 },
-  { label: 'DECISION MAKING', at: 85.5, verdict: true },
+  { label: 'START · DATA', at: 9.5 },
+  { label: 'PAST · HINDSIGHT', at: 31.5 },
+  { label: 'TODAY', at: 48 },
+  { label: 'PREDICTION', at: 64.5 },
+  { label: 'DECISION MAKING', at: 86.5, verdict: true },
 ]
-const TICKS = [22.75, 47.75, 60.25, 72.75]
+const TICKS = [20.5, 42.5, 53.5, 75.5]
 const MODES = [
   { value: 'auto', label: 'Auto', icon: '◐' },
   { value: 'light', label: 'Light', icon: '☀' },
