@@ -33,7 +33,7 @@ export default function Explore({ data, section, total, setContext, next, onNext
   const filtersOn = !time.isAll || outcome.active
   // Clicking a view picks it for the assistant, which then offers questions about it (questions.js VIEW.explore),
   // the same as on 03 Result. The label tells the assistant the months and outcome filter shown.
-  const { pick, props: pickOnly, clear: clearPick } = useViewPick(true)
+  const { pick, props: pickOnly, clear: clearPick } = useViewPick()
   const resetAll = () => { time.reset(); outcome.clear(); modes.clear(); clearPick() }
   const expandProps = (id, o) => ({ ...modes.props(id, o), ...pickOnly(id) })
   const viewName = { price: 'Hedge price vs spot', help: 'When did hedging help?', cov: 'Hedge coverage', fred: 'NY Harbor diesel, 20 years' }

@@ -28,7 +28,7 @@ export default function Result({ data, section, total, setContext, next, onNext 
   const [unit, setUnit] = useState('usd')
   const [costUnit, setCostUnit] = useState('usd')
   const [covUnit, setCovUnit] = useState('pct')
-  const { pick, props: pickProps, clear: clearPick } = useViewPick(true)
+  const { pick, props: pickProps, clear: clearPick } = useViewPick()
   const modes = useViewModes() // full screen / spotlight (the ⋯ menu on each view)
   const focus = modes.focus
 

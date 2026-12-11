@@ -166,8 +166,7 @@ export function FilterBar({ keys, range, children, active, onReset, hint }) {
 // Clicking a view picks it for the assistant, which then offers questions about that view.
 // Clicking anywhere off the views (page background, header), Esc, or a second click on the picked view's
 // title row un-picks it. Clicks in the assistant, the filter bar and the ⋯ menu keep the pick.
-// keepCharts: the page's charts select months themselves (Data, Result), so a click on a chart never un-picks.
-export function useViewPick(keepCharts = false) {
+export function useViewPick() {
   const [pick, setPick] = useState(null)
   // A drag (zooming a chart, selecting text) is not a click on the view.
   useEffect(() => {
@@ -183,9 +182,10 @@ export function useViewPick(keepCharts = false) {
     window.addEventListener('keydown', esc)
     return () => { document.removeEventListener('click', off); window.removeEventListener('keydown', esc) }
   }, [pick])
-  // Clicking the picked view again un-picks it, unless the click was on one of its controls (a chart mark, a
-  // button, a table row that selects a month...), which work as usual. Clicking off the views also un-picks.
-  const KEEP = `${keepCharts ? '.js-plotly-plot, ' : ''}button, select, input, a, label, .lg-btn, .picker, .sheet-scroll tbody tr, .more`
+  // Clicking a view's own controls (a chart, a button, a chip, a clickable table row or tree node...) works as
+  // usual: it picks the view if it isn't picked yet, but never un-picks it. Only a click on a plain part of the
+  // picked view (its title row, empty space), a click off the views, or Esc un-picks it.
+  const KEEP = '.js-plotly-plot, svg, button, select, input, a, label, .lg-btn, .picker, .sheet-scroll tbody tr, .more, [style*="cursor"], tr.hl, .road li, [role="button"]'
   const dragged = (e) => e && downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5
   const props = (id) => ({ onPick: (e) => { if (!dragged(e)) setPick(pick === id && !e?.target?.closest?.(KEEP) ? null : id) }, picked: pick === id })
   return { pick, props, clear: () => setPick(null) }

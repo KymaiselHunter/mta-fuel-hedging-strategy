@@ -69,7 +69,7 @@ export const GUIDE = {
     ],
   }),
   models: (d) => ({
-    what: 'How well does each forecast predict the diesel price a month will pay, at the moment MTA had to decide? Every model learns once from 2012–2020 (train) and is judged on MTA’s 2021–2026 months (validation), in $/gal (RMSE, R²) and on direction. The baseline trusts the hedge price. Top chart: the training months; bottom: the validation months.',
+    what: 'How well does each forecast predict the diesel price a month will pay, at the moment MTA had to decide? Every model learns once from 2012–2020 (train) and is judged on MTA’s 2021–2026 months (validation), in $/gal (RMSE, R²) and on direction. The baseline trusts the hedge price. The chart puts both on one timeline: training months on the left, validation months shaded on the right.',
     data: `${d.risk_model.tracks.rows} monthly decisions since ${d.risk_model.tracks.first.slice(0, 4)}; five signals: diesel change over 3 and 12 months, volatility, price vs its 5-year average, and the gap between the hedge price and diesel.`,
     limits: ['About 170 examples is very little for machine learning, so the models overfit.', 'Before 2021 there is no MTA hedge price, so the futures gap is zero in every training month.'],
   }),

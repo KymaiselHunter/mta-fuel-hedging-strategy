@@ -51,21 +51,20 @@ export default function Models({ data, section, total, next, onNext, setContext 
 
   const fitViews = {
     line: {
-      sub: `${short(sel)}: what it predicted each month would cost, at decision time, vs what diesel actually cost · top: training months it learned from · bottom: validation months it never saw`,
+      sub: `${short(sel)}: what it predicted each month would cost, at decision time, vs what diesel actually cost · left of the line: training months it learned from · shaded: validation months it never saw`,
       legend: [{ label: 'Actual diesel', color: INK.text }, { label: `${short(sel)} predicted`, color: selC }, { label: 'Market’s hedge price (baseline)', color: INK.muted, dash: true }],
       chart: [
-        { x: xt, y: P.train_actual, type: 'scatter', mode: 'lines', line: { color: INK.text, width: 1.8 }, xaxis: 'x', yaxis: 'y', hovertemplate: 'actual %{y:$.2f}<extra></extra>' },
-        { x: xt, y: P.train_pred[sel], type: 'scatter', mode: 'lines', line: { color: selC, width: 1.8 }, xaxis: 'x', yaxis: 'y', hovertemplate: 'predicted %{y:$.2f}<extra></extra>' },
-        { x: xt, y: P.train_hedge, type: 'scatter', mode: 'lines', line: { color: INK.muted, width: 1.2, dash: 'dot' }, xaxis: 'x', yaxis: 'y', hovertemplate: 'hedge %{y:$.2f}<extra></extra>' },
-        { x: xv, y: P.actual, type: 'scatter', mode: 'lines', line: { color: INK.text, width: 2 }, xaxis: 'x2', yaxis: 'y2', hovertemplate: 'actual %{y:$.2f}<extra></extra>' },
-        { x: xv, y: P.pred[sel], type: 'scatter', mode: 'lines', line: { color: selC, width: 2 }, xaxis: 'x2', yaxis: 'y2', hovertemplate: 'predicted %{y:$.2f}<extra></extra>' },
-        { x: xv, y: P.hedge, type: 'scatter', mode: 'lines', line: { color: INK.muted, width: 1.2, dash: 'dot' }, xaxis: 'x2', yaxis: 'y2', hovertemplate: 'hedge %{y:$.2f}<extra></extra>' },
+        { x: [...xt, ...xv], y: [...P.train_actual, ...P.actual], type: 'scatter', mode: 'lines', line: { color: INK.text, width: 2 }, hovertemplate: 'actual %{y:$.2f}<extra></extra>' },
+        { x: xt, y: P.train_pred[sel], type: 'scatter', mode: 'lines', line: { color: selC, width: 1.8 }, hovertemplate: 'predicted %{y:$.2f}<extra></extra>' },
+        { x: xv, y: P.pred[sel], type: 'scatter', mode: 'lines', line: { color: selC, width: 2.4 }, hovertemplate: 'predicted %{y:$.2f}<extra></extra>' },
+        { x: [...xt, ...xv], y: [...P.train_hedge, ...P.hedge], type: 'scatter', mode: 'lines', line: { color: INK.muted, width: 1.2, dash: 'dot' }, hovertemplate: 'hedge %{y:$.2f}<extra></extra>' },
       ],
-      layout: { hovermode: 'x unified', margin: { t: 18 },
-        xaxis: { domain: [0, 1], anchor: 'y' }, yaxis: { ...ax, domain: [0.58, 0.95] },
-        xaxis2: { domain: [0, 1], anchor: 'y2', linecolor: INK.line, ticks: 'outside', tickcolor: INK.line }, yaxis2: { ...ax, domain: [0, 0.4] },
-        annotations: [lbl(0.955, `<b>Train</b> · 2012–${P.train_end} · miss ${f(rows.find((r) => r.model === sel)['train rmse'])}/gal`),
-          lbl(0.415, `<b>Validation</b> · 2021–2026 · miss ${f(rows.find((r) => r.model === sel)['val rmse'])}/gal`)] },
+      layout: { hovermode: 'x unified', margin: { t: 22 }, yaxis: { ...ax }, xaxis: { tickformat: '%Y', dtick: 'M12' },
+        shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: xv[0], x1: xv.at(-1), y0: 0, y1: 1, fillcolor: 'rgba(37,99,235,0.07)', line: { width: 0 } },
+          { type: 'line', xref: 'x', yref: 'paper', x0: xv[0], x1: xv[0], y0: 0, y1: 1, line: { color: INK.muted, dash: 'dot', width: 1 } }],
+        annotations: [
+          { xref: 'x', yref: 'paper', x: xv[0], y: 1, text: `<b>Train</b> 2012–${P.train_end} · miss ${f(rows.find((r) => r.model === sel)['train rmse'])}/gal`, showarrow: false, xanchor: 'right', yanchor: 'bottom', xshift: -6, font: { size: 11, color: INK.text } },
+          { xref: 'x', yref: 'paper', x: xv[0], y: 1, text: `<b>Validation</b> 2021–2026 · miss ${f(rows.find((r) => r.model === sel)['val rmse'])}/gal`, showarrow: false, xanchor: 'left', yanchor: 'bottom', xshift: 6, font: { size: 11, color: VAL_C } }] },
     },
     bars: {
       sub: 'Average miss in $/gal (RMSE, lower is better) · train = the months it learned from, validation = months it never saw · a big jump from train to validation = overfitting',
