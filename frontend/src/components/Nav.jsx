@@ -5,11 +5,10 @@ const POS = [4, 15, 26, 37, 48, 59, 70, 82, 94]
 const ERAS = [
   { label: 'DATA', at: 4 },
   { label: 'PAST · HINDSIGHT', at: 20.5 },
-  { label: 'PRESENT', at: 37 },
-  { label: 'PREDICTION', at: 59 },
-  { label: 'DECISION MAKING', at: 88, verdict: true },
+  { label: 'PREDICTION', at: 48 },
+  { label: 'DECISION MAKING', at: 82, verdict: true },
 ]
-const TICKS = [9.5, 31.5, 42.5, 76]
+const TICKS = [9.5, 31.5, 64.5]
 const MODES = [
   { value: 'auto', label: 'Auto', icon: '◐' },
   { value: 'light', label: 'Light', icon: '☀' },

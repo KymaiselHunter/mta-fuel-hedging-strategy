@@ -38,7 +38,7 @@ export const PLAIN = {
 
 const TRACKS = {
   A: { page: 'trackA', short: 'free hedge', what: 'each method picks the whole coverage, 0–95%, with no 50% floor', cover: 'Cover' },
-  B: { page: 'trackB', short: '50% + margin', what: 'MTA keeps its 50% and each method picks only the extra margin, −20% to +20%', cover: 'Cover' },
+  B: { page: 'trackB', short: '50% + margin', what: 'MTA’s 50% is the floor and each method picks only the extra margin on top, 0% to +20%', cover: 'Cover' },
 }
 
 function TrackPage({ track, data, section, total, next, onNext, model, setContext }) {
@@ -94,7 +94,7 @@ function TrackPage({ track, data, section, total, next, onNext, model, setContex
       yaxis3: { ...ax, domain: [0, 0.29], tickprefix: '$', ticksuffix: 'M' },
       shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: testAt, x1: x.at(-1), y0: 0, y1: 1, fillcolor: INK.faint, opacity: 0.18, line: { width: 0 } }],
       annotations: [lbl(0.975, '<b>Hedge %</b> · method (solid) vs MTA actual (dotted)'), lbl(0.635, '<b>Saved vs MTA each month</b> · green = beat MTA, red = lost'), lbl(0.295, '<b>Running savings vs MTA</b>'),
-        { xref: 'x', yref: 'paper', x: testAt, y: 0.97, text: 'held out', showarrow: false, xanchor: 'left', yanchor: 'top', font: { size: 10, color: INK.muted } }] },
+        { xref: 'x', yref: 'paper', x: testAt, y: 0.97, text: '2026', showarrow: false, xanchor: 'left', yanchor: 'top', font: { size: 10, color: INK.muted } }] },
   }
 
   const views = usePageViews({ setContext, page: info.page, names: { replay: 'Running savings against MTA', board: 'Every method, scored' } })
@@ -105,7 +105,7 @@ function TrackPage({ track, data, section, total, next, onNext, model, setContex
     replay: (
       <Card key="replay" {...views.card('replay')} title={fam === 'result' ? `Results: ${chosen}` : 'Running savings against what MTA actually paid'}
         sub={fam === 'result' ? `${PLAIN[chosen] ? PLAIN[chosen] + ' · ' : ''}beat MTA in ${won} of ${cs.saved.length} months · ${signM(cRow['saved total'])} in total · click a table row to pick another`
-          : `Each method decided ~12 months ahead with only what was known then · shaded: ${monthLong(T.test_from)} on, held out · click a table row to add it`}
+          : `Each method decided ~12 months ahead with only what was known then · shaded: 2026 · click a table row to add it`}
         right={<span onClick={(e) => e.stopPropagation()}><Chips value={fam} onChange={(v) => { setFam(v); if (v !== 'result') setPick(null) }} options={SHOW} /></span>}>
         {fam === 'result' ? <Chart fill min={200} data={result.data} layout={result.layout} /> : (<>
         <Legend items={lines.map((l) => ({ label: l.name, color: l.color, dash: l.dash !== 'solid' }))} />
@@ -113,7 +113,7 @@ function TrackPage({ track, data, section, total, next, onNext, model, setContex
           line: { color: l.color, width: l.width, dash: l.dash }, hovertemplate: '%{y:$,.1f}M<extra>' + l.name + '</extra>' }))}
           layout={{ yaxis: { tickprefix: '$', ticksuffix: 'M', zeroline: true, zerolinecolor: INK.muted }, hovermode: 'x unified',
             shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: testAt, x1: x.at(-1), y0: 0, y1: 1, fillcolor: INK.faint, opacity: 0.18, line: { width: 0 } }],
-            annotations: [{ xref: 'x', yref: 'paper', x: testAt, y: 1, text: 'held out', showarrow: false, xanchor: 'left', yanchor: 'top', font: { size: 10, color: INK.muted } }] }} />
+            annotations: [{ xref: 'x', yref: 'paper', x: testAt, y: 1, text: '2026', showarrow: false, xanchor: 'left', yanchor: 'top', font: { size: 10, color: INK.muted } }] }} />
         </>)}
       </Card>
     ),
@@ -152,12 +152,12 @@ function TrackPage({ track, data, section, total, next, onNext, model, setContex
 
   return (
     <>
-      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Part 8 · walk-forward</span>}
-        lede={`Track ${track}, ${info.short}: ${info.what}. Every method, scored on the same past months against what MTA paid.`}
+      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Part 8 · validation 2021–26</span>}
+        lede={`Optimization vs prediction, in dollars. Track ${track}, ${info.short}: ${info.what}. Every method acts on the validation months and is scored against what MTA actually paid.`}
         right={<span className="pill">{monthLong(T.months[0])} – {monthLong(T.months.at(-1))} · {T.months.length} months</span>} />
       <div className="kpis">
         <Kpi label="Best method, 2021–2026" value={signM(best['saved total'])} foot={`${best.method} · ${signM(best['saved 2026'])} in 2026`} color={FAMILY[best.family].color} highlight />
-        <Kpi label="Best on held-out 2026" value={signM(best26['saved 2026'])} foot={best26.method} color={FAMILY[best26.family].color} />
+        <Kpi label="Best in 2026" value={signM(best26['saved 2026'])} foot={best26.method} color={FAMILY[best26.family].color} />
         <Kpi label="Best machine learning" value={signM(bestMl['saved total'])} foot={`${bestMl.method} · ${signM(bestMl['saved 2026'])} in 2026`} color={FAMILY['machine learning'].color} />
         <Kpi label="Lost money in 2026" value={`${lostOn26} of ${contenders.length}`} foot={`methods · flat 50%: ${signM(flat['saved 2026'])}`} />
         <Kpi label="Perfect foresight" value={signM(ceiling['saved total'])} foot="hindsight ceiling, not reachable" color={FAMILY.ceiling.color} />
@@ -168,7 +168,7 @@ function TrackPage({ track, data, section, total, next, onNext, model, setContex
       )}
 
       <Takeaway next={next} onNext={onNext}>
-        <b>Takeaway.</b> Best overall in Track {track}: {best.method} ({signM(best['saved total'])}, {signM(best['saved 2026'])} in 2026). {bestMl.method} was the best machine-learning model at {signM(bestMl['saved total'])}, but {lostOn26} of {contenders.length} methods lost money on the held-out 2026 months. {track === 'A'
+        <b>Takeaway.</b> Best overall in Track {track}: {best.method} ({signM(best['saved total'])}, {signM(best['saved 2026'])} in 2026). {bestMl.method} was the best machine-learning model at {signM(bestMl['saved total'])}, but {lostOn26} of {contenders.length} methods lost money in 2026. {track === 'A'
           ? 'Freeing the hedge widens both the wins and the losses.'
           : 'Keeping the 50% floor shrinks every method’s wins and losses, so mistakes cost less.'}
       </Takeaway>

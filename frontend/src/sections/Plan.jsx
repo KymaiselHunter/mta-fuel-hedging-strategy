@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Chart from '../components/Chart'
 import { BudgetCard } from './Scenarios'
+import { DecisionCard } from './DecisionTree'
 import { Card, Chips, Kpi, Legend, SectionHead, Takeaway } from '../components/ui'
 import { POLICY, SERIES, INK, SCENARIO } from '../theme'
 import { usd, pct, mgal, monthLabel } from '../format'
@@ -32,13 +33,13 @@ export default function Plan({ data, section, total, next, onNext, model, setMod
     ...others.map((n) => [n === "MTA's usual buying" ? 'MTA’s usual buying' : n, rm.today.benchmarks[n]]),
   ]
 
-  const views = usePageViews({ setContext, page: 'plan', names: { coverage: 'Today’s plan: coverage by fuel month', budget: 'Required budget by scenario and plan' } })
+  const views = usePageViews({ setContext, page: 'plan', names: { tree: 'Decision tree: which margin?', coverage: 'Today’s plan: coverage by fuel month' } })
   const focus = views.focus
   const cards = {
-    coverage: (
+    coverage: show === 'budget' ? <BudgetCard key="coverage" data={data} model={model} cardProps={views.card('coverage')} back={<Chips value={show} onChange={setShow} options={[{ value: 'chart', label: 'Coverage' }, { value: 'table', label: 'Bills' }, { value: 'budget', label: 'Budgets' }]} />} /> : (
         <Card key="coverage" {...views.card('coverage')} title={show === 'chart' ? 'Today’s plan: coverage by fuel month' : `Bill for the next ${s.horizon_months} months, by plan`}
           sub={show === 'chart' ? `Already hedged + what the model adds now · gray bar: from the Bear-only plan to the Bull-only plan · price under each month = a new hedge today · ${outside ? `${outside} of ${g.coverage.length} months outside that range` : 'every month inside that range'}` : `All 4 scenarios × 500 paths · ${mgal(t.Q)} expected gallons`}
-          right={<span onClick={(e) => e.stopPropagation()}><Chips value={show} onChange={setShow} options={[{ value: 'chart', label: 'Coverage' }, { value: 'table', label: 'Bill table' }]} /></span>}>
+          right={<span onClick={(e) => e.stopPropagation()}><Chips value={show} onChange={setShow} options={[{ value: 'chart', label: 'Coverage' }, { value: 'table', label: 'Bills' }, { value: 'budget', label: 'Budgets' }]} /></span>}>
           {show === 'chart' ? (<>
           <Legend items={[{ label: 'Already hedged', color: SERIES.budget, box: true }, { label: 'Your plan adds now', color: POLICY.risk.color, box: true },
             { label: 'Bear-only to Bull-only plan', color: INK.faint, box: true }, { label: 'MTA’s usual buying', color: POLICY.constant_50.color }, { label: '50% target', color: INK.muted, dash: true }]} />
@@ -69,13 +70,13 @@ export default function Plan({ data, section, total, next, onNext, model, setMod
           )}
         </Card>
     ),
-    budget: <BudgetCard key="budget" data={data} model={model} cardProps={views.card('budget')} />,
+    tree: <DecisionCard key="tree" data={data} model={model} setModel={setModel} cardProps={views.card('tree')} />,
   }
 
   return (
     <>
       <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook numbers · 4 scenarios</span>}
-        lede={`What to lock in now for the next 12 months. The slider starts at the Verdict’s pick (${signPct(pickMargin(rm))} on top of MTA’s 50%, from today’s futures prices); move it to see the trade-off.`}
+        lede={`Decision theory on the next 12 months: each branch is a margin on top of MTA’s 50% floor, each scenario a possible market. It starts at ${signPct(pickMargin(rm))}, the futures-based optimization that saved the most in Track B; click a branch in the table to try another.`}
         right={<span className="pill">Next {s.horizon_months} months · {monthLabel(rm.months[0].month)} – {monthLabel(rm.months.at(-1).month)}</span>} />
       {strip}
       <div className="kpis">
@@ -87,7 +88,7 @@ export default function Plan({ data, section, total, next, onNext, model, setMod
       </div>
 
       {focus ? <div className="grid fill">{cards[focus]}</div> : (<>
-      <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.15fr) minmax(0,1fr)' }}>{cards.coverage}{cards.budget}</div>
+      <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.1fr) minmax(0,1fr)' }}>{cards.tree}{cards.coverage}</div>
       </>)}
 
       <Takeaway next={next} onNext={next ? onNext : onRestart} label={next ? undefined : 'Back to the start ↺'}>

@@ -6,7 +6,7 @@ import { usd, pct, monthLabel } from '../format'
 import { DIALS, SCEN, SCEN_KEY, fmtM, planAt, totals } from '../riskModel'
 
 // Budget-by-scenario card for the Decision page: the plan tested against each price scenario on its own.
-export function BudgetCard({ data, model, cardProps }) {
+export function BudgetCard({ data, model, cardProps, back }) {
   const rm = data.risk_model
   const s = rm.settings
   const g = planAt(rm, model)
@@ -25,9 +25,10 @@ export function BudgetCard({ data, model, cardProps }) {
 
   const [show, setShow] = useState('chart')
   return (
-        <Card {...cardProps} title={show === 'chart' ? `Budget needed for the next ${s.horizon_months} months, by scenario and plan` : 'Best plan if you knew the future'}
+        <Card {...cardProps} title={show === 'chart' ? 'Budget by scenario' : 'Best plan if known'}
           sub={show === 'chart' ? 'Budget needed = the bad-year bill (worst 1 in 20) if that scenario happens · dashed line = MTA’s adopted budget' : `Cheapest on average if that scenario were certain · same ${pct(s.min_new)}–${pct(s.max_coverage_effective)} bounds`}
-          right={<span onClick={(e) => e.stopPropagation()}><Chips value={show} onChange={setShow} options={[{ value: 'chart', label: 'Budgets' }, { value: 'known', label: 'If you knew the future' }]} /></span>}>
+          right={<span onClick={(e) => e.stopPropagation()} style={{ display: 'flex', gap: 6 }}>{back || <Chips value={show} onChange={setShow} options={[{ value: 'chart', label: 'Budgets' }, { value: 'known', label: 'If known' }]} />}</span>}>
+          {back && <div onClick={(e) => e.stopPropagation()} style={{ margin: '2px 0 4px' }}><Chips value={show} onChange={setShow} options={[{ value: 'chart', label: 'Budgets' }, { value: 'known', label: 'If known' }]} /></div>}
           {show === 'chart' ? (<>
           <Legend items={plans.map((p) => ({ label: p.name, color: p.color, box: true }))} />
           <Chart fill min={130} data={plans.map((p) => ({ x: SCEN, y: SCEN.map((n) => p.v(n) / 1e6), type: 'bar', name: p.name, marker: { color: p.color },

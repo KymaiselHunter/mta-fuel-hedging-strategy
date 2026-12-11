@@ -56,7 +56,7 @@ export const GUIDE = {
     }
   },
   plan: (d) => ({
-    what: `Decision: what to lock in for the next ${d.risk_model.settings.horizon_months} months. Each month is topped up to 50% plus the margin in “Your model”, which starts at the Verdict’s pick (the futures tilt leaning toward a spike, applied to today’s futures prices). The card on the right tests the plan against each of the four price scenarios: the budget a bad year would need, compared with no new hedges, MTA’s usual buying and a 50% target.`,
+    what: `Decision theory for the next ${d.risk_model.settings.horizon_months} months. The decision (square) is the margin on top of MTA’s 50% floor; the chance node (circle) is which of four price scenarios happens; the leaf is the 12-month bill. Pick a rule (expected value, worst case, least regret, steadiest past) to roll the tree back; click a table row to use a margin. It starts at the futures-based optimization that saved the most in Track B. Right: the plan month by month, its bills, and the budget each scenario would need.`,
     data: 'Notebook Part 7: target coverage = 50% + margin per month, on top of the hedges MTA already holds.',
     limits: [
       `Every month gets at least ${pct(d.risk_model.settings.min_new)} new and at most ${pct(d.risk_model.settings.max_coverage_effective)} total coverage (fuel volume can miss by ±${pct(d.risk_model.settings.volume_range)}).`,
@@ -64,9 +64,19 @@ export const GUIDE = {
     ],
   }),
   models: (d) => ({
-    what: 'Before any hedging: how well does each forecast predict the diesel price? Every model predicts what a fuel month will cost, at the moment MTA had to decide, and is scored in $/gal (RMSE, MAE, R²) and on direction (up or down vs the hedge price, AUC). Train = in-sample 2012–2025; backtest = 2021–2025 walk-forward; test = 2026, held out. The baseline simply trusts the hedge price.',
+    what: 'How well does each forecast predict the diesel price a month will pay, at the moment MTA had to decide? Every model learns once from 2012–2020 (train) and is judged on MTA’s 2021–2026 months (validation), in $/gal (RMSE, R²) and on direction. The baseline trusts the hedge price. Top chart: the training months; bottom: the validation months.',
     data: `${d.risk_model.tracks.rows} monthly decisions since ${d.risk_model.tracks.first.slice(0, 4)}; five signals: diesel change over 3 and 12 months, volatility, price vs its 5-year average, and the gap between the hedge price and diesel.`,
-    limits: ['About 170 examples is very little for machine learning, so the models overfit.', 'The 2026 test months all moved the same way, so test AUC cannot be computed.'],
+    limits: ['About 170 examples is very little for machine learning, so the models overfit.', 'Before 2021 there is no MTA hedge price, so the futures gap is zero in every training month.'],
+  }),
+  toolkit: (d) => ({
+    what: 'Each class technique, tuned and inspected like the course notebooks: coefficients for linear and logistic regression, error vs k for KNN, error vs depth for the decision tree, the neural network’s loss curve, and the smoothing weight and window. Right: which signals each model leans on (permutation importance).',
+    data: `Train 2012–${d.risk_model.class_eval.train_end} (${d.risk_model.class_eval.train_n} months) · validation 2021–2026 (${d.risk_model.class_eval.val_n} months). Errors in $/gal.`,
+    limits: ['Feature importance is measured on the training data.', 'Tuning curves use the validation months, so picking the best setting from them slightly flatters it.'],
+  }),
+  classify: (d) => ({
+    what: 'The hedge only needs the direction, so every forecast becomes an up/down call (“up” = diesel ends above the hedge price, so locking in pays off). Left: the confusion matrix on train and validation. Right: the classification report (accuracy, precision, recall, F1, AUC) or the ROC curves.',
+    data: `Validation: ${Math.round(d.risk_model.class_eval.val_up * 100)}% of months were up.`,
+    limits: ['With 70 validation months, one or two calls move accuracy by a few points.'],
   }),
   verdict: () => ({
     what: 'An Analytic Hierarchy Process (AHP) over the strongest strategies from Tracks A and B plus MTA as it is. You compare five criteria two at a time (savings, the held-out 2026 test, steadiness, worst month, simplicity); the page turns those comparisons into weights, checks their consistency, and ranks the strategies live.',
@@ -79,7 +89,7 @@ export const GUIDE = {
     limits: ['About 170 examples is very little for machine learning, so models overfit easily.', 'Diesel mostly rose over 2021–2026, which favours hedging more; a falling market would flip some rankings.'],
   }),
   trackB: (d) => ({
-    what: 'Track B, 50% + margin: the same methods, but MTA keeps its 50% and each method only chooses the extra margin (−20% to +20%). The dashed line is the margin from “Your model” on Plan.',
+    what: 'Track B, 50% + margin: the same methods, but MTA keeps its 50% and each method only chooses the extra margin on top (0% to +20%, never below 50%). The dashed line is the margin from “Your model” on Plan.',
     data: `The same ${d.risk_model.tracks.months.length} months and walk-forward forecasts as Track A.`,
     limits: ['The held-out window is 10 months with a price spike: a check, not proof.', 'Margins are added at each decision report’s hedge price; MTA’s own later purchases stay as they were.'],
   }),
