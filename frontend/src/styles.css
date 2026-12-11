@@ -1053,3 +1053,6 @@ table.xl thead .xl-row, table.xl .xl-corner { left: 0; z-index: 2; position: sti
 .g-pages li { margin-bottom: 4px; }
 .intro, .pages, .dsets { flex: 1 1 0; }
 @media (max-height: 800px) { .dset-who, .dset-used { display: none; } .pages-row { padding: 1px 6px; } .pages-t { line-height: 1.15; } .pages-t span { font-size: 11px; } .pages { gap: 2px; } .pages-era-name { margin: 0; } .intro p { font-size: 12.5px; } .intro { gap: 6px; } }
+.stack { display: flex; flex-direction: column; gap: 12px; min-height: 0; min-width: 0; }
+.stack > .card { flex: 1 1 0; min-height: 0; }
+.pick-box.round { border-radius: 50%; }

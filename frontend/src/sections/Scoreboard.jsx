@@ -22,8 +22,9 @@ export default function Scoreboard({ data, section, total, next, onNext, setCont
   const perf = Object.fromEntries(T.perf.table.map((r) => [r.model, r]))
   const [track, setTrack] = useState('B')
   const [metric, setMetric] = useState('saved total')
-  const [view, setView] = useState('months')
-  const [pick, setPick] = useState(null)
+  const [view, setView] = useState('lines')
+  const [shown, setShown] = useState(null)
+  const [allLines, setAllLines] = useState(false)
   const both = track === 'AB'
   const tk = both ? 'B' : track
   const all = T.table.filter((r) => r.track === tk)
@@ -39,24 +40,23 @@ export default function Scoreboard({ data, section, total, next, onNext, setCont
   const wy = (r) => (risk[r.method] ? risk[r.method].worstYear : -1e12)
   const tableRows = [...all].sort((a, b) => (view === 'risk' ? wy(b) - wy(a) : b[metric] - a[metric]))
   const worse = contenders.filter((r) => r['saved total'] < -5e4).length, lostYear = contenders.filter((r) => wy(r) < -5e4).length
-  const views = usePageViews({ setContext, page: 'scoreboard', names: { bars: 'Saved vs MTA, every method', table: 'When did each method help?' } })
+  const views = usePageViews({ setContext, page: 'scoreboard', names: { bars: 'Saved vs MTA, every method', table: 'How much each method locked in' } })
   const focus = views.focus
   const mLabel = { 'saved total': 'saved 2021–2026', 'saved 2021-25': 'saved 2021–25', 'saved 2026': 'saved in 2026' }[metric]
-  // Month by month: the picked method's saving vs MTA each validation month (green = helped, red = cost).
+  // How much each method locked in: MTA's line vs up to three picked methods (or every method at once).
   const methods = sorted.filter((r) => r.method !== 'MTA as reported').map((r) => r.method)
-  const sel = pick && methods.includes(pick) ? pick : winner.method
-  const step = (d) => setPick(methods[(methods.indexOf(sel) + d + methods.length) % methods.length])
-  const sv = T.series[tk][sel]?.saved || []
+  const LINE = ['#7c3aed', '#d97706', '#0891b2']
+  const picks = (shown || [winner.method]).filter((x) => methods.includes(x))
+  const sel = picks[0] || winner.method
+  const toggle = (x) => { setShown((p) => { const cur = (p || [winner.method]).filter((y) => methods.includes(y)); return cur.includes(x) ? cur.filter((y) => y !== x) : [...cur, x].slice(-3) }); setView('lines') }
   const xm = T.months.map(toDate)
-  let run = 0; const cum = sv.map((v) => (run += v) / 1e6)
-  const nHelp = sv.filter((v) => v > 5e3).length, nCost = sv.filter((v) => v < -5e3).length
-  const k = risk[sel]
+  const mtaCov = T.series.A['MTA as reported'].coverage
   const rowOf = (tr, m) => T.table.find((r) => r.track === tr && r.method === m)
 
   const cards = {
     bars: (
       <Card key="bars" {...views.card('bars')} title="Saved vs MTA"
-        sub={`${both ? 'Free hedge (0–95%) vs 50% floor + up to 20%, side by side' : track === 'A' ? 'Free hedge: each method picks any coverage from 0% to 95%' : '50% floor: MTA’s 50% kept, each method adds 0 to 20% on top'} · MTA actual = $0 · green = beat MTA, red = worse · striped = knows the future (ceiling) · click a bar to see its months`}>
+        sub={`${both ? 'Free hedge (0–95%) vs 50% floor + up to 20%, side by side' : track === 'A' ? 'Free hedge: each method picks any coverage from 0% to 95%' : '50% floor: MTA’s 50% kept, each method adds 0 to 20% on top'} · MTA actual = $0 · green = beat MTA, red = worse · striped = knows the future (ceiling) · click bars to compare their hedging on the right`}>
         <div onClick={(e) => e.stopPropagation()} style={{ margin: '0 0 4px', display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
           <span className="chip-lbl">Rule</span><Chips value={track} onChange={setTrack} options={[{ value: 'A', label: 'Free hedge' }, { value: 'B', label: '50% floor' }, { value: 'AB', label: 'Compare' }]} />
           <span className="chip-lbl">Period</span><Chips value={metric} onChange={setMetric} options={[{ value: 'saved total', label: '2021–26' }, { value: 'saved 2026', label: '2026 spike' }]} />
@@ -67,13 +67,13 @@ export default function Scoreboard({ data, section, total, next, onNext, setCont
             text: ms.map((m) => (m === 'MTA as reported' ? '' : signM(rowOf(t, m)[metric]))), textposition: 'outside', cliponaxis: false, textfont: { size: 10, color: ms.map((m) => (rowOf(t, m)[metric] < -5e4 ? BAD : rowOf(t, m)[metric] > 5e4 ? GOOD : INK.muted)) }, hovertemplate: `${TRACK_NAME[t]}: %{x:$,.1f}M<extra>%{y}</extra>` })
           const v = ms.flatMap((m) => ['A', 'B'].map((t) => rowOf(t, m)[metric] / 1e6)), lo = Math.min(0, ...v), hi = Math.max(0, ...v)
           return (<><Legend items={[{ label: TRACK_NAME.A, color: '#f59e0b', box: true }, { label: TRACK_NAME.B, color: '#7c3aed', box: true }]} />
-            <Chart fill min={180} onSelect={(p) => { const m = ms[p.pointIndex]; if (m && m !== "MTA as reported") setPick(m) }} data={[tr('A', '#f59e0b'), tr('B', '#7c3aed')]}
+            <Chart fill min={180} onSelect={(p) => { const m = ms[p.pointIndex]; if (m && m !== "MTA as reported") toggle(m) }} data={[tr('A', '#f59e0b'), tr('B', '#7c3aed')]}
               layout={{ barmode: 'group', bargap: 0.25, hovermode: 'closest', margin: { l: 170, r: 50 }, yaxis: { autorange: 'reversed', tickfont: { size: 10.5 } },
                 xaxis: { range: [lo - (hi - lo) * 0.2, hi + (hi - lo) * 0.18], nticks: 4, tickprefix: '$', ticksuffix: 'M', zeroline: true, zerolinecolor: INK.text } }} /></>)
         })() : (<>
         <Legend items={Object.entries(FAMILY).map(([k, f]) => ({ label: f.label, color: f.color, box: true }))} />
-        <Chart fill min={180} onSelect={(p) => { const r = sorted[p.pointIndex]; if (r && r.method !== "MTA as reported") { setPick(r.method); setView("months") } }} data={[{ type: 'bar', orientation: 'h', y: sorted.map((r) => nice(r.method)), x: sorted.map((r) => r[metric] / 1e6),
-          marker: { color: sorted.map((r) => (r.method === 'MTA as reported' ? INK.text : FAMILY[r.family].color)), opacity: sorted.map((r) => (r.family === 'ceiling' ? 0.45 : r.method === sel ? 1 : 0.8)), line: { color: INK.text, width: sorted.map((r) => (r.method === sel ? 2 : 0)) }, pattern: { shape: sorted.map((r) => (r.family === 'ceiling' ? '/' : '')) } },
+        <Chart fill min={180} onSelect={(p) => { const r = sorted[p.pointIndex]; if (r && r.method !== "MTA as reported") toggle(r.method) }} data={[{ type: 'bar', orientation: 'h', y: sorted.map((r) => nice(r.method)), x: sorted.map((r) => r[metric] / 1e6),
+          marker: { color: sorted.map((r) => (r.method === 'MTA as reported' ? INK.text : FAMILY[r.family].color)), opacity: sorted.map((r) => (r.family === 'ceiling' ? 0.45 : picks.includes(r.method) ? 1 : 0.8)), line: { color: INK.text, width: sorted.map((r) => (picks.includes(r.method) ? 2 : 0)) }, pattern: { shape: sorted.map((r) => (r.family === 'ceiling' ? '/' : '')) } },
           text: sorted.map((r) => (r.method === 'MTA as reported' ? '$0' : signM(r[metric]))), textposition: 'outside', cliponaxis: false,
           textfont: { color: sorted.map((r) => (r[metric] < -5e4 ? BAD : r[metric] > 5e4 ? GOOD : INK.muted)), size: 11 }, hovertemplate: '%{y}: %{x:$,.1f}M<extra></extra>' }]}
           layout={{ hovermode: 'closest', margin: { l: 170, r: 50 }, yaxis: { autorange: 'reversed', tickfont: { size: 10.5 } }, xaxis: { range: (() => { const v = sorted.map((r) => r[metric] / 1e6), lo = Math.min(0, ...v), hi = Math.max(0, ...v), pad = (hi - lo) * 0.16; return [lo < 0 ? lo - (hi - lo) * 0.26 : -pad * 0.15, hi + pad] })(), nticks: 4, tickprefix: '$', ticksuffix: 'M', zeroline: true, zerolinecolor: INK.text } }} />
@@ -82,26 +82,22 @@ export default function Scoreboard({ data, section, total, next, onNext, setCont
       </Card>
     ),
     table: (
-      <Card key="table" {...views.card('table')} title={view === 'months' ? `When did it help? ${nice(sel)}` : view === 'risk' ? 'Downside risk vs MTA' : 'Forecast skill vs decision skill'}
-        right={<span onClick={(e) => e.stopPropagation()}><Chips value={view} onChange={setView} options={[{ value: 'months', label: 'Month by month' }, { value: 'risk', label: 'Risk' }, { value: 'skill', label: 'Skill' }]} /></span>}
-        sub={view === 'months' ? `${TRACK_NAME[tk]} · each bar = what this method saved (green) or cost (red) vs MTA that month · line = running total` : view === 'risk' ? 'Safest first, ranked by worst calendar year vs MTA (2026 = Jan–Oct) · red = lost money against MTA' : '# = rank among real strategies · every method decides without knowing the future except perfect foresight · optimization makes no price forecast, so it has no price miss'}>
-        {view === 'months' ? (<>
+      <Card key="table" {...views.card('table')} title={view === 'lines' ? 'How much each method locked in vs MTA' : view === 'risk' ? 'Downside risk vs MTA' : 'Forecast skill vs decision skill'}
+        right={<span onClick={(e) => e.stopPropagation()}><Chips value={view} onChange={setView} options={[{ value: 'lines', label: 'Hedging' }, { value: 'risk', label: 'Risk' }, { value: 'skill', label: 'Skill' }]} /></span>}
+        sub={view === 'lines' ? `${TRACK_NAME[tk]} · share of each month’s fuel locked in · black = MTA actual · click up to 3 bars on the left to compare · one method in depth on the next page` : view === 'risk' ? 'Safest first, ranked by worst calendar year vs MTA (2026 = Jan–Oct) · red = lost money against MTA' : '# = rank among real strategies · every method decides without knowing the future except perfect foresight · optimization makes no price forecast, so it has no price miss'}>
+        {view === 'lines' ? (<>
           <div className="mstep" onClick={(e) => e.stopPropagation()}>
-            <button className="chip" onClick={() => step(-1)} aria-label="Previous method">‹</button>
-            <select value={sel} onChange={(e) => setPick(e.target.value)} aria-label="Method">{methods.map((m) => <option key={m} value={m}>{nice(m)}</option>)}</select>
-            <button className="chip" onClick={() => step(1)} aria-label="Next method">›</button>
-            <span className="mstep-sum"><b style={{ color: gr(cum.at(-1) * 1e6) }}>{signM(cum.at(-1) * 1e6)}</b> total · <b style={{ color: 'var(--good)' }}>{nHelp}</b> months helped · <b style={{ color: 'var(--bad)' }}>{nCost}</b> cost{k ? <> · worst year <b style={{ color: gr(k.worstYear) }}>{signM(k.worstYear)}</b> ({k.worstYearLabel})</> : null}</span>
+            <Chips value={allLines ? 'all' : 'picked'} onChange={(v) => setAllLines(v === 'all')} options={[{ value: 'picked', label: 'Picked' }, { value: 'all', label: 'All methods' }]} />
+            <span className="mstep-sum">{picks.map((x, i) => <span key={x} style={{ marginRight: 10 }}><span className="fdot" style={{ background: LINE[i] }} /><b>{nice(x)}</b> <span style={{ color: gr(rowOf(tk, x)[metric]) }}>{signM(rowOf(tk, x)[metric])}</span></span>)}</span>
           </div>
           <Chart fill min={170} data={[
-            { x: xm, y: sv.map((v) => v / 1e6), type: 'bar', marker: { color: sv.map((v) => (v >= 0 ? GOOD : BAD)) }, name: 'That month', hovertemplate: '%{x|%b %Y}: %{y:$,.2f}M<extra></extra>' },
-            { x: xm, y: cum, type: 'scatter', mode: 'lines', yaxis: 'y2', line: { color: INK.text, width: 2 }, name: 'Running total', hovertemplate: 'running %{y:$,.1f}M<extra></extra>' },
-          ]} layout={{ hovermode: 'x unified', showlegend: false, margin: { r: 50 }, bargap: 0.15,
-            yaxis: { tickprefix: '$', ticksuffix: 'M', zeroline: true, zerolinecolor: INK.text, title: { text: 'that month', font: { size: 10 } } },
-            yaxis2: { overlaying: 'y', side: 'right', tickprefix: '$', ticksuffix: 'M', showgrid: false, zeroline: false, title: { text: 'running total', font: { size: 10 } } },
-            xaxis: { tickformat: '%Y' },
+            ...(allLines ? methods.filter((x) => !picks.includes(x) && T.series[tk][x]).map((x) => ({ x: xm, y: T.series[tk][x].coverage, type: 'scatter', mode: 'lines', line: { color: rgba(FAMILY[rowOf(tk, x).family].color, 0.35), width: 1, shape: 'hv' }, name: nice(x), hovertemplate: `${nice(x)} %{y:.0%}<extra></extra>` })) : []),
+            { x: xm, y: mtaCov, type: 'scatter', mode: 'lines', line: { color: INK.text, width: 2.5, shape: 'hv' }, name: 'MTA', hovertemplate: 'MTA %{y:.0%}<extra></extra>' },
+            ...picks.map((x, i) => ({ x: xm, y: T.series[tk][x].coverage, type: 'scatter', mode: 'lines', line: { color: LINE[i], width: 2.2, shape: 'hv' }, name: nice(x), hovertemplate: `${nice(x)} %{y:.0%}<extra></extra>` })),
+          ]} layout={{ hovermode: 'x unified', showlegend: false, yaxis: { tickformat: '.0%', range: [0, 1] }, xaxis: { tickformat: '%Y' },
             shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: toDate('2026-01'), x1: xm.at(-1), y0: 0, y1: 1, fillcolor: rgba(INK.muted, 0.08), line: { width: 0 } }],
             annotations: [{ x: toDate('2026-01'), yref: 'paper', y: 1, text: '2026 spike', showarrow: false, xanchor: 'left', yanchor: 'top', font: { size: 10 } }] }} />
-          <div className="note" style={{ marginTop: 4 }}><b>{nice(sel)}</b>: {PLAIN[sel] || T.table.find((r) => r.method === sel)?.note}. Click a bar on the left, or step with ‹ ›, to go through every method.</div>
+          <div className="note" style={{ marginTop: 4 }}><b>{nice(sel)}</b>: {PLAIN[sel] || T.table.find((r) => r.method === sel)?.note}.</div>
         </>) : (<>
         <div className="scroll">
           <table className="t tight numnowrap">

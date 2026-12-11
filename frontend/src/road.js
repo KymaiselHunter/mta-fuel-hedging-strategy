@@ -27,7 +27,7 @@ export function roadAnswers(d) {
     market: `Diesel is ${usd(rm.settings.spot)}/gal. Four price scenarios (Hedge price, Bear, Bull, Flat) show what the next 12 months could cost.`,
     models: `No model predicts the price better than the market: trusting the hedge price misses by ${usd(base)}/gal, the best model (${bestModel.model.toLowerCase()}) by ${usd(bestModel['val rmse'])}.`,
     riskopt: 'A risk-aware optimizer needs no forecast: it plans for 2,000 possible price paths and trades the average bill against a bad year.',
-    scoreboard: `Every method against MTA on 2021–26: ${bestB.method.toLowerCase()} saved the most with MTA’s 50% floor, ${signM(bestB['saved total'])}.`,
-    plan: 'Pick any method and see, month by month, how much it locked in compared with MTA and when that helped or cost money.',
+    scoreboard: `Every method against MTA on 2021–26, and how much each locked in: ${bestB.method.toLowerCase()} saved the most with MTA’s 50% floor, ${signM(bestB['saved total'])}.`,
+    plan: 'One method in depth: how much it locked in each month compared with MTA, what each gallon cost, and when it helped or cost money.',
   }
 }

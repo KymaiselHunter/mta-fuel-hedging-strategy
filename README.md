@@ -119,8 +119,8 @@ The navbar is a timeline from data, through the past and today, to prediction an
 | 05 | Market today | What MTA holds now, the new-hedge prices and the four price scenarios |
 | 06 | Forecasts | Each forecasting model on one timeline: training months, then validation months |
 | 07 | Risk-aware optimization | How the optimizer decides without a forecast, the risk dial, and what each setting locked in |
-| 08 | Scoreboard | Every method scored in dollars against MTA, by rule and period, with risk and skill views |
-| 09 | Decision | Pick up to three methods: MTA's locked-in line vs each method's, with monthly savings behind, and the next 12 months |
+| 08 | Scoreboard | Every method side by side: saved vs MTA by rule and period, how much each locked in month by month, downside risk and forecast vs decision skill |
+| 09 | Method deep dive | One method vs MTA: how much it locked in each month, what each gallon cost, the months it helped or cost money, and its next 12 months |
 
 Each page has a takeaway and a **Next** button. The **hedging assistant** on the right explains every page
 and every chart and answers suggested questions with prepared text built from this notebook run. Custom
