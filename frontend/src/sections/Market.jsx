@@ -144,8 +144,9 @@ export default function Market({ data, section, total, next, onNext, setContext 
           yaxis: { tickprefix: '$', tickformat: '.0f', nticks: 3 },
           annotations: ['Bear', 'Bull'].map((n) => ({ x: steps.at(-1), y: sc.centres[n].at(-1), text: `<b>${n}</b>`, showarrow: false, xanchor: 'left', xshift: 4, font: { size: 11, color: color(n) } })) }} />}
         <ul className="made-steps">
-          <li><b style={{ color: color('Bear') }}>Bear</b>: only 1 in 10 past outcomes fell further. <b style={{ color: color('Bull') }}>Bull</b>: only 1 in 10 rose more.</li>
-          <li><b>Flat</b>: today’s price every month. <b>Hedge price</b>: the price MTA would pay today to lock in each month.</li>
+          <li><b>1.</b> Every past month diesel was this expensive: where it went next (gray), scaled to today.</li>
+          <li><b>2.</b> <b style={{ color: color('Bull') }}>Bull</b> = 90th percentile of those (1 in 10 rose more), <b style={{ color: color('Bear') }}>Bear</b> = 10th. <b>Flat</b> = today’s price. <b>Hedge price</b> = the market’s price for each month.</li>
+          <li><b>3.</b> 500 random paths around each line, with real monthly bounce: the worst 5% = the “bad year”.</li>
         </ul>
       </Card>
     ),

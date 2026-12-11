@@ -13,11 +13,12 @@ import { TrackA, TrackB } from './sections/Tracks'
 import Verdict from './sections/Verdict'
 import Models from './sections/Models'
 import Scoreboard from './sections/Scoreboard'
+import Overview from './sections/Overview'
 import ModelStrip from './components/ModelStrip'
 import { GuideSlot } from './components/ui'
 import { defaultModel, marginAt, signPct } from './riskModel'
 
-const VIEWS = { explore: Explore, optimization: Optimization, result: Result, market: Market, plan: Plan, models: Models, scoreboard: Scoreboard, trackA: TrackA, trackB: TrackB, verdict: Verdict }
+const VIEWS = { overview: Overview, explore: Explore, optimization: Optimization, result: Result, market: Market, plan: Plan, models: Models, scoreboard: Scoreboard, trackA: TrackA, trackB: TrackB, verdict: Verdict }
 const THEME_KEY = 'fh-theme'
 const CHAT_KEY = 'fh-chat' // the conversation survives a reload of this tab (sessionStorage), not a new tab
 
@@ -89,7 +90,7 @@ export default function App() {
           {payload && (
             <GuideSlot.Provider value={guideSlot}><View data={payload} section={section} total={SECTIONS.length} setContext={setContext} model={model} setModel={setModel}
               strip={section.model && model ? <ModelStrip rm={payload.risk_model} model={model} setModel={setModel} /> : null}
-              next={SECTIONS[active + 1]?.name} onNext={() => go(active + 1)} onRestart={() => go(0)} /></GuideSlot.Provider>
+              next={SECTIONS[active + 1]?.name} onNext={() => go(active + 1)} onRestart={() => go(0)} onGo={go} /></GuideSlot.Provider>
           )}
         </main>
         <Assistant section={section} context={section.model && model ? { ...(context || {}), label: [context?.label, (() => { const g = marginAt(payload.risk_model, model); return `plan: 50% + ${signPct(g.margin)} margin = ${Math.round(g.total * 100)}% locked in` })()].filter(Boolean).join(' · ') } : context} history={history} setHistory={setHistory} data={payload} slotRef={setGuideSlot} />

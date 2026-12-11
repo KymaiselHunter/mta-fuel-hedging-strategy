@@ -44,6 +44,11 @@ export const GUIDE = {
       'Perfect foresight is a benchmark: it knew every month’s price in advance.',
     ],
   }),
+  overview: (d) => ({
+    what: 'The question this dashboard answers, and the road to the answer: what happened (Data), the best possible in hindsight (Optimization, Result), where MTA stands today (Market today), whether models can predict the price (Forecasts), which method saves the most against MTA (Scoreboard), and what to lock in next (Decision). Click any stop to go there.',
+    data: `MTA’s monthly fuel hedge reports (Dec 2020 – ${monthLong(d.meta.latest_report)}), NY Harbor diesel prices from FRED (2006–2026), and the notebook’s models.`,
+    limits: ['Every dollar figure is against what MTA actually paid, on NY Harbor prices before delivery charges.'],
+  }),
   market: (d) => {
     const rm = d.risk_model, s = rm.settings
     return {
@@ -56,7 +61,7 @@ export const GUIDE = {
     }
   },
   plan: (d) => ({
-    what: `Decision theory for the next ${d.risk_model.settings.horizon_months} months. The decision (square) is the margin on top of MTA’s 50% floor; the chance node (circle) is which of four price scenarios happens; the leaf is the 12-month bill. Pick a rule (expected value, worst case, least regret, steadiest past) to roll the tree back; click a table row to use a margin. It starts at the futures-based optimization that saved the most in Track B. Right: the plan month by month, its bills, and the budget each scenario would need.`,
+    what: `Decision theory for the next ${d.risk_model.settings.horizon_months} months. The decision (square) is the margin on top of MTA’s 50% floor; the chance node (circle) is which of four price scenarios happens; the leaf is the 12-month bill. Pick a rule (expected value, worst case, least regret, steadiest past) to roll the tree back; click a table row to use a margin. It starts at the futures-based optimization that saved the most in the 50% floor + margin rule. Right: the plan month by month, its bills, and the budget each scenario would need.`,
     data: 'Notebook Part 7: target coverage = 50% + margin per month, on top of the hedges MTA already holds.',
     limits: [
       `Every month gets at least ${pct(d.risk_model.settings.min_new)} new and at most ${pct(d.risk_model.settings.max_coverage_effective)} total coverage (fuel volume can miss by ±${pct(d.risk_model.settings.volume_range)}).`,
@@ -69,7 +74,7 @@ export const GUIDE = {
     limits: ['About 170 examples is very little for machine learning, so the models overfit.', 'Before 2021 there is no MTA hedge price, so the futures gap is zero in every training month.'],
   }),
   scoreboard: (d) => ({
-    what: 'One yardstick for optimization and prediction: every method makes MTA’s hedging decisions on the 2021–2026 validation months, which no model trained on, and is scored in dollars against what MTA actually paid. Track A lets each method choose 0–95% coverage; Track B keeps MTA’s 50% floor and lets it add 0 to +20%. The table puts forecast skill (price miss, right direction) next to decision skill (dollars saved).',
+    what: 'One yardstick for optimization and prediction: every method makes MTA’s hedging decisions on the 2021–2026 validation months, which no model trained on, and is scored in dollars against what MTA actually paid. Free hedge (0–95%) lets each method choose 0–95% coverage; 50% floor + up to 20% keeps MTA’s 50% floor and lets it add 0 to +20%. The table puts forecast skill (price miss, right direction) next to decision skill (dollars saved).',
     data: `${d.risk_model.tracks.months.length} validation months, MTA’s reported coverage, hedge prices and fuel volumes.`,
     limits: ['Optimization makes no price forecast, so it has no price-miss score.', 'Six years of months: one big 2022 spike drives a lot of the totals.'],
   }),

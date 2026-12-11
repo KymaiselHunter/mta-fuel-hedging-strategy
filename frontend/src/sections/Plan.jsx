@@ -76,7 +76,7 @@ export default function Plan({ data, section, total, next, onNext, model, setMod
   return (
     <>
       <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook numbers · 4 scenarios</span>}
-        lede={`Decision theory on the next 12 months: each branch is a margin on top of MTA’s 50% floor, each scenario a possible market. It starts at ${signPct(pickMargin(rm))}, the futures-based optimization that saved the most in Track B; click a branch in the table to try another.`}
+        lede={`What should MTA lock in for the next 12 months? Keep its 50% and add a margin on top. Each row shows what a margin saves or costs in each price scenario. It starts at ${signPct(pickMargin(rm))}, the best rule from the Scoreboard; click a row to try another.`}
         right={<span className="pill">Next {s.horizon_months} months · {monthLabel(rm.months[0].month)} – {monthLabel(rm.months.at(-1).month)}</span>} />
       {strip}
       <div className="kpis">

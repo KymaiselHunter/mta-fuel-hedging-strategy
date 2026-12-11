@@ -11,7 +11,7 @@ import { usePageViews } from '../components/Filters'
 // Baseline: "the hedge price is right" (no change), the futures market's own forecast.
 export const FAM_COLOR = { baseline: INK.muted, smoothing: '#0891b2', 'machine learning': '#d97706', optimization: '#7c3aed' }
 export const PLAIN = {
-  'Hedge price is right (baseline)': 'assumes diesel will cost what the futures market charges today',
+  'Hedge price is right (baseline)': 'assumes diesel will cost what MTA’s hedge price says: the market’s own price today for that future month',
   'Moving average (12 months)': 'smoothing: next price = the average of the last 12 months',
   'Exponential smoothing': 'smoothing: a weighted average of past prices, newest months count most',
   'Linear regression': 'a straight-line fit on 5 market signals (momentum, volatility, price level, futures gap)',
@@ -20,7 +20,7 @@ export const PLAIN = {
   'Decision tree': 'splits past months into groups by simple yes/no rules on the signals',
   'Neural network': '8 hidden neurons learning curved patterns in the same signals',
 }
-export const short = (n) => n.replace('Hedge price is right (baseline)', 'Hedge price (baseline)').replace('Moving average (12 months)', 'Moving average')
+export const short = (n) => n.replace('Hedge price is right (baseline)', 'Market’s hedge price (baseline)').replace('Moving average (12 months)', 'Moving average')
 const TRAIN_C = '#94a3b8', VAL_C = '#2563eb'
 
 export default function Models({ data, section, total, next, onNext, setContext }) {
@@ -35,11 +35,11 @@ export default function Models({ data, section, total, next, onNext, setContext 
   const nn = rows.find((r) => r.model === 'Neural network')
   const beatBase = mlReg.filter((r) => r['val rmse'] < base['val rmse']).length
   const [pick, setPick] = useState(bestVal.model)
-  const [tab, setTab] = useState('error')
   const [view, setView] = useState('line')
   const sel = P.pred[pick] ? pick : bestVal.model
   const selC = FAM_COLOR[rows.find((r) => r.model === sel).family]
   const xv = T.months.map(toDate), xt = P.train_months.map(toDate)
+  const CL = Object.fromEntries(data.risk_model.class_eval.classify.map((c) => [c.model, c]))
   const views = usePageViews({ setContext, page: 'models', names: { board: 'Scoreboard: train vs validation', fit: 'Predicted vs actual diesel price' } })
   const focus = views.focus
   const f = (v, d = 2) => (v == null ? '–' : usd(v, d))
@@ -52,7 +52,7 @@ export default function Models({ data, section, total, next, onNext, setContext 
   const fitViews = {
     line: {
       sub: `${short(sel)}: what it predicted each month would cost, at decision time, vs what diesel actually cost · top: training months it learned from · bottom: validation months it never saw`,
-      legend: [{ label: 'Actual diesel', color: INK.text }, { label: `${short(sel)} predicted`, color: selC }, { label: 'Hedge price (baseline)', color: INK.muted, dash: true }],
+      legend: [{ label: 'Actual diesel', color: INK.text }, { label: `${short(sel)} predicted`, color: selC }, { label: 'Market’s hedge price (baseline)', color: INK.muted, dash: true }],
       chart: [
         { x: xt, y: P.train_actual, type: 'scatter', mode: 'lines', line: { color: INK.text, width: 1.8 }, xaxis: 'x', yaxis: 'y', hovertemplate: 'actual %{y:$.2f}<extra></extra>' },
         { x: xt, y: P.train_pred[sel], type: 'scatter', mode: 'lines', line: { color: selC, width: 1.8 }, xaxis: 'x', yaxis: 'y', hovertemplate: 'predicted %{y:$.2f}<extra></extra>' },
@@ -95,35 +95,38 @@ export default function Models({ data, section, total, next, onNext, setContext 
 
   const cards = {
     board: (
-      <Card key="board" {...views.card('board')} title="Scoreboard: train vs validation"
-        sub={tab === 'error' ? 'Average miss in $/gal (RMSE) and R² (1 = perfect, 0 = no better than the average, below 0 = worse) · click a row to chart it' : 'Right direction = called whether diesel would end above or below the hedge price · AUC = how well it ranks up vs down months (0.5 = coin flip)'}
-        right={<span onClick={(e) => e.stopPropagation()}><Chips value={tab} onChange={setTab} options={[{ value: 'error', label: 'Error ($/gal)' }, { value: 'dir', label: 'Direction' }]} /></span>}>
-        <div className="scroll">
-          <table className="t tight numnowrap">
-            <thead>{tab === 'error'
-              ? <tr><th>Model</th><th className="num">Train</th><th className="num">Validation</th><th className="num">R² train</th><th className="num">R² valid.</th></tr>
-              : <tr><th>Model</th><th className="num">Right, train</th><th className="num">Right, valid.</th><th className="num">AUC train</th><th className="num">AUC valid.</th></tr>}</thead>
-            <tbody>{rows.map((r) => (
-              <tr key={r.model} className={r.model === sel ? 'hl' : ''} style={{ cursor: P.pred[r.model] ? 'pointer' : 'default' }} title={PLAIN[r.model]}
-                onClick={() => P.pred[r.model] && setPick(r.model)}>
-                <td><span className="fdot" style={{ background: col(r) }} />{short(r.model)}</td>
-                {tab === 'error' ? (<>
-                  <td className="num">{f(r['train rmse'])}</td>
-                  <td className="num" style={{ fontWeight: 700, color: r['val rmse'] != null && r['val rmse'] < base['val rmse'] ? 'var(--good, #059669)' : undefined }}>{f(r['val rmse'])}</td>
-                  <td className="num">{r2(r['train r2'])}</td>
-                  <td className="num" style={{ color: r['val r2'] < 0 ? 'var(--bad, #dc2626)' : undefined }}>{r2(r['val r2'])}</td>
-                </>) : (<>
-                  <td className="num">{pc(r['train hit'])}</td>
-                  <td className="num" style={{ fontWeight: 700 }}>{pc(r['val hit'])}</td>
-                  <td className="num">{r2(r['train auc'])}</td>
-                  <td className="num">{r2(r['val auc'])}</td>
-                </>)}
-              </tr>
-            ))}</tbody>
+      <Card key="board" {...views.card('board')} title="Every model, every score: train → validation"
+        sub="Each cell: training months → validation months (bold) · green = beats the market’s hedge price · red = falls apart on new months (overfitting) · click a row to chart it">
+        <div>
+          <table className="t tight numnowrap tvt">
+            <thead>
+              <tr><th></th><th colSpan={3} className="grp">Price forecast, $/gal (regression)</th><th colSpan={4} className="grp">Up or down call (classification)</th></tr>
+              <tr><th>Model</th><th className="num" title="Root mean squared error: the typical miss, big misses count more. Lower is better.">RMSE</th><th className="num" title="Mean absolute error: the average miss. Lower is better.">MAE</th><th className="num" title="1 = perfect, 0 = no better than always guessing the average, below 0 = worse than that">R²</th>
+                <th className="num" title="Share of months where it called the direction right">Accuracy</th><th className="num" title="When it said ‘lock in’, how often that was right">Precision</th><th className="num" title="Of the months where locking in paid off, how many it caught">Recall</th><th className="num" title="Balance of precision and recall">F1</th></tr>
+            </thead>
+            <tbody>{rows.map((r) => {
+              const c = CL[r.model], isBase = r.family === 'baseline'
+              const cell = (tr, va, fmt, good, bad) => (tr == null && va == null ? <td className="num">–</td> : (
+                <td className="num"><span className="tv-t">{fmt(tr)}</span> → <b style={{ color: bad ? 'var(--bad, #dc2626)' : good ? 'var(--good, #059669)' : undefined }}>{fmt(va)}</b></td>))
+              const rm = r['val rmse'], rmT = r['train rmse']
+              return (
+                <tr key={r.model} className={r.model === sel ? 'hl' : ''} style={{ cursor: P.pred[r.model] ? 'pointer' : 'default' }} title={PLAIN[r.model]}
+                  onClick={() => P.pred[r.model] && setPick(r.model)}>
+                  <td><span className="fdot" style={{ background: col(r) }} />{short(r.model)}</td>
+                  {cell(rmT, rm, f, !isBase && rm != null && rm < base['val rmse'], rm != null && rmT != null && rm > 2.5 * rmT)}
+                  {cell(r['train mae'], r['val mae'], f, !isBase && r['val mae'] != null && r['val mae'] < base['val mae'], r['val mae'] != null && r['val mae'] > 2.5 * r['train mae'])}
+                  {cell(r['train r2'], r['val r2'], r2, false, r['val r2'] != null && r['val r2'] < 0)}
+                  {cell(c ? c.train.accuracy : r['train hit'], c ? c.val.accuracy : r['val hit'], pc, false, c && c.train.accuracy - c.val.accuracy > 0.2)}
+                  {c ? cell(c.train.precision, c.val.precision, pc, false, false) : <td className="num">–</td>}
+                  {c ? cell(c.train.recall, c.val.recall, pc, false, c.val.recall < 0.3) : <td className="num">–</td>}
+                  {c ? cell(c.train.f1, c.val.f1, r2, false, c.train.f1 - c.val.f1 > 0.25) : <td className="num">–</td>}
+                </tr>
+              )
+            })}</tbody>
           </table>
         </div>
         <div className="note" style={{ marginTop: 6 }}>
-          <b>{short(sel)}</b>: {PLAIN[sel]}. {tab === 'error' ? 'Logistic regression only predicts up or down, so it has no $/gal error; see Direction.' : 'Direction is what decides a hedge: lock in when the price is going up.'}
+          <b>{short(sel)}</b>: {PLAIN[sel]}. Logistic regression only predicts up or down, so it has no $/gal error. On validation {Math.round(data.risk_model.class_eval.val_up * 100)}% of months went up, so always saying “up” would score {Math.round(data.risk_model.class_eval.val_up * 100)}% accuracy.
         </div>
       </Card>
     ),
@@ -142,7 +145,7 @@ export default function Models({ data, section, total, next, onNext, setContext 
         lede={`How good is each price forecast? Every model learns from 2012–${P.train_end} (train) and is judged on MTA’s 2021–2026 months (validation), in $/gal.`}
         right={<span className="pill">train {P.train_months.length} months · validation {T.months.length} months</span>} />
       <div className="kpis">
-        <Kpi label="Baseline: trust the hedge price" value={`${usd(base['val rmse'], 2)}/gal`} foot="average miss on validation" color={INK.muted} highlight />
+        <Kpi label="Baseline: market’s hedge price" value={`${usd(base['val rmse'], 2)}/gal`} foot="average miss on validation" color={INK.muted} highlight />
         <Kpi label="Best model, validation" value={`${usd(bestVal['val rmse'], 2)}/gal`} foot={`${short(bestVal.model)} · R² ${r2(bestVal['val r2'])}`} color={col(bestVal)} />
         <Kpi label="Models that beat the baseline" value={`${beatBase} of ${mlReg.length}`} foot="on validation error" />
         <Kpi label="Neural network overfits" value={`R² ${r2(nn['train r2'])} → ${r2(nn['val r2'])}`} foot="train → validation" color={FAM_COLOR['machine learning']} />
@@ -150,11 +153,11 @@ export default function Models({ data, section, total, next, onNext, setContext 
       </div>
 
       {focus ? <div className="grid fill">{cards[focus]}</div> : (
-        <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1fr) minmax(0,1.1fr)' }}>{cards.board}{cards.fit}</div>
+        <><div className="grid">{cards.board}</div><div className="grid fill">{cards.fit}</div></>
       )}
 
       <Takeaway next={next} onNext={onNext}>
-        <b>Takeaway.</b> {beatBase === 0 ? 'No model forecast the price better than simply trusting the hedge price' : `${beatBase} of ${mlReg.length} models forecast the price better than trusting the hedge price`} ({usd(base['val rmse'], 2)}/gal miss on validation). The models fit their training months well and then miss on new ones: the neural network goes from R² {r2(nn['train r2'])} to {r2(nn['val r2'])}. Calling the direction is easier: {short(bestHit.model)} got {pc(bestHit['val hit'])} right.
+        <b>Takeaway.</b> {beatBase === 0 ? 'No model forecast the price better than simply trusting the market’s hedge price' : `${beatBase} of ${mlReg.length} models forecast the price better than trusting the hedge price`} ({usd(base['val rmse'], 2)}/gal miss on validation). The models fit their training months well and then miss on new ones: the neural network goes from R² {r2(nn['train r2'])} to {r2(nn['val r2'])}. Calling the direction is easier: {short(bestHit.model)} got {pc(bestHit['val hit'])} right.
       </Takeaway>
     </>
   )

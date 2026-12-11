@@ -76,7 +76,7 @@ export function DecisionCard({ data, model, setModel, cardProps }) {
   const M = rm.margin
   const probs = s.weights
   const [rule, setRule] = useState('regret')
-  const [view, setView] = useState('tree')
+  const [view, setView] = useState('simple')
   const mine = marginAt(rm, model)
   const pick = pickMargin(rm)
 
@@ -85,7 +85,7 @@ export function DecisionCard({ data, model, setModel, cardProps }) {
   const raw = picks.map((v) => marginAt(rm, { margin: v })).map((g) => {
     const m = g.margin
     const label = Math.abs(m) < 1e-9 ? 'MTA’s 50%, no margin' : `${signPct(m)} margin`
-    const sub = Math.abs(m - pick) < 1e-9 ? 'futures optimization (Track B best)' : Math.abs(m - M.default) < 1e-9 ? 'steadiest 2009–26' : m > 0 ? 'more protection' : 'MTA’s policy'
+    const sub = Math.abs(m - pick) < 1e-9 ? 'futures optimization (best on the Scoreboard)' : Math.abs(m - M.default) < 1e-9 ? 'steadiest 2009–26' : m > 0 ? 'more protection' : 'MTA’s policy'
     const bills = Object.fromEntries(SCEN.map((n) => [n, g.by_scenario[n].expected / 1e6]))
     return { key: String(m), margin: m, g, label: Math.abs(m - mine.margin) < 1e-9 ? `${label} (yours)` : label, sub, mine: Math.abs(m - mine.margin) < 1e-9,
       total: g.total, bills, ev: SCEN.reduce((a, n) => a + probs[n] * bills[n], 0), worst: Math.max(...Object.values(bills)), sd: g.backtest.long.sd }
@@ -102,10 +102,36 @@ export function DecisionCard({ data, model, setModel, cardProps }) {
   const minOf = (k) => Math.min(...branches.map((x) => x[k]))
   const stop = (el) => <span onClick={(e) => e.stopPropagation()}>{el}</span>
   return (
-    <Card {...cardProps} title="Decision tree: which margin?"
-      sub={view === 'tree' ? `Square: the margin · circle: which scenario happens (0.25 each) · triangle: the 12-month bill · bold: ${R.label.toLowerCase()}’s choice (${signPct(win.margin)})` : 'The same tree as a payoff table · $M · best in each column in bold · click a row to use it'}
-      right={stop(<Chips value={view} onChange={setView} options={[{ value: 'tree', label: 'Tree' }, { value: 'table', label: 'Table' }]} />)}>
-      {view === 'tree' ? (<>
+    <Card {...cardProps} title={view === 'simple' ? 'Which margin? What each one saves next year' : 'Decision tree: which margin?'}
+      sub={view === 'simple' ? 'Saved vs keeping MTA’s plain 50% (no margin), in each price scenario · next 12 months · green = cheaper, red = dearer · click a row to use it' : view === 'tree' ? `Square: the margin · circle: which scenario happens (0.25 each) · triangle: the 12-month bill · bold: ${R.label.toLowerCase()}’s choice (${signPct(win.margin)})` : 'The same tree as a payoff table · $M · best in each column in bold · click a row to use it'}
+      right={stop(<Chips value={view} onChange={setView} options={[{ value: 'simple', label: 'Simple' }, { value: 'tree', label: 'Tree' }, { value: 'table', label: 'Payoff table' }]} />)}>
+      {view === 'simple' ? (() => {
+        const base = branches.find((b) => Math.abs(b.margin) < 1e-9) || branches[0]
+        const picksOf = (b) => Object.entries(winners).filter(([, w]) => w.key === b.key).map(([k]) => ({ ev: 'cheapest', worst: 'safest', regret: 'least regret', past: 'steadiest' }[k]))
+        const c = (v) => (Math.abs(v) < 0.05 ? undefined : v > 0 ? 'var(--good)' : 'var(--bad)')
+        const f = (v) => (Math.abs(v) < 0.05 ? '$0' : `${v > 0 ? '+' : '−'}$${Math.abs(v).toFixed(1)}M`)
+        const head = { 'Hedge price': 'Market path', Bear: 'Crash (Bear)', Bull: 'Spike (Bull)', Flat: 'Stays (Flat)' }
+        return (<>
+          <div className="scroll">
+            <table className="t payoff simple">
+              <thead><tr><th>Lock in</th>{SCEN.map((n) => <th key={n} className="num" style={{ color: col(n) }}>{head[n]}</th>)}<th className="num">Average</th></tr></thead>
+              <tbody>{branches.map((b) => {
+                const d = Object.fromEntries(SCEN.map((n) => [n, base.bills[n] - b.bills[n]]))
+                const avg = base.ev - b.ev, p = picksOf(b)
+                return (
+                  <tr key={b.key} className={b.mine ? 'hl' : ''} style={{ cursor: 'pointer' }} onClick={() => setModel({ ...model, margin: b.margin })} title="Use this margin">
+                    <td style={b.mine ? { color: POLICY.risk.color, fontWeight: 600 } : undefined}>{pct(b.total)} <span className="fine">{Math.abs(b.margin) < 1e-9 ? 'MTA today' : signPct(b.margin)}{p.length ? ` · ${p.join(', ')}` : ''}</span></td>
+                    {SCEN.map((n) => <td key={n} className="num" style={{ color: c(d[n]) }}>{b === base ? '–' : f(d[n])}</td>)}
+                    <td className="num" style={{ color: c(avg), fontWeight: 700 }}>{b === base ? '–' : f(avg)}</td>
+                  </tr>)
+              })}</tbody>
+            </table>
+          </div>
+          <div className="note" style={{ marginTop: 8 }}>
+            <b>How to read it:</b> locking in more costs a little if prices crash and saves a lot if they spike. On the market path it is $0: a hedge bought at the market price costs what diesel is then expected to cost. The four scenarios come from Market today. The page starts at {signPct(pick)}, the rule that saved the most on the Scoreboard; switch to Tree to see the same choice as a decision tree.
+          </div>
+        </>)
+      })() : view === 'tree' ? (<>
         <div onClick={(e) => e.stopPropagation()} style={{ marginBottom: 4 }}><Chips value={rule} onChange={setRule} options={Object.entries(RULES).map(([value, r]) => ({ value, label: { ev: 'Expected', worst: 'Worst case', regret: 'Least regret', past: 'Steadiest' }[value] }))} /></div>
         <div style={{ flex: '1 1 0', minHeight: 200, position: 'relative' }}>
           <Tree branches={branches} rule={rule} winner={win.key} perfect={perfect} probs={probs} />
@@ -126,7 +152,7 @@ export function DecisionCard({ data, model, setModel, cardProps }) {
           </table>
         </div>
         <div className="note" style={{ marginTop: 8 }}>
-          The rules disagree: expected value picks {signPct(winners.ev.margin)}, worst case {signPct(winners.worst.margin)}, least regret {signPct(winners.regret.margin)}, and the steadiest past {signPct(winners.past.margin)}. The starting point ({signPct(pick)}) is the futures-based optimization that saved the most in Track B.
+          The rules disagree: expected value picks {signPct(winners.ev.margin)}, worst case {signPct(winners.worst.margin)}, least regret {signPct(winners.regret.margin)}, and the steadiest past {signPct(winners.past.margin)}. The starting point ({signPct(pick)}) is the futures-based optimization that saved the most with the 50% floor.
         </div>
       </>)}
     </Card>
