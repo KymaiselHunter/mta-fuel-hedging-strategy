@@ -8,7 +8,8 @@ const Plot = createPlotlyComponent(Plotly)
 // Chart heights are written for a ~1080px-tall window and shrink with the window height,
 // so a page's first row of charts stays above the fold on laptops and short browser windows.
 export function useHeightScale() {
-  const get = () => Math.max(0.62, Math.min(1, (window.innerHeight - 40) / 1040))
+  // Phones and tablets scroll, so charts keep their full design height there.
+  const get = () => window.innerWidth <= 1080 ? 1 : Math.max(0.62, Math.min(1, (window.innerHeight - 40) / 1040))
   const [scale, setScale] = useState(get)
   useEffect(() => {
     const onResize = () => setScale(get())

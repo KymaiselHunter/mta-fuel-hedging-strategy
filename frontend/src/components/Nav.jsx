@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { SECTIONS } from '../sections'
 
 // Station positions along the track (percent), grouped by era.
@@ -30,6 +31,12 @@ export function ThemeToggle({ value, onChange }) {
 }
 
 export default function Nav({ active, onGo, latestReport, theme, onTheme }) {
+  // Phones: the timeline becomes a row of station chips that scrolls sideways; keep the open one in view.
+  const strip = useRef(null)
+  useEffect(() => {
+    const row = strip.current, el = row?.children[active]
+    if (row && el && row.scrollWidth > row.clientWidth) row.scrollTo({ left: el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' })
+  }, [active])
   return (
     <header className="nav">
       <div className="brand">
@@ -51,6 +58,12 @@ export default function Nav({ active, onGo, latestReport, theme, onTheme }) {
             </button>
           )
         })}
+      </nav>
+      <nav className="mnav" aria-label="Pages" ref={strip}>
+        {SECTIONS.map((s, i) => (
+          <button key={s.id} className={`mstation${i === active ? ' active' : i < active ? ' passed' : ''}`} onClick={() => onGo(i)}
+            aria-current={i === active ? 'step' : undefined}><span className="mnum">{s.num}</span>{s.name}</button>
+        ))}
       </nav>
       <div className="nav-right">
         <ThemeToggle value={theme} onChange={onTheme} />

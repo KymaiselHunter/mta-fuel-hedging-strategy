@@ -20,7 +20,7 @@ let nextId = Date.now() // ids stay unique across reloads of this tab
 const SEEN_KEY = 'fh-guide-seen'
 const readSeen = () => { try { return JSON.parse(sessionStorage.getItem(SEEN_KEY)) || [] } catch { return [] } }
 
-export default function Assistant({ section, data, context, history, setHistory, slotRef }) {
+export default function Assistant({ section, data, context, history, setHistory, slotRef, open, onClose }) {
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const bodyRef = useRef(null)
@@ -171,11 +171,13 @@ export default function Assistant({ section, data, context, history, setHistory,
   const sugs = [...(guideIsLast ? [] : [SUMMARIZE]), ...(context?.suggest || PAGE[section.id])]
 
   return (
-    <aside className="chat" aria-label="Hedging assistant">
+    <aside className={`chat${open ? ' open' : ''}`} aria-label="Hedging assistant">
       <div className="chat-head">
         <div className="chat-title">
           <span className="bullet yellow">AI</span>
           <div><b>Hedging assistant</b><span>Explains each dashboard and answers questions</span></div>
+          {/* Phones and tablets: the assistant is a full-screen sheet; this closes it. */}
+          <button className="chat-close" onClick={onClose} aria-label="Close the assistant">✕</button>
         </div>
       </div>
       <div className="chat-body" ref={bodyRef}>

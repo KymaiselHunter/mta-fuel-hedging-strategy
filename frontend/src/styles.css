@@ -76,7 +76,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 960px; background: var(--bg); transition: background .2s; }
+body { margin: 0; min-width: 320px; background: var(--bg); transition: background .2s; }
 button { font: inherit; cursor: pointer; }
 .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
@@ -864,3 +864,141 @@ table.payoff.simple th, table.payoff.simple td { padding-left: 5px; padding-righ
 table.payoff.simple { font-size: 12.5px; }
 table.payoff.simple td:first-child { white-space: normal; }
 table.payoff.simple td:first-child .fine { display: block; white-space: normal; font-size: 10.5px; line-height: 1.2; }
+
+/* ===================================================================================
+   Three layouts (Dec 2026)
+   · Desktop (>1500px wide): unchanged.
+   · Laptop (1081–1500px, e.g. 1280×720, 1366×768, 1440×900, 1536×864): every page still fits the window;
+     a slimmer assistant and timeline give the charts more room.
+   · Phone / tablet (≤1080px): one column that scrolls; the timeline becomes a sideways row of
+     page chips; the assistant opens as a full-screen sheet from the "Ask" button.
+   =================================================================================== */
+.mnav, .chat-fab, .chat-close { display: none; }
+
+/* ---------- Laptop ---------- */
+@media (min-width: 1081px) and (max-width: 1500px) {
+  :root { --chat-w: 300px; }
+  .nav { grid-template-columns: auto 1fr auto; gap: 18px; padding: 0 18px; }
+  .brand div > span { display: none; }
+  .theme-toggle button { padding: 5px 8px; }
+  .chat-head { padding: 10px 14px 8px; }
+  .chat-title span { display: none; }
+  .chat-body { padding: 10px 14px; }
+  .chat-foot { padding: 10px 14px 12px; }
+}
+@media (min-width: 1081px) and (max-width: 1360px) {
+  :root { --chat-w: 280px; }
+  .theme-toggle button { font-size: 0; gap: 0; padding: 5px 8px; }
+  .theme-toggle button .ico { font-size: 12px; }
+  .main { padding-left: 16px; padding-right: 16px; }
+}
+
+/* ---------- Phone and tablet ---------- */
+@media (max-width: 1080px) {
+  /* The page scrolls as one column; nothing is pinned to the window height. */
+  .main { height: auto; overflow: visible; padding: 14px 16px 88px; }
+  .main > .grid.fill, .grid.fill { flex: none; grid-template-rows: none; }
+  .col > .card.grow { flex: none; }
+  .scroll { flex: none !important; max-height: 70vh; }
+  .chart-fill { flex: none !important; min-height: 280px !important; }
+  .card { min-height: 0; }
+
+  /* Header: title, then its filters/tags underneath, all allowed to wrap */
+  .head { flex-direction: column; align-items: stretch; gap: 10px; }
+  .head > :not(.head-left) { flex: 1 1 auto; }
+  h1 { white-space: normal; flex-wrap: wrap; font-size: 22px; line-height: 1.2; }
+  .eyebrow { white-space: normal; }
+  .lede { display: block !important; }
+  .xf { align-items: flex-start; }
+  .xf-row, .xf-chips, .range, .picker-legend { flex-wrap: wrap; white-space: normal; }
+  .xf-hint { white-space: normal; }
+
+  /* Cards: titles and their controls wrap instead of squeezing the chart */
+  .card-head { flex-wrap: wrap; }
+  .card-head .chips { flex-wrap: wrap; flex-shrink: 1; }
+  .card-tools { flex-wrap: wrap; }
+  .card > .card-sub { display: block !important; }
+  .sub-tip { display: none !important; }
+  .fine-print { display: block; }
+  table.t, table.sheet { min-width: 0; }
+  .card:has(> table), .card .scroll, .sheet-scroll { overflow-x: auto; }
+
+  .kpis { grid-template-columns: repeat(3, 1fr); }
+  .kpi .k-foot { display: block !important; }
+  .model-strip .ms-row, .ms-one, .ms-row { grid-template-columns: 1fr; gap: 6px; }
+  .takeaway { flex-direction: column; align-items: flex-start; }
+
+  /* Timeline → sideways page chips */
+
+  .nav { height: auto; grid-template-columns: 1fr auto; grid-template-areas: 'brand right' 'pages pages'; gap: 8px 12px; padding: 10px 14px 12px; }
+  .brand { grid-area: brand; }
+  .brand div { display: block !important; }
+  .brand div > span { display: none; }
+  .nav-right { grid-area: right; }
+  .snapshot { display: none; }
+  .track { display: none; }
+  .mnav { grid-area: pages; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; margin: 0 -14px; padding: 0 14px 2px; }
+  .mnav::-webkit-scrollbar { display: none; }
+  .mstation { flex: none; scroll-snap-align: center; display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid #333; color: #A7A9AC;
+    border-radius: 999px; padding: 5px 11px 5px 5px; font-size: 12.5px; white-space: nowrap; }
+  .mstation .mnum { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 800; border: 1.5px solid #A7A9AC; }
+  .mstation.passed { color: #fff; }
+  .mstation.passed .mnum { background: #fff; border-color: #fff; color: #000; }
+  .mstation.active { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 700; }
+  .mstation.active .mnum { background: #000; border-color: #000; color: var(--accent); }
+
+  /* Assistant: a full-screen sheet opened from the floating button */
+  .chat { display: flex !important; position: fixed; inset: 0; top: 0; height: auto; z-index: 60; border-left: 0;
+    transform: translateY(100%); visibility: hidden; transition: transform .25s ease, visibility 0s .25s; }
+  .chat.open { transform: none; visibility: visible; transition: transform .25s ease; }
+  .chat-close { display: grid; place-items: center; margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 14px; }
+  .chat-fab { display: inline-flex; align-items: center; gap: 8px; position: fixed; right: 16px; bottom: 16px; z-index: 50;
+    background: var(--btn-bg); color: var(--btn-ink); border: 0; border-radius: 999px; padding: 6px 16px 6px 6px; font-weight: 700; font-size: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.28); }
+  .chat-fab .bullet { width: 30px; height: 30px; font-size: 12px; }
+  html.chat-sheet-open { overflow: hidden; }
+  .input textarea, .input input { font-size: 16px; } /* iOS zooms into inputs under 16px */
+}
+@media (max-width: 1080px) and (prefers-reduced-motion: reduce) { .chat, .chat.open { transition: none; } }
+
+/* ---------- Phone ---------- */
+@media (max-width: 640px) {
+  .main { padding: 12px 12px 84px; }
+  .head .bullet { width: 32px; height: 32px; font-size: 13px; }
+  .head-left { gap: 10px; }
+  h1 { font-size: 20px; }
+  .tag { font-size: 10px; }
+  .kpis { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kpi .k-value { font-size: 20px; }
+  .card { padding: 12px; }
+  .chart-fill { min-height: 250px !important; }
+  .theme-toggle button { font-size: 0; gap: 0; padding: 5px 8px; }
+  .theme-toggle button .ico { font-size: 13px; }
+  .tabs { flex-wrap: wrap; border-radius: 14px; }
+  .tabs button { padding: 6px 11px; }
+  .split, .vs, .checks.two, .replay { grid-template-columns: 1fr; }
+  .price-cells { grid-template-columns: repeat(4, 1fr); }
+  .steps { grid-template-columns: 1fr 1fr; row-gap: 12px; }
+  .steps::before { display: none; }
+  .selsheet { grid-template-columns: auto minmax(0, 1fr); }
+  .ahp-row { grid-template-columns: 64px minmax(40px, 1fr) 64px; }
+  .ahp-row .v { grid-column: 1 / -1; }
+  .tip:hover::after, .tip:focus::after { width: 200px; left: 0; transform: none; }
+  .more-menu { right: 0; }
+}
+@media (max-width: 1080px) {
+  .card-head h3 { flex: 1 1 auto; }
+  .card-tools { flex: 0 1 auto; min-width: 0; max-width: 100%; justify-content: flex-end; }
+  .card-tools .chips, .card-tools .tabs { flex-wrap: wrap; }
+  .card-tools .chips button, .card-tools .tabs button { white-space: nowrap; }
+  .table-x, .card .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+@media (max-width: 1080px) {
+  /* pages set their column ratios inline; on a narrow screen every grid is one column */
+  .main .grid { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: none !important; }
+  .main .grid > * { grid-column: auto !important; grid-row: auto !important; }
+}
+@media (min-width: 700px) and (max-width: 1080px) {
+  .main .grid.g-1-1, .main .grid.g-1-1-1-1 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 640px) { .kpis > .kpi:last-child:nth-child(odd) { grid-column: span 2; } }

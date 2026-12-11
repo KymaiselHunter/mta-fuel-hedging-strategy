@@ -54,6 +54,15 @@ export default function App() {
   const [theme, mode, setTheme] = useTheme()
   // Risk-aware model settings, shared by the Decision page (and the Track B chart).
   const [model, setModel] = useState(null)
+  // Phones and tablets (≤1080px): the assistant is a sheet opened from the floating button.
+  const [chatOpen, setChatOpen] = useState(false)
+  useEffect(() => {
+    document.documentElement.classList.toggle('chat-sheet-open', chatOpen)
+    if (!chatOpen) return
+    const onKey = (e) => { if (e.key === 'Escape') setChatOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [chatOpen])
 
   useEffect(() => {
     fetch('/api/payload').then((r) => { if (!r.ok) throw new Error(r.status); return r.json() })
@@ -67,7 +76,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
-  const go = (i) => { setActive(i); setContext(null); window.location.hash = SECTIONS[i].id; window.scrollTo({ top: 0, behavior: 'smooth' }) }
+  const go = (i) => { setActive(i); setContext(null); setChatOpen(false); window.location.hash = SECTIONS[i].id; window.scrollTo({ top: 0, behavior: 'smooth' }) }
   const section = SECTIONS[active]
   // The story runs left to right: a page slides in from the right going forward and from the left going back
   // (styles.css; prefers-reduced-motion switches instantly). Between Plan, Scenarios and Backtest the
@@ -93,7 +102,8 @@ export default function App() {
               next={SECTIONS[active + 1]?.name} onNext={() => go(active + 1)} onRestart={() => go(0)} onGo={go} /></GuideSlot.Provider>
           )}
         </main>
-        <Assistant section={section} context={section.model && model ? { ...(context || {}), label: [context?.label, (() => { const g = marginAt(payload.risk_model, model); return `plan: 50% + ${signPct(g.margin)} margin = ${Math.round(g.total * 100)}% locked in` })()].filter(Boolean).join(' · ') } : context} history={history} setHistory={setHistory} data={payload} slotRef={setGuideSlot} />
+        <Assistant section={section} context={section.model && model ? { ...(context || {}), label: [context?.label, (() => { const g = marginAt(payload.risk_model, model); return `plan: 50% + ${signPct(g.margin)} margin = ${Math.round(g.total * 100)}% locked in` })()].filter(Boolean).join(' · ') } : context} history={history} setHistory={setHistory} data={payload} slotRef={setGuideSlot} open={chatOpen} onClose={() => setChatOpen(false)} />
+        <button className="chat-fab" onClick={() => setChatOpen(true)} aria-label="Open the hedging assistant"><span className="bullet yellow">AI</span>Ask</button>
       </div>
     </>
   )

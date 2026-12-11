@@ -1,6 +1,17 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 
+// True while the media query matches (re-renders when the window crosses it).
+export function useMedia(query) {
+  const [on, setOn] = useState(() => window.matchMedia(query).matches)
+  useEffect(() => {
+    const m = window.matchMedia(query), f = (e) => setOn(e.matches)
+    m.addEventListener('change', f); setOn(m.matches)
+    return () => m.removeEventListener('change', f)
+  }, [query])
+  return on
+}
+
 // The open page's "About this dashboard" message in the assistant provides a slot; the page's takeaway is drawn there.
 export const GuideSlot = createContext(null)
 
@@ -86,10 +97,12 @@ export function Chips({ options, value, onChange }) {
 // only when the assistant is hidden (narrow windows) does it fall back to a bar under the page.
 export function Takeaway({ children, next, onNext, label }) {
   const slot = useContext(GuideSlot)
+  // Phones and tablets: the assistant is a sheet that opens on demand, so the takeaway stays on the page.
+  const narrow = useMedia('(max-width: 1080px)')
   const btn = (next || label) && <button className="next" onClick={onNext}>{label || `Next: ${next} →`}</button>
-  if (slot) return createPortal(<><div className="g-take-text">{children}</div>{btn}</>, slot)
+  if (slot && !narrow) return createPortal(<><div className="g-take-text">{children}</div>{btn}</>, slot)
   // While the chat is showing, the takeaway waits for the page's explanation to arrive there (no flash of the bar).
-  if (window.matchMedia('(min-width: 1081px)').matches) return null
+  if (!narrow) return null
   return (
     <div className="takeaway">
       <div>{children}</div>
