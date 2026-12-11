@@ -75,7 +75,7 @@ export const VIEW = {
   },
   toolkit: {
     tune: ['What is overfitting?', 'How do I read the k curve?'],
-    signals: ['What is feature importance?', 'Why is the futures gap zero?'],
+    signals: ['What is feature importance?', 'What is the futures gap?'],
   },
   classify: {
     matrix: ['What is a confusion matrix?', 'What are precision and recall?'],
@@ -197,7 +197,7 @@ export const PREPARED = {
   'What is overfitting?': () => 'When a model learns the noise in its training months instead of a pattern that repeats. You see it as a gap: low error on train, high error on validation. Small k, deep trees and long neural-network training all overfit here.',
   'How do I read the k curve?': () => 'k is how many similar past months KNN averages. At k = 1 it just copies the closest month, so training error is zero but validation error is high. As k grows the training error rises and the validation error flattens; the best k is where validation is lowest.',
   'What is feature importance?': () => 'Permutation importance: shuffle one signal so it carries no information and see how much worse the model gets. The bigger the jump in error, the more the model relied on that signal.',
-  'Why is the futures gap zero?': () => 'Before 2021 there is no MTA hedge price, so in the training months the hedge price is set to the spot price and the gap is always zero. A signal that never changes cannot teach a model anything.',
+  'What is the futures gap?': () => 'How far the hedge price sits above or below diesel today. Before 2021 there is no MTA hedge price, so training months use the NY Harbor futures price 12 months earlier (EIA contracts 1–4, carried out to 12 months) as a stand-in; it sits about $0.05/gal from MTA’s real prices where both exist.',
   'What is a confusion matrix?': () => 'A 2×2 count of right and wrong calls. Rows are what happened (up or down), columns are what the model said. The diagonal (green) is right; the off-diagonal (red) is wrong: a false alarm locks in before a fall, a miss leaves gallons open before a rise.',
   'What are precision and recall?': () => 'Precision: when the model said “lock in”, how often it was right. Recall: of all the months where locking in paid off, how many the model caught. A model that rarely says “up” can have high precision and very low recall, like KNN here.',
   'Why is always guessing a benchmark?': () => 'If most validation months went one way, a model that always says that answer is already that accurate without learning anything. A real model has to beat it.',
@@ -236,7 +236,7 @@ export const PREPARED = {
   // 07 Backtest
   'Are two price spikes enough to trust it?': () => 'No. Most of the edge comes from the 2022 and 2026 spikes. The 2008–2026 check on this page shows the edge mostly disappears over a longer history.',
   'What does “Beat MTA” count?': (d) => `The number of the ${d.risk_model.backtest.months.length} past months in which the rule’s cost per gallon was below MTA’s reported cost.`,
-  'Why does the edge disappear over 2008–2026?': () => 'Before Dec 2020 there are no MTA hedge prices, so a new hedge is priced at spot 12 months earlier. Over 18 years rising and falling years roughly cancel out: hedging changes when you pay more than how much you pay.',
+  'Why does the edge disappear over 2008–2026?': () => 'Before Dec 2020 there are no MTA hedge prices, so a new hedge is priced from NY Harbor futures 12 months earlier. Over 18 years rising and falling years roughly cancel out: hedging changes when you pay more than how much you pay.',
   'Which rule was steadiest?': (d) => { const r = d.risk_model.backtest.long_history.reduce((a, b) => (b['std $/gal'] < a['std $/gal'] ? b : a)); return `${r.rule}: the smallest spread from month to month (standard deviation ${usd(r['std $/gal'])}/gal), averaging ${usd(r['avg $/gal'], 3)}/gal over 2008–2026.` },
   'Why did it win in 2026?': () => 'Diesel spiked in 2026. The rule had hedged more than MTA ahead of it, so more gallons were locked below the spike. Most of its edge comes from the 2022 and 2026 spikes, so it is not proof.',
   'Would it lose in a falling market?': () => 'Yes, somewhat: any rule that hedges more than MTA pays more when prices fall below the locked price. A longer check (2008–2026) shows the edge mostly disappears outside the spike years.',

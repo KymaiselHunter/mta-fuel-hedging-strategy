@@ -43,7 +43,7 @@ export default function Choose({ data, section, total, next, onNext, setContext,
   const front = (d) => rm.frontier.reduce((b, f) => (Math.abs(f.dial - d) < Math.abs(b.dial - d) ? f : b)).coverage
   const ahead = first in dialOf ? (track === 'A' ? front(dialOf[first]) : Math.min(0.7, Math.max(0.5, front(dialOf[first]))))
     : first === 'Futures tilt: neutral' ? 0.5 + Math.max(0, tiltToday(rm, 0)) : first === 'Futures tilt: fear of a spike' ? 0.5 + Math.max(0, tiltToday(rm, 1))
-    : first === 'Flat 50%' ? 0.5 : first.startsWith('Fixed +') ? 0.55 : null
+    : first === 'Flat 50%' ? 0.5 : first.startsWith('Fixed +') ? 0.5 + rm.margin.default : null
 
   const cards = {
     list: (

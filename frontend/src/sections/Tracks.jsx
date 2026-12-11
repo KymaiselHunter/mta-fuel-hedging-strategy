@@ -40,6 +40,7 @@ export const PLAIN = {
   ...MODEL_PLAIN,
   'Flat 50%': 'MTA’s stated policy: always hedge half',
   'Fixed +5% margin': 'always 5% more than MTA’s 50%, no forecast',
+  'Fixed +20% margin': 'always 20% more than MTA’s 50%, no forecast (the margin that did best on 2021–25)',
   'Optimization: cheapest on average': 'the risk-aware optimization on futures scenarios, tuned for the lowest average bill',
   'Optimization: balanced': 'the risk-aware optimization, halfway between cheapest and safest',
   'Optimization: safest': 'the risk-aware optimization, tuned to protect against a bad year',
