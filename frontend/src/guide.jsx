@@ -89,14 +89,14 @@ export const GUIDE = {
     limits: ['The weights are opinions: different priorities pick different winners, which is the point.', 'Data criteria are rescaled to 1–9 before comparing, so a small gap between strategies can still look large.'],
   }),
   trackA: (d) => ({
-    what: 'Track A, free hedge: every method chooses the whole coverage (0–95%, no 50% floor) from what it knew at each past decision, and is scored on the same months against what MTA actually paid. Methods: the risk-aware optimization with futures, two smoothing forecasts, and five machine-learning models (linear and logistic regression, k-nearest neighbours, a decision tree, a neural network). 2026 is held out.',
-    data: `${d.risk_model.tracks.months.length} MTA fuel months; forecasts learn from ${d.risk_model.tracks.rows} monthly decisions since ${d.risk_model.tracks.first.slice(0, 4)}, refit each month on outcomes already known (walk-forward).`,
+    what: 'Track A, free hedge: every method chooses the whole coverage (0–95%, no 50% floor) on MTA’s 2021–2026 validation months, and is scored against what MTA actually paid. Methods: the risk-aware optimization with futures, two smoothing forecasts, and five machine-learning models (linear and logistic regression, k-nearest neighbours, a decision tree, a neural network). Every forecast learned once from 2012–2020.',
+    data: `${d.risk_model.tracks.months.length} MTA fuel months; forecasts learn from ${d.risk_model.tracks.rows} monthly decisions since ${d.risk_model.tracks.first.slice(0, 4)}, fitted once on 2012–2020 and applied to 2021–2026 (validation).`,
     limits: ['About 170 examples is very little for machine learning, so models overfit easily.', 'Diesel mostly rose over 2021–2026, which favours hedging more; a falling market would flip some rankings.'],
   }),
   trackB: (d) => ({
-    what: 'Track B, 50% + margin: the same methods, but MTA keeps its 50% and each method only chooses the extra margin on top (0% to +20%, never below 50%). The dashed line is the margin from “Your model” on Plan.',
-    data: `The same ${d.risk_model.tracks.months.length} months and walk-forward forecasts as Track A.`,
-    limits: ['The held-out window is 10 months with a price spike: a check, not proof.', 'Margins are added at each decision report’s hedge price; MTA’s own later purchases stay as they were.'],
+    what: 'Track B, 50% + margin: the same methods, but MTA keeps its 50% and each method only chooses the extra margin on top (0% to +20%, never below 50%).',
+    data: `The same ${d.risk_model.tracks.months.length} validation months and forecasts as Track A.`,
+    limits: ['Six years of months, and the 2022 spike drives much of the total: a check, not proof.', 'Margins are added at each decision report’s hedge price; MTA’s own later purchases stay as they were.'],
   }),
 }
 

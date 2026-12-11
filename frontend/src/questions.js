@@ -37,8 +37,8 @@ export const PAGE = {
   scoreboard: ['Why does optimization win?', 'Why do better forecasts not save more?', 'What is Track B?'],
   toolkit: ['What is overfitting?', 'How do I read the k curve?', 'What is feature importance?'],
   classify: ['What is a confusion matrix?', 'What are precision and recall?', 'What is AUC?'],
-  trackA: ['What is Track A?', 'What is walk-forward?', 'Why did the neural network overfit?'],
-  trackB: ['Why keep the 50% floor?', 'Why not just use the best model?', 'What are train and validate?'],
+  trackA: ['What is Track A?', 'What are train and validation?', 'Why did the neural network overfit?'],
+  trackB: ['Why keep the 50% floor?', 'Why not just use the best model?', 'What are train and validation?'],
   verdict: ['What is AHP?', 'What is the consistency ratio?', 'Why does the winner change?'],
 }
 
@@ -84,7 +84,7 @@ export const VIEW = {
     fit: ['Why does the hedge price win?', 'Why did the neural network overfit?'],
   },
   trackA: {
-    replay: ['What is walk-forward?', 'Why did the models miss 2026?'],
+    replay: ['What are train and validation?', 'Why did the models miss 2026?'],
     board: ['What does right direction mean?', 'Why did the neural network overfit?'],
   },
   verdict: {
@@ -195,8 +195,8 @@ export const PREPARED = {
   'Why does the winner change?': () => 'Because the strategies trade off. Logistic regression saved the most overall but lost money in 2026 and swings the most; MTA as it is is the simplest but saves nothing; the futures tilt is steadier with smaller gains. Weight savings and the ranking moves toward prediction; weight steadiness and the worst month and it moves toward the protective strategies.',
   'How do I read the sliders?': () => 'Each row compares two criteria. Slide toward the one that matters more for MTA: one notch is “slightly” (3×), then “more” (5×), “much more” (7×) and “far more” (9×). The middle means equal. The bar under the sliders shows the weights that result.',
   'What is Track A?': (d) => `Track A lets every method choose the whole coverage, anywhere from 0% to ${pct(d.risk_model.tracks.a_max)}, with no 50% floor. Each method's chance that locking in pays off, p, becomes a coverage of ${pct(d.risk_model.tracks.a_max)}·p. It is the boldest version of prediction, so wins and losses are both larger.`,
-  'Why keep the 50% floor?': (d) => { const t = d.risk_model.tracks.table, sw = (tr) => Math.min(...t.filter((r) => r.track === tr && !['reference', 'ceiling'].includes(r.family)).map((r) => r['saved 2026'])); return `It caps the damage when a forecast is wrong. On the held-out 2026 months the worst method lost ${fmtM(Math.abs(sw('A')))} in Track A but only ${fmtM(Math.abs(sw('B')))} in Track B, because each method can only move coverage ±${pct(d.risk_model.tracks.b_cap)} around MTA's 50%.` },
-  'Why not just use the best model?': (d) => { const t = d.risk_model.tracks.table.filter((r) => r.track === 'B' && r.family === 'machine learning'), b = t.reduce((a, r) => (r['saved total'] > a['saved total'] ? r : a)); return `The best machine-learning model in Track B was ${b.method} (${fmtM(b['saved total'])} vs MTA), but it came out ${b['saved 2026'] < 0 ? 'behind by ' + fmtM(Math.abs(b['saved 2026'])) : 'ahead by ' + fmtM(b['saved 2026'])} on the held-out 2026 months. Choosing the winner after seeing the results is overfitting too, so the dashboard compares methods instead of trusting one.` },
+  'Why keep the 50% floor?': (d) => { const t = d.risk_model.tracks.table, sw = (tr) => Math.min(...t.filter((r) => r.track === tr && !['reference', 'ceiling'].includes(r.family)).map((r) => r['saved 2026'])); return `It caps the damage when a forecast is wrong. In 2026 the worst method lost ${fmtM(Math.abs(sw('A')))} in Track A but only ${fmtM(Math.abs(sw('B')))} in Track B, because each method can only add up to +${pct(d.risk_model.tracks.b_cap)} on top of MTA's 50%.` },
+  'Why not just use the best model?': (d) => { const t = d.risk_model.tracks.table.filter((r) => r.track === 'B' && r.family === 'machine learning'), b = t.reduce((a, r) => (r['saved total'] > a['saved total'] ? r : a)); return `The best machine-learning model in Track B was ${b.method} (${fmtM(b['saved total'])} vs MTA), but it came out ${b['saved 2026'] < 0 ? 'behind by ' + fmtM(Math.abs(b['saved 2026'])) : 'ahead by ' + fmtM(b['saved 2026'])} in 2026. Choosing the winner after seeing the results is overfitting too, so the dashboard compares methods instead of trusting one.` },
   'What is walk-forward?': () => 'For each past month, the model is refit using only the outcomes that were already known on the day the decision was made, then asked for that one month. It is the honest version of a backtest: no month ever learns from its own future.',
   'Why did the neural network overfit?': (d) => { const r = d.risk_model.tracks.table.find((x) => x.track === 'A' && x.method === 'Neural network'); return `It has dozens of weights and only about ${d.risk_model.tracks.rows} monthly examples, so it memorises the training years (fit ${r['fit on 2012-25'].toFixed(2)}) instead of learning a rule. Walked forward, it called the direction right only ${pct(r['right direction'])} of the time and lost ${fmtM(Math.abs(r['saved 2026']))} on 2026 in Track A.` },
   'What is the edge?': () => 'How much the diesel price ended above (or below) the hedge price you could have locked about 12 months earlier, in percent. Above zero, locking in saved money; below zero, it cost money. The models try to predict it; their prediction becomes the margin.',
