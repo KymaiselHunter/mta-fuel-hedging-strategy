@@ -47,7 +47,7 @@ export const GUIDE = {
     ],
   }),
   overview: (d) => ({
-    what: 'The cover page: what hedging is, how to read the savings numbers, the nine pages and the four original datasets (click one to see it as a spreadsheet).',
+    what: 'The cover page: what hedging is, how to read the savings numbers, the ten pages and the five original datasets (click one to see it as a spreadsheet).',
     pages: Object.entries(roadAnswers(d)).filter(([k]) => k !== 'overview').map(([k, a]) => { const x = SECTIONS.find((y) => y.id === k); return [`${x.num} ${x.name}`, a] }),
     data: `MTA’s monthly fuel hedge reports (Dec 2020 – ${monthLong(d.meta.latest_report)}), NY Harbor diesel prices from FRED (2006–2026), and the notebook’s models.`,
     limits: ['Every dollar figure is against what MTA actually paid, on NY Harbor prices before delivery charges.'],
@@ -64,14 +64,19 @@ export const GUIDE = {
     }
   },
   riskopt: () => ({
-    what: 'Where the Scoreboard’s optimization rows come from. The risk-aware optimization never forecasts a price: it works out the fuel bill on 2,000 possible price paths (four scenarios × 500) and picks the gallons that minimise (1 − dial) × average bill + dial × bad-year bill, with a penalty for over-hedging. Dial 0 = cheapest, 0.5 = balanced, 1 = safest. The futures tilt keeps MTA’s 50% and adds a margin from how far the scenarios sit above the hedge price.',
-    data: 'Notebook Parts 4–7: FRED diesel 2006–2026 for the scenarios, MTA’s hedge prices and volumes 2021–2026. On the Scoreboard the optimizer ran at every MTA report using only prices known then.',
-    limits: ['The four scenarios are weighted equally.', 'A linear fuel bill means any weight on the bad year pushes coverage up; the over-hedging penalty is what keeps it below 95%.'],
+    what: 'How the risk model is built, in four steps. 1: Bear and Bull come from history: every past month diesel cost over about $2.25 (2006–2026), what the price did next, scaled to today’s price; Bull is the 90th percentile of those outcomes for each month ahead, Bear the 10th. Flat is today’s price; Hedge price is what locking in costs today. 2: 500 random paths around each line (real month-to-month moves at half size), so 2,000 possible futures. 3: any plan’s fuel bill for the next 12 months on all 2,000 paths; the bad year is the average of the worst 5%. 4: the risk dial scores (1 − dial) × average + dial × bad year, plus an over-hedging penalty, and a linear program picks each month’s gallons. The 2021–26 view shows what each dial setting and the futures tilt saved per year against MTA.',
+    data: 'Notebook Parts 4–6: FRED NY Harbor diesel 2006–2026 for the scenarios, MTA’s November 2026 report for what is already hedged and the price of a new hedge.',
+    limits: ['The four scenarios are weighted equally.', 'The 500 paths only add month-to-month noise around each line; they do not create new scenarios.', 'A linear fuel bill means any weight on the bad year pushes coverage up; the over-hedging penalty is what keeps it below 95%.'],
   }),
   plan: (d) => ({
     what: 'One method at a time against MTA. Top: how much of each month’s fuel it locked in versus MTA (as a share or in dollars), with what it saved (green) or cost (red) that month behind. Bottom: what that made each gallon cost (locked share at the hedge price, the rest at the market price) versus what MTA paid. The last card says what the method would lock in for the next 12 months, where it can plan ahead.',
     data: `${d.risk_model.tracks.months.length} validation months: MTA’s reported coverage, hedge prices and fuel volumes; each method’s coverage from notebook Part 8.`,
     limits: ['Forecasting models give no plan for the next 12 months here; only the optimizations and fixed rules do.', '2021–26 was used to compare and pick methods, so it is a validation set, not an untouched test.'],
+  }),
+  impact: (d) => ({
+    what: `The result for MTA: the Scoreboard’s winner (keep MTA’s 50%, add the futures-tilt margin) in budget terms. Top left: what MTA holds for the next ${d.risk_model.settings.horizon_months} months and what it would add now. Top right: the budget needed in a bad year (worst 1 in 20) in each price scenario, against MTA’s adopted fuel budget. Bottom: MTA’s fuel bill each year 2021–26 as it happened and with the winning rule. The chips at the top try other margins; ★ marks what the tilt says today.`,
+    data: 'Notebook Parts 3–8: MTA’s November 2026 hedge report, the four price scenarios, MTA’s adopted budget (Statement of Operations) and the 2021–26 validation months.',
+    limits: ['Budgets cover the fuel itself; fees and collateral for the swaps are not included.', '2021–26 was used to pick the winner, so its savings there are optimistic.'],
   }),
   planOld: (d) => ({
     what: `Decision theory for the next ${d.risk_model.settings.horizon_months} months. The decision (square) is the margin on top of MTA’s 50% floor; the chance node (circle) is which of four price scenarios happens; the leaf is the 12-month bill. Pick a rule (expected value, worst case, least regret, steadiest past) to roll the tree back; click a table row to use a margin. It starts at the futures-based optimization that saved the most in the 50% floor + margin rule. Right: the plan month by month, its bills, and the budget each scenario would need.`,
@@ -87,7 +92,7 @@ export const GUIDE = {
     limits: ['About 170 examples is very little for machine learning, so the models overfit.', 'Before 2021 there is no MTA hedge price: each training month uses the NY Harbor futures price 12 months earlier as a stand-in (EIA’s contracts 1–4, carried out to 12 months; about $0.05/gal from MTA’s real prices where both exist).', '2021–26 was used to compare and pick methods, so it is a validation set, not an untouched test.'],
   }),
   scoreboard: (d) => ({
-    what: 'One yardstick for optimization and prediction: every method makes MTA’s hedging decisions on the 2021–2026 validation months, which no model trained on, and is scored in dollars against what MTA actually paid. Free hedge (0–95%) lets each method choose 0–95% coverage; 50% floor + up to 20% keeps MTA’s 50% floor and lets it add 0 to +20%. Left: every method’s saving. Right: how much each method locked in month by month against MTA (click bars to compare up to three, or show all), plus downside risk and forecast skill vs decision skill. The next page looks at one method in depth.',
+    what: 'One yardstick for optimization and prediction: every method makes MTA’s hedging decisions on the 2021–2026 validation months, which no model trained on, and is scored in dollars against what MTA actually paid. Free hedge (0–95%) lets each method choose 0–95% coverage; 50% floor + up to 20% keeps MTA’s 50% floor and lets it add 0 to +20%. Left: every method’s saving. Right: how much each method locked in month by month against MTA, with a running total of how far ahead or behind MTA it is (click bars to compare up to three, or show all), plus downside risk and forecast skill vs decision skill. The page before looks at one method in depth; the next page turns the winner into MTA’s budget.',
     data: `${d.risk_model.tracks.months.length} validation months, MTA’s reported coverage, hedge prices and fuel volumes.`,
     limits: ['Optimization makes no price forecast, so it has no price-miss score.', 'Six years of months: one big 2022 spike drives a lot of the totals.'],
   }),

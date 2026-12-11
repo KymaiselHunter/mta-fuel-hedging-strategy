@@ -17,7 +17,7 @@ const signM = (v) => `${v >= 0 ? '+' : '−'}${fmtM(Math.abs(v))}`
 const gr = (v) => (Math.abs(v) < 5e4 ? undefined : v > 0 ? 'var(--good)' : 'var(--bad)')
 const nice = refName
 
-export default function Choose({ data, section, total, setContext, onRestart }) {
+export default function Choose({ data, section, total, setContext, next, onNext }) {
   const rm = data.risk_model
   const T = rm.tracks
   const past = rm.margin.past
@@ -116,7 +116,7 @@ export default function Choose({ data, section, total, setContext, onRestart }) 
           <div className="stack">{cards.cov}{cards.price}</div>
         </div>
       )}
-      <Takeaway next={null} onNext={onRestart} label="Back to the start ↺">
+      <Takeaway next={next} onNext={onNext}>
         <b>Takeaway.</b> {nice(m)} locked in {r0['avg coverage'] > mtaRow['avg coverage'] ? 'more' : 'less'} than MTA on average ({pct(r0['avg coverage'])} vs {pct(mtaRow['avg coverage'])}), so each gallon cost ${avg(pm).toFixed(2)} instead of ${avg(pmta).toFixed(2)}: {r0['saved total'] >= 0 ? 'saved' : 'lost'} {fmtM(Math.abs(r0['saved total']))} against MTA over 2021–26, helping in {helped} months and costing money in {cost}. {ahead != null ? `For the next 12 months it would lock in ${pct(ahead)}, up from the ${pct(existing)} MTA holds now.` : ''}
       </Takeaway>
     </>

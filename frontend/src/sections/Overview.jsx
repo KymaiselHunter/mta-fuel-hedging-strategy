@@ -12,6 +12,7 @@ const SHORT = {
   result: 'MTA vs no hedge, 50% and perfect foresight', market: 'Holdings, hedge prices and 4 scenarios',
   models: 'Can models predict the price?', riskopt: 'Deciding without a forecast', scoreboard: 'Every method vs MTA, in dollars',
   plan: 'One method vs MTA, month by month',
+  impact: 'What it means for MTA’s budget',
 }
 const COLS = (n) => Array.from({ length: n }, (_, i) => (i < 26 ? '' : String.fromCharCode(64 + Math.floor(i / 26))) + String.fromCharCode(65 + (i % 26)))
 
@@ -61,7 +62,7 @@ export default function Overview({ data, section, total, next, onNext, onGo }) {
   return (
     <>
       <SectionHead section={section} total={total}
-        lede="MTA buys diesel for its buses every month. Should it lock in more of the price ahead of time, less, or keep doing what it does? Nine pages answer that, from MTA’s own hedge reports and market prices."
+        lede="MTA buys diesel for its buses every month. Should it lock in more of the price ahead of time, less, or keep doing what it does? Ten pages answer that, from MTA’s own hedge reports and market prices."
         right={<span className="pill">NYIT BUSA 630 · Decision making &amp; prediction</span>} />
       <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.25fr) minmax(0,0.9fr) minmax(0,1fr)' }}>
         <Card title="What this dashboard is for" sub="Start here">
@@ -74,7 +75,7 @@ export default function Overview({ data, section, total, next, onNext, onGo }) {
               <p>Every “saved” figure is what MTA actually paid minus what a method would have paid, on MTA’s 2021–2026 months, so MTA itself is <b>$0</b>. <b>Perfect foresight</b> knows the future and is shown only as the ceiling. Models learned from 2012–2020; methods were also compared on 2021–26, so treat the winners’ savings as optimistic.</p></section>
           </div>
         </Card>
-        <Card title="The nine pages" sub="Same numbers as the timeline above · click to go there">
+        <Card title="The ten pages" sub="Same numbers as the timeline above · click to go there">
           <div className="pages">
             {eras.map((g) => (
               <div key={g.era} className="pages-era">

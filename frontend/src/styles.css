@@ -1056,3 +1056,5 @@ table.xl thead .xl-row, table.xl .xl-corner { left: 0; z-index: 2; position: sti
 .stack { display: flex; flex-direction: column; gap: 12px; min-height: 0; min-width: 0; }
 .stack > .card { flex: 1 1 0; min-height: 0; }
 .pick-box.round { border-radius: 50%; }
+@media (max-height: 1000px) { .dset-used { display: none; } }
+@media (max-height: 800px) { .dset { padding: 4px 10px; } .dsets { gap: 4px; } }
