@@ -77,8 +77,8 @@ export default function Impact({ data, section, total, setContext, onRestart }) 
             { type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 0.5, y1: 0.5, line: { color: INK.muted, dash: 'dash', width: 1 } },
           ],
           annotations: [
-            { x: (n12 - 1) / 2, y: 1.05, text: `<b>Next ${n12} months</b> · lock in now`, showarrow: false, font: { size: 10.5 } },
-            { x: (n12 + N - 1) / 2, y: 1.05, text: `<b>Later ${N - n12} months</b> · too early to buy it all`, showarrow: false, font: { size: 10.5 } },
+            { x: (n12 - 1) / 2, y: 1.05, text: `<b>Next ${n12} months</b> · now`, showarrow: false, font: { size: 10.5 } },
+            { x: (n12 + N - 1) / 2, y: 1.05, text: `<b>Later ${N - n12}</b> · top up later`, showarrow: false, font: { size: 10.5 } },
           ] }} />
       </Card>
     ),

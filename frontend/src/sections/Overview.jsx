@@ -72,7 +72,7 @@ export default function Overview({ data, section, total, next, onNext, onGo }) {
       <SectionHead section={section} total={total}
         lede="MTA buys diesel for its buses every month. Should it lock in more of the price ahead of time, less, or keep doing what it does? Ten pages answer that, from MTA’s own hedge reports and market prices."
         right={<span className="pill">NYIT BUSA 630 · Decision making &amp; prediction</span>} />
-      <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,0.72fr) minmax(0,0.85fr)' }}>
+      <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.05fr) minmax(0,1.55fr) minmax(0,0.85fr)' }}>
         <Card title="What this dashboard is for" sub="Start here">
           <div className="intro">
             <section><h4>The question</h4>
@@ -83,6 +83,7 @@ export default function Overview({ data, section, total, next, onNext, onGo }) {
               <p>Every “saved” figure is what MTA actually paid minus what a method would have paid, on MTA’s 2021–2026 months, so MTA itself is <b>$0</b>. <b>Perfect foresight</b> knows the future and is shown only as the ceiling. Models learned from 2012–2020; methods were also compared on 2021–26, so treat the winners’ savings as optimistic.</p></section>
           </div>
         </Card>
+        <div className="ov-mid">
         <Card title="Datasets in this project" sub="The original files, never edited · why each is used · click one to see it as a spreadsheet">
           <div className="dsets">
             {sets.map((d) => (
@@ -105,6 +106,7 @@ export default function Overview({ data, section, total, next, onNext, onGo }) {
             <Kpi label="Perfect foresight" value={signM(ceilB['saved total'])} foot="knows the future · can’t be reached" color="#059669" />
           </div>
         </Card>
+        </div>
         <Card title="The ten pages" sub="Table of contents · same numbers as the timeline · click to go">
           <div className="pages">
             {eras.map((g) => (
