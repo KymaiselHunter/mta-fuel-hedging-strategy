@@ -199,7 +199,7 @@ export default function Assistant({ section, data, context, history, setHistory,
         <form className="input" onSubmit={(e) => { e.preventDefault(); ask(text) }}>
           {/* Grows with the question (up to ~5 lines, then scrolls). Enter sends, Shift+Enter starts a new line. */}
           <textarea rows={1} value={text} disabled={ai === false} aria-label="Ask the assistant"
-            placeholder={ai === false ? 'Custom questions disabled' : PLACEHOLDER[section.id]}
+            placeholder={ai === false ? 'Not yet supported' : PLACEHOLDER[section.id]}
             onChange={(e) => { setText(e.target.value); e.target.style.height = 'auto'; e.target.style.height = `${e.target.scrollHeight}px` }}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!pending) { ask(text); e.target.style.height = 'auto' } } }} />
           <button className="send" disabled={pending || !ai || !text.trim()} aria-label="Send">↑</button>
@@ -213,7 +213,7 @@ export default function Assistant({ section, data, context, history, setHistory,
           </form>
         ) : (
           <div className="disclaimer">{ai === false
-            ? <><b>Custom questions are disabled for now:</b> Kyle hasn’t hooked an API key up to the assistant yet. The suggested questions still work, answered from prepared text built from the notebook results. <button className="link" onClick={() => setKeyOpen(true)}>Use your own key</button></>
+            ? <>Custom questions not yet supported.</>
             : <>{model ? `Answers by ${model}, using` : 'Uses'} only numbers from this notebook run.{pasted && <> Using the key pasted here. <button className="link" onClick={clearKey}>Remove key</button></>}</>}</div>
         )}
       </div>
