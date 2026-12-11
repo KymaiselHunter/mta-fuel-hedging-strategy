@@ -825,3 +825,16 @@ table.t.payoff .fine { font-size: 10px; color: var(--muted); font-weight: 400; }
 
 .fdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
 table.numnowrap td.num, table.numnowrap th.num { white-space: nowrap; }
+
+.ahp-pairs { display: flex; flex-direction: column; gap: 2px; }
+.ahp-row { display: grid; grid-template-columns: 80px minmax(50px, 1fr) 80px 104px; align-items: center; gap: 8px; font-size: 12px; }
+.ahp-row .l { text-align: right; }
+.ahp-row .v { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ahp-row input { width: 100%; margin: 0; accent-color: var(--illus); }
+.ahp-weights { display: flex; height: 22px; border-radius: 6px; overflow: hidden; margin-top: 10px; }
+.ahp-weights > div { display: flex; align-items: center; justify-content: center; min-width: 0; }
+.ahp-weights span { color: #fff; font-size: 10px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+.ahp-pairs { gap: 7px; margin-top: 4px; }
+.ahp-row input[type=range] { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--line) 0 calc(50% - 1px), var(--muted) calc(50% - 1px) calc(50% + 1px), var(--line) calc(50% + 1px)); }
+.ahp-row input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--illus); border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--illus); cursor: pointer; }
+.ahp-row input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--illus); border: 2px solid var(--card); cursor: pointer; }

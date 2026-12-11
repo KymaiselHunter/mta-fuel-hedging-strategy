@@ -37,6 +37,7 @@ export const PAGE = {
   scenarios: ['What is a required budget?', 'Why does the plan stop short of full cover?', 'Which scenario hurts the plan most?'],
   trackA: ['What is Track A?', 'What is walk-forward?', 'Why did the neural network overfit?'],
   trackB: ['Why keep the 50% floor?', 'Why not just use the best model?', 'What are train and validate?'],
+  verdict: ['What is AHP?', 'What is the consistency ratio?', 'Why does the winner change?'],
 }
 
 export const VIEW = {
@@ -79,6 +80,10 @@ export const VIEW = {
   trackA: {
     replay: ['What is walk-forward?', 'Why did the models miss 2026?'],
     board: ['What does right direction mean?', 'Why did the neural network overfit?'],
+  },
+  verdict: {
+    judge: ['What is the consistency ratio?', 'How do I read the sliders?'],
+    rank: ['What is AHP?', 'Why does the winner change?'],
   },
   trackB: {
     replay: ['Why keep the 50% floor?', 'Why did the models miss 2026?'],
@@ -162,6 +167,10 @@ export const PREPARED = {
   'What are train and validate?': (d) => { const P = d.risk_model.margin.past, n = P.train.filter(Boolean).length; return `Every knob was tuned only on the ${n} fuel months of 2021–2025 (train). The ${P.train.length - n} months after that (validate) were kept aside and only scored at the end. An idea that wins on train but not on validate was fitting the past, not learning anything.` },
   'Why did bigger margins win lately?': () => 'From 2021 to 2026 diesel mostly ended above the hedge price set a year earlier (the 2022 and 2026 spikes), so every extra gallon locked in saved money. Over 2009–2026, with falls like 2009, 2015 and 2020 included, bigger margins come out about even on average and have worse worst months. That is why the default is picked on steadiness, not on recent savings.',
   // 09 Machine learning
+  'What is AHP?': () => 'The Analytic Hierarchy Process ranks options on several criteria at once. You compare the criteria two at a time (is steadiness more important than savings, and by how much on a 1–9 scale); AHP turns those comparisons into weights, scores every strategy on every criterion, and adds it up. Here the strategy scores come from the backtest and simplicity is a judgment.',
+  'What is the consistency ratio?': () => 'It checks whether your comparisons agree with each other. If steadiness beats savings and savings beats simplicity, steadiness should beat simplicity by even more. A ratio of 0.10 or less is considered consistent; above that, some comparisons contradict each other and the weights should not be trusted.',
+  'Why does the winner change?': () => 'Because the strategies trade off. Logistic regression saved the most overall but lost money in 2026 and swings the most; MTA as it is is the simplest but saves nothing; the futures tilt is steadier with smaller gains. Weight savings and the ranking moves toward prediction; weight steadiness and the worst month and it moves toward the protective strategies.',
+  'How do I read the sliders?': () => 'Each row compares two criteria. Slide toward the one that matters more for MTA: one notch is “slightly” (3×), then “more” (5×), “much more” (7×) and “far more” (9×). The middle means equal. The bar under the sliders shows the weights that result.',
   'What is Track A?': (d) => `Track A lets every method choose the whole coverage, anywhere from 0% to ${pct(d.risk_model.tracks.a_max)}, with no 50% floor. Each method's chance that locking in pays off, p, becomes a coverage of ${pct(d.risk_model.tracks.a_max)}·p. It is the boldest version of prediction, so wins and losses are both larger.`,
   'Why keep the 50% floor?': (d) => { const t = d.risk_model.tracks.table, sw = (tr) => Math.min(...t.filter((r) => r.track === tr && !['reference', 'ceiling'].includes(r.family)).map((r) => r['saved 2026'])); return `It caps the damage when a forecast is wrong. On the held-out 2026 months the worst method lost ${fmtM(Math.abs(sw('A')))} in Track A but only ${fmtM(Math.abs(sw('B')))} in Track B, because each method can only move coverage ±${pct(d.risk_model.tracks.b_cap)} around MTA's 50%.` },
   'Why not just use the best model?': (d) => { const t = d.risk_model.tracks.table.filter((r) => r.track === 'B' && r.family === 'machine learning'), b = t.reduce((a, r) => (r['saved total'] > a['saved total'] ? r : a)); return `The best machine-learning model in Track B was ${b.method} (${fmtM(b['saved total'])} vs MTA), but it came out ${b['saved 2026'] < 0 ? 'behind by ' + fmtM(Math.abs(b['saved 2026'])) : 'ahead by ' + fmtM(b['saved 2026'])} on the held-out 2026 months. Choosing the winner after seeing the results is overfitting too, so the dashboard compares methods instead of trusting one.` },

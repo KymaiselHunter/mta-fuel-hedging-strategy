@@ -76,6 +76,11 @@ export const GUIDE = {
     data: 'Required budget = the average bill in the worst 5% of simulated years (CVaR 95%) for that scenario.',
     limits: ['“Best if known” uses the scenario it is tested on, so it is a ceiling, not a choice you could make today.'],
   }),
+  verdict: () => ({
+    what: 'An Analytic Hierarchy Process (AHP) over the strongest strategies from Tracks A and B plus MTA as it is. You compare five criteria two at a time (savings, the held-out 2026 test, steadiness, worst month, simplicity); the page turns those comparisons into weights, checks their consistency, and ranks the strategies live.',
+    data: 'Savings, 2026, steadiness and worst month come from the Track A and B backtests (70 MTA months, walk-forward). Simplicity is a judgment on a 1–9 scale.',
+    limits: ['The weights are opinions: different priorities pick different winners, which is the point.', 'Data criteria are rescaled to 1–9 before comparing, so a small gap between strategies can still look large.'],
+  }),
   trackA: (d) => ({
     what: 'Track A, free hedge: every method chooses the whole coverage (0–95%, no 50% floor) from what it knew at each past decision, and is scored on the same months against what MTA actually paid. Methods: the risk-aware optimization with futures, two smoothing forecasts, and five machine-learning models (linear and logistic regression, k-nearest neighbours, a decision tree, a neural network). 2026 is held out.',
     data: `${d.risk_model.tracks.months.length} MTA fuel months; forecasts learn from ${d.risk_model.tracks.rows} monthly decisions since ${d.risk_model.tracks.first.slice(0, 4)}, refit each month on outcomes already known (walk-forward).`,
