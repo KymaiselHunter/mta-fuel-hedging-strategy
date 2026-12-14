@@ -9,14 +9,14 @@ import { SCEN, SCEN_KEY, fmtM, marginAt, signPct, pickMargin } from '../riskMode
 // (risk_model.margin.grid). The chance node (circle) is which price scenario happens, 0.25 each; the leaf
 // (triangle) is the 12-month bill. A decision rule rolls the tree back and marks the winning branch:
 //   · Expected value, Worst case, Least regret: the classic rules, computed on the four scenario bills
-//   · Steadiest past: the margin whose cost per gallon swung least over 2009-2026 (Part 7 backtest)
+//   · Steadiest past: the margin whose cost per gallon swung least over the 2009-2020 train years (Part 7 backtest)
 // The scoreboard is the same tree as an Excel payoff table.
 const col = (n) => SCENARIO[SCEN_KEY[n]].color
 const RULES = {
   ev: { label: 'Expected value', short: 'expected bill', fmt: (v) => fmtM(v * 1e6), score: (b) => b.ev, note: 'probability-weighted average of the four bills' },
   worst: { label: 'Worst case', short: 'worst bill', fmt: (v) => fmtM(v * 1e6), score: (b) => b.worst, note: 'the highest of the four bills (maximin)' },
   regret: { label: 'Least regret', short: 'biggest regret', fmt: (v) => fmtM(v * 1e6), score: (b) => b.regret, note: 'the most it overpays against the best branch for that scenario (minimax regret)' },
-  past: { label: 'Steadiest past', short: '2009–26 swing', fmt: (v) => `${usd(v, 3)}/gal`, score: (b) => b.sd, note: 'how much its cost per gallon swung month to month over 2009–2026' },
+  past: { label: 'Steadiest past', short: '2009–20 swing', fmt: (v) => `${usd(v, 3)}/gal`, score: (b) => b.sd, note: 'how much its cost per gallon swung month to month over the 2009–2020 train years' },
 }
 const TP = { square: '#F5E663', circle: '#3CC24A', tri: '#2EA3E3' } // TreePlan's node colors
 
@@ -85,7 +85,7 @@ export function DecisionCard({ data, model, setModel, cardProps }) {
   const raw = picks.map((v) => marginAt(rm, { margin: v })).map((g) => {
     const m = g.margin
     const label = Math.abs(m) < 1e-9 ? 'MTA’s 50%, no margin' : `${signPct(m)} margin`
-    const sub = Math.abs(m - pick) < 1e-9 ? 'futures optimization (best on the Scoreboard)' : Math.abs(m - M.default) < 1e-9 ? 'steadiest 2009–26' : m > 0 ? 'more protection' : 'MTA’s policy'
+    const sub = Math.abs(m - pick) < 1e-9 ? 'futures optimization (best on the Scoreboard)' : Math.abs(m - M.default) < 1e-9 ? 'picked on 2021–24' : m > 0 ? 'more protection' : 'MTA’s policy'
     const bills = Object.fromEntries(SCEN.map((n) => [n, g.by_scenario[n].expected / 1e6]))
     return { key: String(m), margin: m, g, label: Math.abs(m - mine.margin) < 1e-9 ? `${label} (yours)` : label, sub, mine: Math.abs(m - mine.margin) < 1e-9,
       total: g.total, bills, ev: SCEN.reduce((a, n) => a + probs[n] * bills[n], 0), worst: Math.max(...Object.values(bills)), sd: g.backtest.long.sd }

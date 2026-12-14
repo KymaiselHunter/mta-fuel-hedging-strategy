@@ -54,7 +54,7 @@ export default function Classify({ data, section, total, next, onNext, setContex
         sub={`“Up” = diesel ended above the hedge price, so locking in paid off · green = right call, red = wrong · ${PLAIN[sel.model] || ''}`}>
         <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
           <Matrix c={sel.train} title={`Train · 2012–${C.train_end} · ${C.train_n} months`} />
-          <Matrix c={sel.val} title={`Validation · 2021–2026 · ${C.val_n} months`} />
+          <Matrix c={sel.val} title={`Validation · 2021–2024 · ${C.val_n} months`} />
         </div>
         <div style={{ fontSize: 12, fontWeight: 600, margin: '10px 0 2px' }}>Accuracy, every model: train vs validation</div>
         <Chart fill min={110} data={[['train', '#94a3b8', 'Train'], ['val', '#2563eb', 'Validation']].map(([k, c, n]) => ({

@@ -38,9 +38,8 @@ export default function Choose({ data, section, total, setContext, next, onNext 
   const k = riskOf(T.months, sv), r0 = T.table.find((r) => r.track === track && r.method === m)
   const mtaRow = T.table.find((r) => r.track === track && r.method === 'MTA as reported')
   const helped = sv.filter((v) => v > 5e3).length, cost = sv.filter((v) => v < -5e3).length
-  // Cost per gallon = locked share × hedge price + open share × what diesel really cost that month.
-  const paid = (c) => c.map((v, i) => v * past.F[i] + (1 - v) * past.realised[i])
-  const pm = paid(cov), pmta = paid(mtaCov)
+    // From the notebook: MTA's holdings at the decision report at their price, the extra at the report's hedge price, the rest at spot.
+  const pm = T.series[track][m].cost || past.cost_reported, pmta = past.cost_reported
   const avg = (a) => a.reduce((s, v, i) => s + v * past.gallons[i], 0) / past.gallons.reduce((s, g) => s + g, 0)
 
   // Next 12 months: only methods that need no price forecast can plan ahead.
@@ -52,6 +51,10 @@ export default function Choose({ data, section, total, setContext, next, onNext 
     : m === 'Flat 50%' ? 0.5 : m.startsWith('Fixed +') ? 0.5 + rm.margin.default : null
   const back = backdrop(bg, { x: xm, past, methods: [sv], colors: [COL], names: [nice(m)] })
   const stop = (el) => <span onClick={(e) => e.stopPropagation()}>{el}</span>
+  // The split, read from the notebook: selection months (validation) and the untouched test months.
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  const selM = T.months.filter((_, i) => T.select[i]), testM = past.months.filter((_, i) => past.test[i])
+  const splitTag = `Selected on ${selM[0].slice(0, 4)}–${selM.at(-1).slice(2, 4)} · tested ${MON[+testM[0].slice(5, 7) - 1]}–${MON[+testM.at(-1).slice(5, 7) - 1]} ${testM[0].slice(0, 4)}`
 
   const cards = {
     list: (
@@ -100,11 +103,11 @@ export default function Choose({ data, section, total, setContext, next, onNext 
 
   return (
     <>
-      <SectionHead section={section} total={total} tag={<span className="tag illus">Validation 2021–26</span>}
-        lede="One method at a time: how much it would have locked in each month compared with MTA, what that did to the price of each gallon, and when it helped or cost money."
+      <SectionHead section={section} total={total} tag={<span className="tag illus" title="2025 is a gap: the 2026 decisions started in MTA’s January 2025 report, so 2025 is scored but not used to select.">{splitTag}</span>}
+        keepLede lede="One method at a time against MTA. 2025 is a gap between selection and test: the 2026 decisions started in January 2025, so 2025 is scored but not used to select."
         right={<span className="pill">{TRACK_NAME[track]}</span>} />
       <div className="kpis">
-        <Kpi label={`${nice(m)} vs MTA`} value={signM(r0['saved total'])} foot="saved 2021–26" color={COL} highlight />
+        <Kpi label={`${nice(m)} vs MTA`} value={signM(r0['saved total'])} foot={`saved 2021–26 · 2025 alone ${signM(r0['saved 2025'])}`} color={COL} highlight />
         <Kpi label="Locked in on average" value={`${pct(r0['avg coverage'])} vs ${pct(mtaRow['avg coverage'])}`} foot="this method vs MTA" />
         <Kpi label="Cost per gallon" value={`$${avg(pm).toFixed(2)} vs $${avg(pmta).toFixed(2)}`} foot="this method vs MTA, 2021–26 average" />
         <Kpi label="Months it helped / cost" value={<><span style={{ color: 'var(--good)' }}>{helped}</span> / <span style={{ color: 'var(--bad)' }}>{cost}</span></>} foot={`worst year ${signM(k.worstYear)} (${k.worstYearLabel})`} />

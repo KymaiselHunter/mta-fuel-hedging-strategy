@@ -8,7 +8,7 @@ import { FAM_COLOR, PLAIN } from './Models'
 // The class toolkit (notebook Part 9, risk_model.class_eval): each technique shown the way the course notebooks
 // show it. Pick a model; left = how it was tuned (coefficients, k, depth, alpha/window, loss curve), right = which
 // signals it leans on (permutation importance, or coefficients for logistic regression). Train 2012-2020 vs
-// validation 2021-2026 in every chart.
+// validation 2021-2025 in every chart (2026 is the test year, left out).
 const TRAIN_C = '#94a3b8', VAL_C = '#2563eb'
 const FEAT_SHORT = { mom3: '3-month change', mom12: '12-month change', vol12: 'Volatility', level5y: 'vs 5-year avg', basis: 'Futures gap' }
 const MODELS = [
@@ -92,7 +92,7 @@ export default function Toolkit({ data, section, total, next, onNext, setContext
   return (
     <>
       <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Part 9 · class toolkit</span>}
-        lede={`Each technique from class, tuned and inspected the way the course notebooks do it. Train = 2012–${C.train_end} (${C.train_n} months), validation = 2021–2026 (${C.val_n} months).`}
+        lede={`Each technique from class, tuned and inspected the way the course notebooks do it. Train = 2012–${C.train_end} (${C.train_n} months), validation = 2021–2024 (${C.val_n} months; 2026 is kept as the test year).`}
         right={<span className="pill">5 signals · target: diesel vs hedge price</span>} />
       <div className="kpis">
         <Kpi label="KNN: best k" value={bestOf(C.knn_curve, 'k')} foot={`k = 1 scores $0 on train: pure memory`} color={FAM_COLOR['machine learning']} highlight={m === 'knn'} />

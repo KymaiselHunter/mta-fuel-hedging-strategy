@@ -6,7 +6,7 @@ import { Tip } from './ui'
 // The one "Your model" panel for the act-now pages (Plan, Scenarios). Its state lives in
 // App, so moving between pages keeps the same plan. One slider: the extra hedge margin on top of MTA's 50% base
 // (notebook Part 7, risk_model.margin). Above 0 = more fear of a price spike, below 0 = more fear of a fall.
-// "Default" is the notebook's margin: the steadiest cost per gallon over 2009-2026.
+// "Default" is the notebook's margin: the one that saved the most vs MTA on validation 2021-2025 (2026 = test).
 const TIP = 'MTA’s policy is to hedge about 50% of its fuel. The margin is how much more (or less) you lock in on top of that. More protects against a price spike but costs extra if prices fall; less does the opposite. The default is the Verdict’s pick: the futures tilt leaning toward a spike, which held up best on past months, applied to today’s futures prices. “Steadiest” marks the margin whose cost swung least over 2009–2026.'
 const col = (n) => SCENARIO[SCEN_KEY[n]].color
 
@@ -37,7 +37,7 @@ export default function ModelStrip({ rm, model, setModel }) {
           <div className="ms-track">
             <input type="range" min={0} max={grid.length - 1} step={1} value={i} onChange={(e) => set(+e.target.value)} aria-label="Extra hedge margin" style={{ accentColor: POLICY.risk.color }} />
             {def >= 0 && <button className={`ms-bal${i === def ? ' on' : ''}`} style={pos(def)} onClick={() => set(def)} title={`Verdict pick: futures tilt toward a spike, ${signPct(tiltToday(rm))} today`}>Verdict pick</button>}
-            {steady >= 0 && steady !== def && <button className={`ms-bal${i === steady ? ' on' : ''}`} style={pos(steady)} onClick={() => set(steady)} title="The steadiest margin over 2009–2026">Steadiest</button>}
+            {steady >= 0 && steady !== def && <button className={`ms-bal${i === steady ? ' on' : ''}`} style={pos(steady)} onClick={() => set(steady)} title="The margin picked on validation 2021–24 (saved the most vs MTA); 2026 was kept as the test year">Validation pick</button>}
           </div>
           <div className="ends"><span>← fear of a fall · {signPct(grid[0].margin)}</span><span>fear of a spike · {signPct(grid.at(-1).margin)} →</span></div>
         </div>

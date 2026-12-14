@@ -9,26 +9,35 @@ export function roadFacts(d) {
   const rm = d.risk_model, T = rm.tracks
   const P = Object.fromEntries(T.perf.table.map((r) => [r.model, r]))
   const real = (tr) => T.table.filter((r) => r.track === tr && !['reference', 'ceiling'].includes(r.family))
-  const bestB = real('B').reduce((a, r) => (r['saved total'] > a['saved total'] ? r : a))
+  const bestB = real('B').find((r) => r.method === T.best.B) || real('B')[0]   // adaptive method picked on validation 2021-24
+  const fixedB = T.table.find((r) => r.track === 'B' && r.method.startsWith('Fixed'))     // fixed rule, margin picked on 2021-24
   const ceilB = T.table.find((r) => r.track === 'B' && r.method === 'Perfect foresight')
   const base = P['Hedge price is right (baseline)']['val rmse']
   const bestModel = T.perf.table.filter((r) => r['val rmse'] != null && !r.model.startsWith('Hedge')).reduce((a, r) => (r['val rmse'] < a['val rmse'] ? r : a))
-  return { bestB, ceilB, base, bestModel, signM }
+  // Forecast skill on both held-out periods (no single model wins everywhere)
+  const regs = T.perf.table.filter((r) => r['val rmse'] != null && !r.model.startsWith('Hedge'))
+  const baseTest = P['Hedge price is right (baseline)']['test rmse']
+  const beatVal = regs.filter((r) => r['val rmse'] < base).map((r) => r.model), beatTest = regs.filter((r) => r['test rmse'] < baseTest).map((r) => r.model)
+  const list = (a) => (a.length ? a.map((x) => x.toLowerCase()).join(' and ') : 'none')
+  const forecastLine = `On price error, ${list(beatVal)} beat the market’s hedge price on 2021–24 (${usd(base)}/gal miss), and ${list(beatTest)} beat it on 2026 (${usd(baseTest)}/gal); no model wins in both periods`
+  return { bestB, fixedB, ceilB, base, baseTest, bestModel, beatVal, beatTest, forecastLine, signM }
 }
 
 export function roadAnswers(d) {
   const rm = d.risk_model, h = d.hindsight.averages
-  const { bestB, base, bestModel } = roadFacts(d)
+  const { bestB, fixedB, forecastLine } = roadFacts(d)
   return {
     overview: 'What hedging is, the question, the pages and the datasets.',
     explore: 'MTA locked in about half its diesel from 2021 to 2026. Hedging saved money in the big 2022 and 2026 spikes and cost a little in calm months.',
     optimization: 'With hindsight, the best rule is simple: lock in everything when diesel will end above the hedge price, nothing when below.',
     result: `With perfect foresight fuel would have cost ${usd(h.optimum)}/gal on average, against ${usd(h.reported)} as MTA hedged and ${usd(h.unhedged)} with no hedging.`,
     market: `Diesel is ${usd(rm.settings.spot)}/gal. Four price scenarios (Hedge price, Bear, Bull, Flat) show what the next 12 months could cost.`,
-    models: `No model predicts the price better than the market: trusting the hedge price misses by ${usd(base)}/gal, the best model (${bestModel.model.toLowerCase()}) by ${usd(bestModel['val rmse'])}.`,
-    riskopt: 'How the risk model is built: Bear and Bull from what diesel did after past high prices, 2,000 possible futures around them, and a dial that trades the average bill against a bad year.',
+    models: `${forecastLine}.`,
+    risksetup: 'We do not know what diesel will cost, so one decision is tested against 2,000 simulated futures: four market conditions (Hedge price, Bear, Bull, Flat; Bear and Bull from the 10th and 90th percentile of past outcomes), 500 paths each. That matrix is the S column of the model.',
+    riskopt: 'The page 03 Solver model with the future price unknown: 12 yellow new-gallon cells, green limits, and a blue objective that adds the average bill, the bad-year bill and a regret penalty, weighted by two preferences management sets (λ and regret).',
+    riskresult: 'The chosen plan against existing hedges only, MTA’s usual buying and three risk preferences on the same 2,000 futures, and, separately, the same method replayed on MTA’s 2021–26 months.',
     impact: 'What any method means for MTA: what to lock in for every month MTA has hedges for, the budget a price spike would need, and MTA’s 2021–26 fuel bill with it.',
-    scoreboard: `Every method against MTA on 2021–26, and how much each locked in: ${bestB.method.toLowerCase()} saved the most with MTA’s 50% floor, ${signM(bestB['saved total'])}.`,
+    scoreboard: `Every method against MTA, picked on 2021–24 and judged once on 2026, all starting from MTA’s holdings at the decision report. Fixed +20%: ${signM(fixedB['saved 2021-24'])} then ${signM(fixedB['saved 2026'])}; best adaptive (${bestB.method.toLowerCase()}): ${signM(bestB['saved 2021-24'])} then ${signM(bestB['saved 2026'])}.`,
     plan: 'One method in depth: how much it locked in each month compared with MTA, what each gallon cost, and when it helped or cost money.',
   }
 }

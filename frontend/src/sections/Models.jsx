@@ -7,7 +7,7 @@ import { usePageViews } from '../components/Filters'
 
 // Forecasts (notebook Part 8, risk_model.tracks.perf). Each forecast predicts the diesel price a fuel month will
 // pay, at the moment MTA had to decide (~12 months ahead). Every model is fit once on the training months
-// (2012-2020) and judged on the validation months (MTA's 2021-2026), scored like a regression in $/gal.
+// (2012-2020), judged on validation (MTA's 2021-2024) and once on test (2026), scored like a regression in $/gal.
 // Baseline: "the hedge price is right" (no change), the futures market's own forecast.
 export const FAM_COLOR = { baseline: INK.muted, smoothing: '#0891b2', 'machine learning': '#d97706', optimization: '#7c3aed' }
 export const PLAIN = {
@@ -21,7 +21,7 @@ export const PLAIN = {
   'Neural network': '8 hidden neurons learning curved patterns in the same signals',
 }
 export const short = (n) => n.replace('Hedge price is right (baseline)', 'Market’s hedge price (baseline)').replace('Moving average (12 months)', 'Moving average')
-const TRAIN_C = '#94a3b8', VAL_C = '#2563eb'
+const TRAIN_C = '#94a3b8', VAL_C = '#2563eb', TEST_C = '#d97706'
 
 export default function Models({ data, section, total, next, onNext, setContext }) {
   const T = data.risk_model.tracks
@@ -39,6 +39,10 @@ export default function Models({ data, section, total, next, onNext, setContext 
   const sel = P.pred[pick] ? pick : bestVal.model
   const selC = FAM_COLOR[rows.find((r) => r.model === sel).family]
   const xv = T.months.map(toDate), xt = P.train_months.map(toDate)
+  const isTest = T.months.map((m) => m >= T.test_from), t0 = toDate(T.test_from)
+  const sel_ = T.select || T.months.map((m) => !isTest), grp = T.months.map((m, i) => (isTest[i] ? 'test' : sel_[i] ? 'val' : 'mid'))
+  const v1 = toDate(T.months[sel_.lastIndexOf(true)])
+  const selRow = rows.find((r) => r.model === sel) || {}
   const CL = Object.fromEntries(data.risk_model.class_eval.classify.map((c) => [c.model, c]))
   const views = usePageViews({ setContext, page: 'models', names: { board: 'Scoreboard: train vs validation', fit: 'Predicted vs actual diesel price' } })
   const focus = views.focus
@@ -51,7 +55,7 @@ export default function Models({ data, section, total, next, onNext, setContext 
 
   const fitViews = {
     line: {
-      sub: `${short(sel)}: what it predicted each month would cost, at decision time, vs what diesel actually cost · left of the line: training months it learned from · shaded: validation months it never saw`,
+      sub: `${short(sel)}: what it predicted each month would cost, at decision time, vs what diesel actually cost · left of the line: training months it learned from · shaded: validation 2021–24 and the 2026 test year, never seen`,
       legend: [{ label: 'Actual diesel', color: INK.text }, { label: `${short(sel)} predicted`, color: selC }, { label: 'Market’s hedge price (baseline)', color: INK.muted, dash: true }],
       chart: [
         { x: [...xt, ...xv], y: [...P.train_actual, ...P.actual], type: 'scatter', mode: 'lines', line: { color: INK.text, width: 2 }, hovertemplate: 'actual %{y:$.2f}<extra></extra>' },
@@ -60,16 +64,18 @@ export default function Models({ data, section, total, next, onNext, setContext 
         { x: [...xt, ...xv], y: [...P.train_hedge, ...P.hedge], type: 'scatter', mode: 'lines', line: { color: INK.muted, width: 1.2, dash: 'dot' }, hovertemplate: 'hedge %{y:$.2f}<extra></extra>' },
       ],
       layout: { hovermode: 'x unified', margin: { t: 22 }, yaxis: { ...ax }, xaxis: { tickformat: '%Y', dtick: 'M12' },
-        shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: xv[0], x1: xv.at(-1), y0: 0, y1: 1, fillcolor: 'rgba(37,99,235,0.07)', line: { width: 0 } },
+        shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: xv[0], x1: v1, y0: 0, y1: 1, fillcolor: 'rgba(37,99,235,0.07)', line: { width: 0 } },
+          { type: 'rect', xref: 'x', yref: 'paper', x0: t0, x1: xv.at(-1), y0: 0, y1: 1, fillcolor: 'rgba(217,119,6,0.10)', line: { width: 0 } },
           { type: 'line', xref: 'x', yref: 'paper', x0: xv[0], x1: xv[0], y0: 0, y1: 1, line: { color: INK.muted, dash: 'dot', width: 1 } }],
         annotations: [
           { xref: 'x', yref: 'paper', x: xv[0], y: 1, text: `<b>Train</b> 2012–${P.train_end} · miss ${f(rows.find((r) => r.model === sel)['train rmse'])}/gal`, showarrow: false, xanchor: 'right', yanchor: 'bottom', xshift: -6, font: { size: 11, color: INK.text } },
-          { xref: 'x', yref: 'paper', x: xv[0], y: 1, text: `<b>Validation</b> 2021–2026 · miss ${f(rows.find((r) => r.model === sel)['val rmse'])}/gal`, showarrow: false, xanchor: 'left', yanchor: 'bottom', xshift: 6, font: { size: 11, color: VAL_C } }] },
+          { xref: 'x', yref: 'paper', x: xv[0], y: 1, text: `<b>Validation</b> 2021–24 · miss ${f(selRow['val rmse'])}/gal`, showarrow: false, xanchor: 'left', yanchor: 'bottom', xshift: 6, font: { size: 11, color: VAL_C } },
+          { xref: 'x', yref: 'paper', x: t0, y: 0.93, text: `<b>Test</b> 2026<br>miss ${f(selRow['test rmse'])}`, showarrow: false, xanchor: 'left', yanchor: 'top', xshift: 4, font: { size: 10.5, color: TEST_C } }] },
     },
     bars: {
-      sub: 'Average miss in $/gal (RMSE, lower is better) · train = the months it learned from, validation = months it never saw · a big jump from train to validation = overfitting',
-      legend: [{ label: `Train 2012–${P.train_end}`, color: TRAIN_C, box: true }, { label: 'Validation 2021–26', color: VAL_C, box: true }],
-      chart: [['train', TRAIN_C, 'Train'], ['val', VAL_C, 'Validation']].map(([k, c, n]) => ({
+      sub: 'Average miss in $/gal (RMSE, lower is better) · train = the months it learned from, validation 2021–24 and test 2026 = months it never saw · a big jump from train = overfitting',
+      legend: [{ label: `Train 2012–${P.train_end}`, color: TRAIN_C, box: true }, { label: 'Validation 2021–24', color: VAL_C, box: true }, { label: 'Test 2026', color: TEST_C, box: true }],
+      chart: [['train', TRAIN_C, 'Train'], ['val', VAL_C, 'Validation'], ['test', TEST_C, 'Test']].map(([k, c, n]) => ({
         x: reg.map((r) => short(r.model).replace(' (baseline)', '<br>(baseline)').replace('k-nearest neighbours', 'KNN').replace(/ (regression|network|tree|smoothing|average)$/, '<br>$1')),
         y: reg.map((r) => r[`${k} rmse`]), type: 'bar', name: n, marker: { color: c }, hovertemplate: `${n}: %{y:$.2f}/gal<extra></extra>` })),
       layout: { barmode: 'group', hovermode: 'closest', yaxis: { tickprefix: '$', tickformat: '.2f' }, xaxis: { tickfont: { size: 10 } },
@@ -77,14 +83,14 @@ export default function Models({ data, section, total, next, onNext, setContext 
         annotations: [{ xref: 'paper', x: 1, y: base['val rmse'], text: 'baseline, validation', showarrow: false, xanchor: 'right', yanchor: 'bottom', font: { size: 10, color: INK.text } }] },
     },
     scatter: {
-      sub: `${short(sel)}: each dot is a month · on the diagonal = perfect forecast · gray = training months, blue = validation months`,
-      legend: [{ label: 'Train', color: TRAIN_C, box: true }, { label: 'Validation', color: VAL_C, box: true }],
+      sub: `${short(sel)}: each dot is a month · on the diagonal = perfect forecast · gray = training months, blue = validation 2021–24, orange = test 2026`,
+      legend: [{ label: 'Train', color: TRAIN_C, box: true }, { label: 'Validation', color: VAL_C, box: true }, { label: 'Test', color: TEST_C, box: true }],
       chart: (() => {
         const lo = Math.min(...P.actual, ...P.train_actual), hi = Math.max(...P.actual, ...P.train_actual)
         return [
           { x: [lo, hi], y: [lo, hi], type: 'scatter', mode: 'lines', line: { color: INK.faint, dash: 'dash', width: 1 }, hoverinfo: 'skip' },
           { x: P.train_actual, y: P.train_pred[sel], type: 'scatter', mode: 'markers', marker: { color: TRAIN_C, size: 5, opacity: 0.7 }, hovertemplate: 'actual %{x:$.2f} · predicted %{y:$.2f}<extra>train</extra>' },
-          { x: P.actual, y: P.pred[sel], type: 'scatter', mode: 'markers', marker: { color: VAL_C, size: 7 }, hovertemplate: 'actual %{x:$.2f} · predicted %{y:$.2f}<extra>validation</extra>' },
+          ...[['val', VAL_C, 'validation'], ['mid', '#93c5fd', '2025 (not scored)'], ['test', TEST_C, 'test']].map(([t, c, n]) => ({ x: P.actual.filter((_, i) => grp[i] === t), y: (P.pred[sel] || []).filter((_, i) => grp[i] === t), type: 'scatter', mode: 'markers', marker: { color: c, size: 7 }, hovertemplate: `actual %{x:$.2f} · predicted %{y:$.2f}<extra>${n}</extra>` })),
         ]
       })(),
       layout: { hovermode: 'closest', xaxis: { title: { text: 'Actual $/gal', font: { size: 10 } }, tickprefix: '$', tickformat: '.1f' }, yaxis: { title: { text: 'Predicted $/gal', font: { size: 10 } }, tickprefix: '$', tickformat: '.1f' } },
@@ -94,8 +100,8 @@ export default function Models({ data, section, total, next, onNext, setContext 
 
   const cards = {
     board: (
-      <Card key="board" {...views.card('board')} title="Every model, every score: train → validation"
-        sub="Each cell: training months → validation months (bold) · green = beats the market’s hedge price · red = falls apart on new months (overfitting) · click a row to chart it">
+      <Card key="board" {...views.card('board')} title="Every model, every score: train → validation → test"
+        sub="Each cell: train 2012–20 → validation 2021–24 (bold) → test 2026 (orange) · green = beats the market’s hedge price · red = falls apart on new months (overfitting) · click a row to chart it">
         <div>
           <table className="t tight numnowrap tvt">
             <thead>
@@ -105,17 +111,17 @@ export default function Models({ data, section, total, next, onNext, setContext 
             </thead>
             <tbody>{rows.map((r) => {
               const c = CL[r.model], isBase = r.family === 'baseline'
-              const cell = (tr, va, fmt, good, bad) => (tr == null && va == null ? <td className="num">–</td> : (
-                <td className="num"><span className="tv-t">{fmt(tr)}</span> → <b style={{ color: bad ? 'var(--bad, #dc2626)' : good ? 'var(--good, #059669)' : undefined }}>{fmt(va)}</b></td>))
+              const cell = (tr, va, fmt, good, bad, te) => (tr == null && va == null ? <td className="num">–</td> : (
+                <td className="num"><span className="tv-t">{fmt(tr)}</span> → <b style={{ color: bad ? 'var(--bad, #dc2626)' : good ? 'var(--good, #059669)' : undefined }}>{fmt(va)}</b>{te !== undefined && <span style={{ color: TEST_C }}> → {fmt(te)}</span>}</td>))
               const rm = r['val rmse'], rmT = r['train rmse']
               return (
                 <tr key={r.model} className={r.model === sel ? 'hl' : ''} style={{ cursor: P.pred[r.model] ? 'pointer' : 'default' }} title={PLAIN[r.model]}
                   onClick={() => P.pred[r.model] && setPick(r.model)}>
                   <td><span className="fdot" style={{ background: col(r) }} />{short(r.model)}</td>
-                  {cell(rmT, rm, f, !isBase && rm != null && rm < base['val rmse'], rm != null && rmT != null && rm > 2.5 * rmT)}
-                  {cell(r['train mae'], r['val mae'], f, !isBase && r['val mae'] != null && r['val mae'] < base['val mae'], r['val mae'] != null && r['val mae'] > 2.5 * r['train mae'])}
+                  {cell(rmT, rm, f, !isBase && rm != null && rm < base['val rmse'], rm != null && rmT != null && rm > 2.5 * rmT, r['test rmse'])}
+                  {cell(r['train mae'], r['val mae'], f, !isBase && r['val mae'] != null && r['val mae'] < base['val mae'], r['val mae'] != null && r['val mae'] > 2.5 * r['train mae'], r['test mae'])}
                   {cell(r['train r2'], r['val r2'], r2, false, r['val r2'] != null && r['val r2'] < 0)}
-                  {cell(c ? c.train.accuracy : r['train hit'], c ? c.val.accuracy : r['val hit'], pc, false, c && c.train.accuracy - c.val.accuracy > 0.2)}
+                  {cell(c ? c.train.accuracy : r['train hit'], c ? c.val.accuracy : r['val hit'], pc, false, c && c.train.accuracy - c.val.accuracy > 0.2, r['test hit'])}
                   {c ? cell(c.train.precision, c.val.precision, pc, false, false) : <td className="num">–</td>}
                   {c ? cell(c.train.recall, c.val.recall, pc, false, c.val.recall < 0.3) : <td className="num">–</td>}
                   {c ? cell(c.train.f1, c.val.f1, r2, false, c.train.f1 - c.val.f1 > 0.25) : <td className="num">–</td>}
@@ -140,12 +146,12 @@ export default function Models({ data, section, total, next, onNext, setContext 
 
   return (
     <>
-      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Part 8 · train / validation</span>}
-        lede={`How good is each price forecast? Every model learns from 2012–${P.train_end} (train) and is judged on MTA’s 2021–2026 months (validation), in $/gal.`}
-        right={<span className="pill">train {P.train_months.length} months · validation {T.months.length} months</span>} />
+      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Part 8 · train / validation / test</span>}
+        lede={`How good is each price forecast? Every model learns from 2012–${P.train_end} (train) and is judged on MTA’s 2021–2024 months (validation) and once on 2026 (test), in $/gal.`}
+        right={<span className="pill">train {P.train_months.length} · validation {(T.select || []).filter(Boolean).length} · test {T.months.filter((m) => m >= T.test_from).length} months</span>} />
       <div className="kpis">
         <Kpi label="Baseline: market’s hedge price" value={`${usd(base['val rmse'], 2)}/gal`} foot="average miss on validation" color={INK.muted} highlight />
-        <Kpi label="Best model, validation" value={`${usd(bestVal['val rmse'], 2)}/gal`} foot={`${short(bestVal.model)} · R² ${r2(bestVal['val r2'])}`} color={col(bestVal)} />
+        <Kpi label="Best model, validation" value={`${usd(bestVal['val rmse'], 2)}/gal`} foot={`${short(bestVal.model)} · test 2026 ${usd(bestVal['test rmse'], 2)} · baseline ${usd(base['test rmse'], 2)}`} color={col(bestVal)} />
         <Kpi label="Models that beat the baseline" value={`${beatBase} of ${mlReg.length}`} foot="on validation error" />
         <Kpi label="Neural network overfits" value={`R² ${r2(nn['train r2'])} → ${r2(nn['val r2'])}`} foot="train → validation" color={FAM_COLOR['machine learning']} />
         <Kpi label="Best at direction" value={pc(bestHit['val hit'])} foot={`${short(bestHit.model)} · up or down, validation`} color={col(bestHit)} />

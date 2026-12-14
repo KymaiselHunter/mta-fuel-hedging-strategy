@@ -9,10 +9,13 @@ import { PLAIN, refName, riskOf, VERDICT_COLOR } from './Tracks'
 import { backdrop } from './backdrop'
 
 // Scoreboard: optimization vs prediction on one yardstick (notebook Part 8). Every method acts on MTA's
-// 2021-2026 validation months and is scored against what MTA actually paid. Forecast columns (price miss,
+// 2021-2026 months and is scored against what MTA actually paid. One split, same as the forecasts: methods are
+// compared and picked on validation (2021-24, prices published before the first 2026 decision) and scored once on
+// test (2026); 2025 is scored but not used to pick. Every policy starts from MTA's holdings at the decision report. Optional: losses vs MTA in
+// falling-price months (diesel ended below the hedge price) count twice. Forecast columns (price miss,
 // right direction) come from the prediction pages; optimization has no price forecast, so only its decisions
 // are scored. Track A = free hedge 0-95%; Track B = MTA's 50% floor + a margin of 0 to +20%.
-const FAMILY = { optimization: { label: 'Optimization', color: '#7c3aed' }, smoothing: { label: 'Smoothing', color: '#0891b2' }, 'machine learning': { label: 'Machine learning', color: '#d97706' }, reference: { label: 'Reference', color: INK.muted }, ceiling: { label: 'Hindsight', color: '#059669' } }
+const FAMILY = { optimization: { label: 'Optimization & scenario rules', color: '#7c3aed' }, smoothing: { label: 'Smoothing', color: '#0891b2' }, 'machine learning': { label: 'Machine learning', color: '#d97706' }, reference: { label: 'Reference', color: INK.muted }, ceiling: { label: 'Hindsight', color: '#059669' } }
 const signM = (v) => (v == null ? '–' : `${v >= 0 ? '+' : '−'}${fmtM(Math.abs(v))}`)
 const nice = refName
 export const TRACK_NAME = { A: 'Free hedge (0–95%)', B: '50% floor + up to 20%' }
@@ -22,7 +25,11 @@ export default function Scoreboard({ data, section, total, next, onNext, setCont
   const T = data.risk_model.tracks
   const perf = Object.fromEntries(T.perf.table.map((r) => [r.model, r]))
   const [track, setTrack] = useState('B')
-  const [metric, setMetric] = useState('saved total')
+  const [period, setPeriod] = useState('saved 2021-24')
+  const [scoring, setScoring] = useState('plain')
+  const down = scoring === 'down'
+  const metric = down ? `${period} (2x down)` : period
+  const fallN = (T.falling || []).filter(Boolean).length
   const [view, setView] = useState('lines')
   const [shown, setShown] = useState(null)
   const [allLines, setAllLines] = useState(false)
@@ -36,15 +43,18 @@ export default function Scoreboard({ data, section, total, next, onNext, setCont
   const best = (fam) => contenders.filter((r) => r.family === fam).reduce((a, r) => (r[metric] > a[metric] ? r : a))
   const bo = best('optimization'), bm = best('machine learning'), bs = best('smoothing')
   const winner = [bo, bm, bs].reduce((a, r) => (r[metric] > a[metric] ? r : a))
-  const beat = contenders.filter((r) => r['saved total'] > 0).length
+  // Best fixed rule (no forecast; Fixed +20% margin's 20% was itself picked on 2021-24) next to the best adaptive method.
+  const fixed = rows.filter((r) => r.family === 'reference' && r.method !== 'MTA as reported').reduce((a, r) => (r[metric] > a[metric] ? r : a))
+  const actual = (r) => (down ? ` · actual ${signM(r[period])}` : '')
+  const beat = contenders.filter((r) => r[metric] > 0).length
   const sorted = [...rows].sort((a, b) => b[metric] - a[metric])
   const risk = Object.fromEntries(all.map((r) => [r.method, riskOf(T.months, T.series[tk][r.method]?.saved)]))
   const wy = (r) => (risk[r.method] ? risk[r.method].worstYear : -1e12)
   const tableRows = [...all].sort((a, b) => (view === 'risk' ? wy(b) - wy(a) : b[metric] - a[metric]))
-  const worse = contenders.filter((r) => r['saved total'] < -5e4).length, lostYear = contenders.filter((r) => wy(r) < -5e4).length
+  const worse = contenders.filter((r) => r[metric] < -5e4).length, lostYear = contenders.filter((r) => wy(r) < -5e4).length
   const views = usePageViews({ setContext, page: 'scoreboard', names: { bars: 'Saved vs MTA, every method', table: 'How much each method locked in' } })
   const focus = views.focus
-  const mLabel = { 'saved total': 'saved 2021–2026', 'saved 2021-25': 'saved 2021–25', 'saved 2026': 'saved in 2026' }[metric]
+  const mLabel = { 'saved total': 'saved 2021–2026', 'saved 2021-24': 'validation 2021–24', 'saved 2025': '2025 (not used to pick)', 'saved 2026': 'test 2026' }[period] + (down ? ', falling-price losses ×2' : '')
   // How much each method locked in: MTA's line vs up to three picked methods (or every method at once).
   const methods = sorted.filter((r) => r.method !== 'MTA as reported').map((r) => r.method)
   const LINE = ['#7c3aed', '#d97706', '#0891b2']
@@ -67,8 +77,9 @@ export default function Scoreboard({ data, section, total, next, onNext, setCont
       <Card key="bars" {...views.card('bars')} title="Saved vs MTA"
         sub={`${both ? 'Free hedge (0–95%) vs 50% floor + up to 20%, side by side' : track === 'A' ? 'Free hedge: each method picks any coverage from 0% to 95%' : '50% floor: MTA’s 50% kept, each method adds 0 to 20% on top'} · MTA actual = $0 · green = beat MTA, red = worse · striped = knows the future (ceiling) · click bars to compare their hedging on the right`}>
         <div onClick={(e) => e.stopPropagation()} style={{ margin: '0 0 4px', display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
-          <span className="chip-lbl">Rule</span><Chips value={track} onChange={setTrack} options={[{ value: 'A', label: 'Free hedge' }, { value: 'B', label: '50% floor' }, { value: 'AB', label: 'Compare' }]} />
-          <span className="chip-lbl">Period</span><Chips value={metric} onChange={setMetric} options={[{ value: 'saved total', label: '2021–26' }, { value: 'saved 2026', label: '2026 spike' }]} />
+          <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><span className="chip-lbl">Rule</span><Chips value={track} onChange={setTrack} options={[{ value: 'A', label: 'Free hedge' }, { value: 'B', label: '50% floor' }, { value: 'AB', label: 'Compare' }]} /></span>
+          <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><span className="chip-lbl">Period</span><Chips value={period} onChange={setPeriod} options={[{ value: 'saved 2021-24', label: 'Validation 21–24' }, { value: 'saved 2025', label: '2025' }, { value: 'saved 2026', label: 'Test 2026' }, { value: 'saved total', label: 'All' }]} /></span>
+          <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><span className="chip-lbl" title={`Optional: a loss against MTA in a month when diesel ended below the hedge price (${fallN} of ${T.months.length} months, none in 2026) counts ${T.down_weight || 2}×. Gains count once.`}>Score</span><Chips value={scoring} onChange={setScoring} options={[{ value: 'plain', label: 'Plain' }, { value: 'down', label: 'Falling losses ×2' }]} /></span>
         </div>
         {both ? (() => {
           const ms = sorted.map((r) => r.method).filter((m) => rowOf('A', m))
@@ -87,7 +98,7 @@ export default function Scoreboard({ data, section, total, next, onNext, setCont
           textfont: { color: sorted.map((r) => (r[metric] < -5e4 ? BAD : r[metric] > 5e4 ? GOOD : INK.muted)), size: 11 }, hovertemplate: '%{y}: %{x:$,.1f}M<extra></extra>' }]}
           layout={{ hovermode: 'closest', margin: { l: 170, r: 50 }, yaxis: { autorange: 'reversed', tickfont: { size: 10.5 } }, xaxis: { range: (() => { const v = sorted.map((r) => r[metric] / 1e6), lo = Math.min(0, ...v), hi = Math.max(0, ...v), pad = (hi - lo) * 0.16; return [lo < 0 ? lo - (hi - lo) * 0.26 : -pad * 0.15, hi + pad] })(), nticks: 4, tickprefix: '$', ticksuffix: 'M', zeroline: true, zerolinecolor: INK.text } }} />
         </>)}
-        <div className="note" style={{ marginTop: 4 }}>{metric === 'saved 2026' ? '2026 only = Jan–Oct 2026, when diesel spiked. It is part of the validation period, pulled out as a stress test.' : 'All of 2021–26 is validation: no model saw these months while learning (they learned from 2012–2020).'}</div>
+        <div className="note" style={{ marginTop: 4 }}>{period === 'saved 2026' ? 'Test = Jan–Oct 2026 (decided Jan–Oct 2025), scored once. Nothing was picked on it. All ten months favoured hedging more, so it says little about falling prices.' : period === 'saved 2021-24' ? 'Validation = 2021–24: prices published before the first 2026 decision (Jan 2025 report). The margin and the best method are picked here. Models learned from 2012–Nov 2020.' : period === 'saved 2025' ? '2025 deliveries: their prices arrived while the 2026 decisions were being made, so they are scored but never used to pick.' : 'All = 2021–26. Use Validation to pick, Test to judge.'} Every policy starts from what MTA held at its decision report and buys only the extra.{down ? ` Falling losses ×2: losses vs MTA in the ${fallN} months diesel ended below the hedge price count twice (2026 has none, so Test is unchanged). A sensitivity score, not dollars: the KPIs show actual dollars too.` : ''}</div>
       </Card>
     ),
     table: (
@@ -118,12 +129,12 @@ export default function Scoreboard({ data, section, total, next, onNext, setCont
             yaxis3: { domain: [0, 0.3], ticksuffix: '%', zeroline: false, title: { text: 'running total vs MTA', font: { size: 10 } } },
             yaxis2: { overlaying: 'y', side: 'right', showgrid: false, zeroline: true, zerolinecolor: INK.faint, visible: bg === 'market', ...back.y2 },
             shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: toDate('2026-01'), x1: xm.at(-1), y0: 0, y1: 1, fillcolor: rgba(INK.muted, 0.08), line: { width: 0 } }],
-            annotations: [{ x: toDate('2026-01'), yref: 'paper', y: 1, text: '2026 spike', showarrow: false, xanchor: 'left', yanchor: 'top', font: { size: 10 } }] }} />
+            annotations: [{ x: toDate('2026-01'), yref: 'paper', y: 1, text: '2026 test', showarrow: false, xanchor: 'left', yanchor: 'top', font: { size: 10 } }] }} />
           <div className="note" style={{ marginTop: 4 }}><b>{nice(sel)}</b>: {PLAIN[sel] || T.table.find((r) => r.method === sel)?.note}.</div>
         </>) : (<>
         <div className="scroll">
           <table className="t tight numnowrap">
-            <thead>{view === 'risk' ? <tr><th className="num">#</th><th>Method</th><th className="num">Worst month</th><th className="num">Worst year</th><th className="num">Behind</th><th>Verdict</th></tr> : <tr><th className="num">#</th><th>Method</th><th className="num">Price miss</th><th className="num">Right dir.</th><th className="num">2021–25</th><th className="num">2026</th><th className="num">Swing</th></tr>}</thead>
+            <thead>{view === 'risk' ? <tr><th className="num">#</th><th>Method</th><th className="num">Worst month</th><th className="num">Worst year</th><th className="num">Behind</th><th>Verdict</th></tr> : <tr><th className="num">#</th><th>Method</th><th className="num">Price miss</th><th className="num">Right dir.</th><th className="num">2021–24</th><th className="num">2026</th><th className="num">Swing</th></tr>}</thead>
             <tbody>{tableRows.map((r) => {
               const p = perf[r.method]
               return (
@@ -138,7 +149,7 @@ export default function Scoreboard({ data, section, total, next, onNext, setCont
                   </>) })() : (<>
                   <td className="num">{p && p['val rmse'] != null ? usd(p['val rmse'], 2) : '–'}</td>
                   <td className="num">{r['right direction'] == null ? '–' : pct(r['right direction'])}</td>
-                  <td className="num" style={{ color: gr(r['saved 2021-25']) }}>{signM(r['saved 2021-25'])}</td>
+                  <td className="num" style={{ color: gr(r['saved 2021-24']) }}>{signM(r['saved 2021-24'])}</td>
                   <td className="num" style={{ color: gr(r['saved 2026']) }}>{signM(r['saved 2026'])}</td>
                   <td className="num">{usd(r['swing $/gal'], 3)}</td>
                   </>)}
@@ -155,14 +166,14 @@ export default function Scoreboard({ data, section, total, next, onNext, setCont
 
   return (
     <>
-      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Part 8 · validation 2021–26</span>}
-        lede="Optimization vs prediction on one yardstick: every method makes MTA’s hedging decisions on months it never trained on, and is scored in dollars against what MTA actually paid."
-        right={<span className="pill">{T.months.length} validation months</span>} />
+      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Part 8 · validation 2021–24 · test 2026</span>}
+        lede="Optimization vs prediction on one yardstick: every method makes MTA’s hedging decisions on months it never trained on, is picked on 2021–24 and judged once on 2026, in dollars against what MTA actually paid. Every policy starts from MTA’s holdings at the decision report."
+        right={<span className="pill">{(T.select || []).filter(Boolean).length} validation · {T.months.filter((m) => m >= T.test_from).length} test months</span>} />
       <div className="kpis">
-        <Kpi label="Best overall" value={signM(winner[metric])} foot={`${nice(winner.method)} · ${mLabel}`} color={FAMILY[winner.family].color} highlight />
-        <Kpi label="Best optimization" value={signM(bo[metric])} foot={nice(bo.method)} color={FAMILY.optimization.color} />
-        <Kpi label="Best machine learning" value={signM(bm[metric])} foot={nice(bm.method)} color={FAMILY['machine learning'].color} />
-        <Kpi label="Ended behind MTA" value={`${worse} of ${contenders.length}`} foot={`methods that lost money overall · ${lostYear} had at least one losing year`} color="#dc2626" />
+        <Kpi label="Best fixed rule" value={signM(fixed[metric])} foot={`${nice(fixed.method)} · ${mLabel}${actual(fixed)}`} color={INK.muted} highlight />
+        <Kpi label="Best adaptive method" value={signM(winner[metric])} foot={`${nice(winner.method)}${winner.method.startsWith('Futures tilt') ? ' (scenario rule, not the LP)' : ''}${actual(winner)}`} color={FAMILY[winner.family].color} highlight />
+        <Kpi label="Best machine learning" value={signM(bm[metric])} foot={`${nice(bm.method)}${actual(bm)}`} color={FAMILY['machine learning'].color} />
+        <Kpi label="Ended behind MTA" value={`${worse} of ${contenders.length}`} foot={`lost money vs MTA, ${mLabel} · ${lostYear} had a losing year`} color="#dc2626" />
         <Kpi label="Perfect foresight (ceiling)" value={signM(rows.find((r) => r.family === 'ceiling')[metric])} foot={`knows the future · ${beat} of ${contenders.length} methods beat MTA`} color={FAMILY.ceiling.color} />
       </div>
 
@@ -171,7 +182,7 @@ export default function Scoreboard({ data, section, total, next, onNext, setCont
       )}
 
       <Takeaway next={next} onNext={onNext}>
-        <b>Takeaway.</b> With {both ? `the ${TRACK_NAME.B.toLowerCase()} rule` : `the ${TRACK_NAME[track].toLowerCase()} rule`}, {winner.family === 'optimization' ? `optimization wins: ${nice(bo.method)} saved ${signM(bo[metric])}, ahead of the best machine-learning model (${nice(bm.method)}, ${signM(bm[metric])})` : `${nice(bm.method)} saved the most (${signM(bm[metric])}), ahead of the best optimization (${nice(bo.method)}, ${signM(bo[metric])})`}. Better price forecasts did not mean better decisions: no model beat the hedge price on forecasting, yet several beat MTA in dollars by calling the direction.
+        <b>Takeaway.</b> With {both ? `the ${TRACK_NAME.B.toLowerCase()} rule` : `the ${TRACK_NAME[track].toLowerCase()} rule`}, the best fixed rule ({nice(fixed.method)}) saved {signM(fixed[metric])} and the best adaptive method ({nice(winner.method)}{winner.method.startsWith('Futures tilt') ? ', a scenario-weighted rule, not the LP' : ''}) {signM(winner[metric])}; the best machine-learning model {signM(bm[metric])}. {period === 'saved 2021-24' ? <> Picked on validation, then judged once on the 2026 test: {nice(fixed.method)} {signM(fixed['saved 2026'])}, {nice(winner.method)} {signM(winner['saved 2026'])}.</> : ''} No method wins in every period and metric, and both scored periods were mostly rising prices.
       </Takeaway>
     </>
   )

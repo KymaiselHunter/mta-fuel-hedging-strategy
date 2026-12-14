@@ -97,8 +97,8 @@ export function Chips({ options, value, onChange }) {
 // only when the assistant is hidden (narrow windows) does it fall back to a bar under the page.
 export function Takeaway({ children, next, onNext, label }) {
   const slot = useContext(GuideSlot)
-  // Phones and tablets: the assistant is a sheet that opens on demand, so the takeaway stays on the page.
-  const narrow = useMedia('(max-width: 1080px)')
+  // Phones, tablets and projector widths (≤1599px): the assistant is a drawer that opens on demand, so the takeaway stays on the page.
+  const narrow = useMedia('(max-width: 1599px)')
   const btn = (next || label) && <button className="next" onClick={onNext}>{label || `Next: ${next} →`}</button>
   if (slot && !narrow) return createPortal(<><div className="g-take-text">{children}</div>{btn}</>, slot)
   // While the chat is showing, the takeaway waits for the page's explanation to arrive there (no flash of the bar).
@@ -111,7 +111,7 @@ export function Takeaway({ children, next, onNext, label }) {
   )
 }
 
-export function SectionHead({ section, total, lede, tag, right }) {
+export function SectionHead({ section, total, lede, tag, right, keepLede }) {
   return (
     <div className="head">
       <div className="head-left">
@@ -119,7 +119,7 @@ export function SectionHead({ section, total, lede, tag, right }) {
         <div>
           <div className="eyebrow">Section {section.num} of {String(total).padStart(2, '0')} · {section.era}</div>
           <h1>{section.title}{tag}</h1>
-          <p className="lede">{lede}</p>
+          <p className={keepLede ? 'lede keep' : 'lede'}>{lede}</p>
         </div>
       </div>
       {right}

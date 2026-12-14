@@ -16,13 +16,16 @@ import Models from './sections/Models'
 import Scoreboard from './sections/Scoreboard'
 import Overview from './sections/Overview'
 import RiskOpt from './sections/RiskOpt'
+import RiskSetup from './sections/RiskSetup'
+import RiskResult from './sections/RiskResult'
 import Choose from './sections/Choose'
 import Impact from './sections/Impact'
 import ModelStrip from './components/ModelStrip'
 import { GuideSlot } from './components/ui'
 import { defaultModel, marginAt, signPct } from './riskModel'
+import { loadPref, savePref, notebookPref, prefLabel, prefTech } from './riskPrefs'
 
-const VIEWS = { overview: Overview, explore: Explore, optimization: Optimization, result: Result, market: Market, riskopt: RiskOpt, plan: Choose, impact: Impact, models: Models, scoreboard: Scoreboard, trackA: TrackA, trackB: TrackB, verdict: Verdict }
+const VIEWS = { overview: Overview, explore: Explore, optimization: Optimization, result: Result, market: Market, risksetup: RiskSetup, riskopt: RiskOpt, riskresult: RiskResult, plan: Choose, impact: Impact, models: Models, scoreboard: Scoreboard, trackA: TrackA, trackB: TrackB, verdict: Verdict }
 const THEME_KEY = 'fh-theme'
 const CHAT_KEY = 'fh-chat' // the conversation survives a reload of this tab (sessionStorage), not a new tab
 
@@ -58,7 +61,11 @@ export default function App() {
   const [theme, mode, setTheme] = useTheme()
   // Risk-aware model settings, shared by the Decision page (and the Track B chart).
   const [model, setModel] = useState(null)
-  // Phones and tablets (≤1080px): the assistant is a sheet opened from the floating button.
+  // Risk preference (λ) and regret preference picked on 07 Risk model, carried to 08 Risk result and back.
+  // Kept for this tab (sessionStorage) so moving between pages or reloading never silently resets it.
+  const [pref, setPrefState] = useState(null)
+  const setPref = (p) => setPrefState((cur) => { const next = typeof p === 'function' ? p(cur) : p; savePref(sessionStorage, next); return loadPref(sessionStorage) })
+  // ≤1599px (phones, tablets, projectors): the assistant is a sheet/drawer opened from the floating button.
   const [chatOpen, setChatOpen] = useState(false)
   useEffect(() => {
     document.documentElement.classList.toggle('chat-sheet-open', chatOpen)
@@ -70,7 +77,7 @@ export default function App() {
 
   useEffect(() => {
     loadPayload()
-      .then((p) => { setPayload(p); if (p.risk_model) setModel(defaultModel(p.risk_model)) }).catch(() => setError('Could not load results. Run the notebook (Run All) and open the link it prints.'))
+      .then((p) => { setPayload(p); if (p.risk_model) { setModel(defaultModel(p.risk_model)); setPrefState(loadPref(sessionStorage, notebookPref(p.risk_model))) } }).catch(() => setError('Could not load results. Run the notebook (Run All) and open the link it prints.'))
   }, [])
 
   // Follow the address bar too (back/forward, or a typed #section).
@@ -101,12 +108,12 @@ export default function App() {
           {error && <div className="loading">{error}</div>}
           {!error && !payload && <div className="loading">Loading the notebook's results…</div>}
           {payload && (
-            <GuideSlot.Provider value={guideSlot}><View data={payload} section={section} total={SECTIONS.length} setContext={setContext} model={model} setModel={setModel}
+            <GuideSlot.Provider value={guideSlot}><View data={payload} section={section} total={SECTIONS.length} setContext={setContext} model={model} setModel={setModel} pref={pref} setPref={setPref}
               strip={section.model && model ? <ModelStrip rm={payload.risk_model} model={model} setModel={setModel} /> : null}
               next={SECTIONS[active + 1]?.name} onNext={() => go(active + 1)} onRestart={() => go(0)} onGo={go} /></GuideSlot.Provider>
           )}
         </main>
-        <Assistant section={section} context={section.model && model ? { ...(context || {}), label: [context?.label, (() => { const g = marginAt(payload.risk_model, model); return `plan: 50% + ${signPct(g.margin)} margin = ${Math.round(g.total * 100)}% locked in` })()].filter(Boolean).join(' · ') } : context} history={history} setHistory={setHistory} data={payload} slotRef={setGuideSlot} open={chatOpen} onClose={() => setChatOpen(false)} />
+        <Assistant section={section} context={pref && (section.id === 'riskresult' || section.id === 'riskopt') ? { ...(context || {}), label: [context?.label, `selected plan: ${prefLabel(pref)} (${prefTech(pref)})`].filter(Boolean).join(' · ') } : section.model && model ? { ...(context || {}), label: [context?.label, (() => { const g = marginAt(payload.risk_model, model); return `plan: 50% + ${signPct(g.margin)} margin = ${Math.round(g.total * 100)}% locked in` })()].filter(Boolean).join(' · ') } : context} history={history} setHistory={setHistory} data={payload} slotRef={setGuideSlot} open={chatOpen} onClose={() => setChatOpen(false)} />
         <button className="chat-fab" onClick={() => setChatOpen(true)} aria-label="Open the hedging assistant"><span className="bullet yellow">AI</span>Ask</button>
       </div>
     </>

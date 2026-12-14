@@ -9,8 +9,8 @@ import { roadFacts } from '../road'
 // and the original datasets (click one for a spreadsheet view of its first rows).
 const SHORT = {
   overview: 'This page', explore: 'What MTA hedged and what diesel cost', optimization: 'The best possible, with hindsight',
-  result: 'MTA vs no hedge, 50% and perfect foresight', market: 'Holdings, hedge prices and 4 scenarios',
-  models: 'Can models predict the price?', riskopt: 'Deciding without a forecast', scoreboard: 'Every method vs MTA, in dollars',
+  result: 'MTA vs no hedge, 50% and perfect foresight', market: 'Holdings, hedge prices, exposure',
+  models: 'Can models predict the price?', risksetup: 'What could diesel cost? 2,000 futures', riskopt: 'How much fuel should MTA hedge?', riskresult: 'What the plan protects and costs', scoreboard: 'Every method vs MTA, in dollars',
   plan: 'One method vs MTA, month by month',
   impact: 'What it means for MTA’s budget',
 }
@@ -57,7 +57,7 @@ function Sheet({ ds, onClose }) {
 
 export default function Overview({ data, section, total, next, onNext, onGo }) {
   const rm = data.risk_model
-  const { bestB, ceilB, signM } = roadFacts(data)
+  const { bestB, fixedB, ceilB, forecastLine, signM } = roadFacts(data)
   const gallons = rm.months.reduce((a, m) => a + m.expected, 0)
   const [open, setOpen] = useState(null)
   const sets = data.datasets || []
@@ -70,7 +70,7 @@ export default function Overview({ data, section, total, next, onNext, onGo }) {
   return (
     <>
       <SectionHead section={section} total={total}
-        lede="MTA buys diesel for its buses every month. Should it lock in more of the price ahead of time, less, or keep doing what it does? Ten pages answer that, from MTA’s own hedge reports and market prices."
+        lede="MTA buys diesel for its buses every month. Should it lock in more of the price ahead of time, less, or keep doing what it does? Twelve pages answer that, from MTA’s own hedge reports and market prices."
         right={<span className="pill">NYIT BUSA 630 · Decision making &amp; prediction</span>} />
       <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.05fr) minmax(0,1.55fr) minmax(0,0.85fr)' }}>
         <Card title="What this dashboard is for" sub="Start here">
@@ -78,9 +78,9 @@ export default function Overview({ data, section, total, next, onNext, onGo }) {
             <section><h4>The question</h4>
               <p>MTA runs thousands of diesel buses. To keep its fuel budget steady it <b>hedges</b>: months ahead, it locks in the price of part of the fuel it will burn, about <b>half</b> of each month. If diesel then rises, the locked price saves money; if it falls, MTA pays more than it had to. Would a different rule have saved MTA money, and how much should it lock in next?</p></section>
             <section><h4>How the pages answer it</h4>
-              <p><b>Past:</b> what MTA did, and the best it could have done with hindsight. <b>Today:</b> what MTA already holds and what diesel could cost next year. <b>Prediction:</b> can models forecast the price, and can we decide without a forecast? <b>Decision making:</b> one method in depth, every method side by side, then what the pick means for MTA’s budget.</p></section>
+              <p><b>Past:</b> what MTA did, and the best it could have done with hindsight. <b>Today:</b> what MTA holds and what diesel could cost. <b>Risk-aware:</b> the hindsight model without knowing the future. <b>Prediction:</b> can models forecast the price? <b>Decision making:</b> one method in depth, every method side by side, then what the pick means for MTA’s budget.</p></section>
             <section><h4>How to read the numbers</h4>
-              <p>Every “saved” figure is what MTA actually paid minus what a method would have paid, on MTA’s 2021–2026 months, so MTA itself is <b>$0</b>. <b>Perfect foresight</b> knows the future and is shown only as the ceiling. Models learned from 2012–2020; methods were also compared on 2021–26, so treat the winners’ savings as optimistic.</p></section>
+              <p>Every “saved” figure is what MTA actually paid minus what a method would have paid, on MTA’s 2021–2026 months, so MTA itself is <b>$0</b>. <b>Perfect foresight</b> knows the future and is shown only as the ceiling. Models learned from 2012–2020. Methods and the margin are picked on 2021–24 (prices known before the first 2026 decision) and judged once on the 2026 test; every policy starts from what MTA held at its decision report.</p></section>
           </div>
         </Card>
         <div className="ov-mid">
@@ -102,12 +102,12 @@ export default function Overview({ data, section, total, next, onNext, onGo }) {
             <Kpi label="Diesel, next 12 months" value={`${mgal(gallons, 0)} gal`} foot="what MTA expects to burn" color={SERIES.spot} highlight />
             <Kpi label="MTA’s policy" value="≈ 50%" foot="of each month’s fuel locked in" />
             <Kpi label="Spot diesel today" value={`${usd(rm.settings.spot)}/gal`} foot="NY Harbor, the price MTA is exposed to" />
-            <Kpi label="Best real method vs MTA" value={signM(bestB['saved total'])} foot={`${bestB.method} · 50% floor · 2021–26`} color="#7c3aed" />
-            <Kpi label="Perfect foresight" value={signM(ceilB['saved total'])} foot="knows the future · can’t be reached" color="#059669" />
+            <Kpi label="Fixed rule vs MTA" value={`${signM(fixedB['saved 2021-24'])} → ${signM(fixedB['saved 2026'])}`} foot="50% + 20% · validation 2021–24 → test 2026" color="#64748b" />
+            <Kpi label="Best adaptive vs MTA" value={`${signM(bestB['saved 2021-24'])} → ${signM(bestB['saved 2026'])}`} foot={`${bestB.method} · validation → test`} color="#7c3aed" />
           </div>
         </Card>
         </div>
-        <Card title="The ten pages" sub="Table of contents · same numbers as the timeline · click to go">
+        <Card title="The twelve pages" sub="Table of contents · same numbers as the timeline · click to go">
           <div className="pages">
             {eras.map((g) => (
               <div key={g.era} className="pages-era">
@@ -124,7 +124,7 @@ export default function Overview({ data, section, total, next, onNext, onGo }) {
       </div>
       {open && <Sheet ds={open} onClose={() => setOpen(null)} />}
       <Takeaway next={next} onNext={onNext}>
-        <b>The short answer.</b> No model forecasts diesel better than the market’s own hedge price, so better guessing is not the way to save. Using the market’s prices to decide how much extra to lock in is: with MTA’s 50% kept as a floor, it beat MTA by {signM(bestB['saved total'])} on 2021–2026, out of a possible {signM(ceilB['saved total'])}.
+        <b>The short answer.</b> {forecastLine}, so better guessing is not a reliable way to save. Locking in more than MTA’s 50% did save: the fixed 50% + 20% rule beat MTA by {signM(fixedB['saved 2021-24'])} on 2021–24 and {signM(fixedB['saved 2026'])} on the 2026 test, out of a possible {signM(ceilB['saved 2021-24'])} and {signM(ceilB['saved 2026'])} with perfect foresight. Both periods were mostly rising-price years; all ten 2026 months favoured hedging more, so the test says little about a falling market.
       </Takeaway>
     </>
   )

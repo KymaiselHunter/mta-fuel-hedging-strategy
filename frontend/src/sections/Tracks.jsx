@@ -40,7 +40,7 @@ export const PLAIN = {
   ...MODEL_PLAIN,
   'Flat 50%': 'MTA’s stated policy: always hedge half',
   'Fixed +5% margin': 'always 5% more than MTA’s 50%, no forecast',
-  'Fixed +20% margin': 'always 20% more than MTA’s 50%, no forecast (the margin that did best on 2021–25)',
+  'Fixed +20% margin': 'always 20% more than MTA’s 50%, no forecast (the margin that did best on 2021–24)',
   'Optimization: cheapest on average': 'the risk-aware optimization on futures scenarios, tuned for the lowest average bill',
   'Optimization: balanced': 'the risk-aware optimization, halfway between cheapest and safest',
   'Optimization: safest': 'the risk-aware optimization, tuned to protect against a bad year',
@@ -143,7 +143,7 @@ function TrackPage({ track, data, section, total, next, onNext, model, setContex
             <thead>{tab === 'risk'
               ? <tr><th className="num">#</th><th>Method</th><th className="num">Worst month</th><th className="num">Worst year</th><th className="num">Behind</th><th>Verdict</th></tr>
               : tab === 'saved'
-              ? <tr><th className="num">#</th><th>Method</th><th className="num">2021–25</th><th className="num">2026</th><th className="num">Total</th><th className="num">Swing</th><th className="num">{info.cover}</th></tr>
+              ? <tr><th className="num">#</th><th>Method</th><th className="num">2021–24</th><th className="num">2026</th><th className="num">Total</th><th className="num">Swing</th><th className="num">{info.cover}</th></tr>
               : <tr><th className="num">#</th><th>Method</th><th className="num">Right dir.</th><th className="num">Fit</th><th className="num">Worst month</th><th className="num">Avg $/gal</th></tr>}</thead>
             <tbody>{sorted.map((r) => (
               <tr key={r.method} className={r.method === (fam === 'result' ? chosen : T.best[track]) ? 'hl' : ''} style={{ cursor: 'pointer', fontWeight: pick === r.method ? 700 : undefined }}
@@ -156,7 +156,7 @@ function TrackPage({ track, data, section, total, next, onNext, model, setContex
                   <td className="num">{k.lost} / {k.n}</td>
                   <td style={{ color: r.method === 'MTA as reported' ? INK.muted : VERDICT_COLOR(k.verdict), whiteSpace: 'nowrap' }}>{r.method === 'MTA as reported' ? 'baseline' : k.verdict}</td>
                 </>) : <><td className="num">–</td><td className="num" style={{ color: 'var(--bad, #dc2626)' }}>{signM(r['saved total'])}</td><td className="num">–</td><td style={{ color: 'var(--bad, #dc2626)' }}>Worse overall</td></> })() : tab === 'saved' ? (<>
-                  <td className="num">{signM(r['saved 2021-25'])}</td>
+                  <td className="num">{signM(r['saved 2021-24'])}</td>
                   <td className="num" style={{ color: r['saved 2026'] < 0 ? 'var(--bad, #dc2626)' : undefined }}>{signM(r['saved 2026'])}</td>
                   <td className="num" style={{ fontWeight: 700 }}>{signM(r['saved total'])}</td>
                   <td className="num">{usd(r['swing $/gal'], 3)}</td>

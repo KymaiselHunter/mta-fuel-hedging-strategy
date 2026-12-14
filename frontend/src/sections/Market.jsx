@@ -6,9 +6,8 @@ import { usd, pct, mgal, monthLabel, monthLong, toDate } from '../format'
 import { SCEN, SCEN_KEY, fmtM, totals } from '../riskModel'
 import { usePageViews } from '../components/Filters'
 
-// 04 · Market today. Facts only, no model, in three steps: what MTA already holds, what prices could do
-// (the four scenarios the model is tested on, and how they were made), and what the next 12 months would
-// cost if MTA locked in nothing more. All numbers are notebook output.
+// 05 · Market today. Facts only, no model: what MTA already holds, the price of existing vs new hedges, where prices
+// could go (how the scenarios are built is page 06), and the no-new-hedges baseline. All numbers are notebook output.
 const color = (n) => SCENARIO[SCEN_KEY[n]].color
 const nextMonth = (m) => { const [y, mo] = m.split('-').map(Number); return mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, '0')}` }
 
@@ -68,16 +67,10 @@ export default function Market({ data, section, total, next, onNext, setContext 
   const labelY = spread(ends, (yr[1] - yr[0]) * 0.075)
   const planEnd = toDate(rm.months.at(-1).month)
 
-  // 2b · How Bear and Bull were made: every past high-price month's later path, scaled to today's spot.
-  const past = sc.past
-  const steps = sc.months.map((_, i) => i + 1)
-  const pastX = [], pastY = []
-  if (past) past.ratios.forEach((r) => { pastX.push(0, ...steps, null); pastY.push(s.spot, ...r.map((v) => v * s.spot), null) })
-
   // 3 · The bill for the next 12 months with no new hedges, per scenario.
   const bills = SCEN.map((n) => none.by_scenario[n])
 
-  const views = usePageViews({ setContext, page: 'market', names: { held: 'What MTA already holds', futures: 'Four price scenarios', made: 'How the scenarios were made', bill: 'The bill if MTA adds nothing' } })
+  const views = usePageViews({ setContext, page: 'market', names: { held: 'What MTA already holds', futures: 'Where prices could go', prices: 'Existing vs new hedge prices', bill: 'Baseline: no new hedges' } })
   const focus = views.focus
   const stop = (el) => <span onClick={(e) => e.stopPropagation()}>{el}</span>
 
@@ -106,7 +99,7 @@ export default function Market({ data, section, total, next, onNext, setContext 
       </Card>
     ),
     bill: (
-      <Card key="bill" {...views.card('bill')} title={`If MTA adds no new hedges: next ${s.horizon_months} months’ fuel bill`}
+      <Card key="bill" {...views.card('bill')} title={`Baseline · no new hedges: next ${s.horizon_months} months’ fuel bill`}
         sub={`${pct(t.existing)} is already locked in; the other ${mgal(t.Q - t.H)} gal are bought at whatever spot turns out to be`}>
         <Legend items={[{ label: 'Average year', color: INK.faint, box: true }, { label: 'Bad year (worst 1 in 20)', color: INK.text, box: true }]} />
         <Chart fill min={130} data={[
@@ -118,7 +111,7 @@ export default function Market({ data, section, total, next, onNext, setContext 
       </Card>
     ),
     futures: (
-      <Card key="scenarios" {...views.card('futures')} title="Four price scenarios for the diesel price"
+      <Card key="scenarios" {...views.card('futures')} title="Where diesel prices could go (how these are built: page 06)"
         sub={`Two years of real NY Harbor prices, then each scenario from today’s ${usd(s.spot)}/gal · dots at 6 and 12 months · the plan covers the next ${s.horizon_months} months`}
         right={stop(<Chips value={bands ? 'on' : 'off'} onChange={(v) => setBands(v === 'on')} options={[{ value: 'off', label: 'Paths' }, { value: 'on', label: 'With ranges' }]} />)}>
         <Legend items={[{ label: 'Real spot price', color: SERIES.spot }, ...SCEN.map((n) => ({ label: n === 'Hedge price' ? 'Hedge price = price to lock in today' : n, color: color(n) })),
@@ -134,27 +127,24 @@ export default function Market({ data, section, total, next, onNext, setContext 
           ] }} />
       </Card>
     ),
-    made: (
-      <Card key="made" {...views.card('made')} title="How the scenarios were made"
-        sub={past ? `Gray: what diesel did after each of the ${past.ratios.length} past months it cost over ${usd(past.threshold)}/gal (${past.history_from.slice(0, 4)}–${past.history_to.slice(0, 4)}), scaled to start at today’s ${usd(s.spot)}` : 'Built from 2006–2026 FRED prices'}>
-        {past && <Chart fill min={110} data={[
-          { x: pastX, y: pastY, type: 'scatter', mode: 'lines', line: { color: rgba(INK.muted, 0.2), width: 1 }, hoverinfo: 'skip', name: 'Past outcomes' },
-          ...['Bear', 'Bull'].map((n) => ({ x: [0, ...steps], y: [s.spot, ...sc.centres[n]], type: 'scatter', mode: 'lines', line: { color: color(n), width: 3 }, name: n, hovertemplate: `${n} %{y:$.2f}<extra></extra>` })),
-        ]} layout={{ hovermode: 'closest', showlegend: false, margin: { r: 40, b: 40 }, xaxis: { title: { text: 'Months from today', font: { size: 10 }, standoff: 2 }, dtick: 6 },
-          yaxis: { tickprefix: '$', tickformat: '.0f', nticks: 3 },
-          annotations: ['Bear', 'Bull'].map((n) => ({ x: steps.at(-1), y: sc.centres[n].at(-1), text: `<b>${n}</b>`, showarrow: false, xanchor: 'left', xshift: 4, font: { size: 11, color: color(n) } })) }} />}
-        <ul className="made-steps">
-          <li><b>1.</b> Every past month diesel was this expensive: where it went next (gray), scaled to today.</li>
-          <li><b>2.</b> <b style={{ color: color('Bull') }}>Bull</b> = 90th percentile of those (1 in 10 rose more), <b style={{ color: color('Bear') }}>Bear</b> = 10th. <b>Flat</b> = today’s price. <b>Hedge price</b> = the market’s price for each month.</li>
-          <li><b>3.</b> 500 random paths around each line, with real monthly bounce: the worst 5% = the “bad year”.</li>
-        </ul>
+    prices: (
+      <Card key="prices" {...views.card('prices')} title="Prices: what MTA locked in before vs what a new hedge costs today"
+        sub="Per delivery month · existing hedge price K = MTA’s average on gallons already held · new hedge price F = estimated price to lock in more today">
+        <Legend items={[{ label: 'Existing hedge price (K)', color: POLICY.reported.color }, { label: 'New hedge price (F), estimated', color: INK.text }, { label: 'hollow: interpolated toward spot', color: INK.faint, box: true }]} />
+        <Chart fill min={110} data={[
+          { x: rm.months.map((m) => monthLabel(m.month)), y: rm.months.map((m) => m.existing_price), type: 'bar', marker: { color: rgba(POLICY.reported.color, 0.75) }, hovertemplate: 'existing hedges %{y:$.2f}/gal<extra></extra>' },
+          { x: rm.months.map((m) => monthLabel(m.month)), y: prices, type: 'scatter', mode: 'lines+markers', line: { color: INK.text, width: 2 },
+            marker: { size: 8, color: rm.months.map((m) => (m.price_source === 'interpolated' ? INK.card : INK.text)), line: { color: INK.text, width: 2 } },
+            customdata: rm.months.map((m) => m.price_source), hovertemplate: 'new hedge %{y:$.2f}/gal (%{customdata})<extra></extra>' },
+        ]} layout={{ hovermode: 'x unified', bargap: 0.35, xaxis: { type: 'category', tickvals: rm.months.filter((_, i) => i % 2 === 0).map((m) => monthLabel(m.month)) }, yaxis: { tickprefix: '$', tickformat: '.2f', rangemode: 'tozero' } }} />
+        <div className="note" style={{ marginTop: 4 }}>Existing hedges were bought at {usd(Math.min(...rm.months.map((m) => m.existing_price)))}–{usd(Math.max(...rm.months.map((m) => m.existing_price)))}; new ones would cost {usd(Math.min(...prices))}–{usd(Math.max(...prices))}. F comes from MTA’s own recent purchases (no live exchange prices).</div>
       </Card>
     ),
   }
 
   return (
     <>
-      <SectionHead section={section} total={total} lede="Where MTA stands today, what diesel prices could do, and what the next year costs if MTA does nothing more."
+      <SectionHead section={section} total={total} lede="Where MTA stands today: what it already holds, what it still has to buy, what new hedges cost, and what the next 12 months cost if it adds nothing."
         right={<span className="pill">Next {s.horizon_months} months · {monthLabel(rm.months[0].month)} – {monthLabel(rm.months.at(-1).month)}</span>} />
       <div className="kpis">
         <Kpi label="Spot diesel today" value={`${usd(s.spot)}/gal`} foot={`NY Harbor, ${monthLong(s.spot_month)}`} color={SERIES.spot} highlight />
@@ -166,11 +156,11 @@ export default function Market({ data, section, total, next, onNext, setContext 
 
       {focus ? <div className="grid fill">{cards[focus]}</div> : (<>
         <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.9fr) minmax(0,1fr)' }}>{cards.held}{cards.bill}</div>
-        <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.9fr) minmax(0,1fr)', flexGrow: 1.35 }}>{cards.futures}{cards.made}</div>
+        <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.9fr) minmax(0,1fr)', flexGrow: 1.35 }}>{cards.futures}{cards.prices}</div>
       </>)}
 
       <Takeaway next={next} onNext={onNext}>
-        <b>Takeaway.</b> MTA has locked in {pct(t.existing)} of the next {s.horizon_months} months, leaving {mgal(t.Q - t.H)} gallons open, and its hedges run out after {monthLabel(positions.at(-1).month)}. By {monthLabel(sc.months.at(-1))} the four scenarios range from {usd(Math.min(...ends))} to {usd(Math.max(...ends))}/gal. With no new hedges, a bad year costs {fmtM(Math.min(...bills.map((b) => b.cvar)), 0)} to {fmtM(Math.max(...bills.map((b) => b.cvar)), 0)} depending on the scenario.
+        <b>Takeaway.</b> MTA already has some protection: {pct(t.existing)} of the next {s.horizon_months} months is locked in, mostly at {usd(Math.min(...rm.months.map((m) => m.existing_price)))}–{usd(Math.max(...rm.months.map((m) => m.existing_price)))}/gal. But {mgal(t.Q - t.H)} gallons are still exposed: every $1/gal move in diesel changes the bill by {fmtM(t.Q - t.H)}, and new hedges now cost {usd(Math.min(...prices))}–{usd(Math.max(...prices))}. With no new hedges the next year averages {fmtM(none.expected)} and a bad year {fmtM(none.cvar)}. The business decision: how much additional fuel to lock in today.
       </Takeaway>
     </>
   )

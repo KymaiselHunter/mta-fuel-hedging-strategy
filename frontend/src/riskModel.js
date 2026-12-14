@@ -70,7 +70,7 @@ export const perfectInfo = (rm) => SCEN.reduce((s, n) => s + rm.settings.weights
 
 // ---- The model the dashboard uses: MTA's 50% base + an extra hedge margin (notebook Part 7) ----
 // rm.margin.grid holds every margin the slider can reach (-20% ... +20%), each with today's plan (coverage by
-// month, bills in each scenario) and its backtest (train 2021-25, validate 2026, 2009-26 at spot).
+// month, bills in each scenario) and its backtest (train 2021-24, validate 2026, 2009-26 at spot).
 export const marginGrid = (rm) => rm.margin.grid
 export const marginAt = (rm, m) => rm.margin.grid.reduce((b, g) => (Math.abs(g.margin - m.margin) < Math.abs(b.margin - m.margin) ? g : b))
 export const signPct = (v) => `${v > 0 ? '+' : v < 0 ? '−' : '±'}${Math.round(Math.abs(v) * 100)}%`
