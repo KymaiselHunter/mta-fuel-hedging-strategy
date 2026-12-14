@@ -15,7 +15,7 @@ const TIPS = {
   hedge: 'MTA’s average price across all hedges held for this month, a blend of about 12 monthly purchases, from the last report before the month. The model assumes extra gallons could be bought at this same price (a simplification).',
   coverage: 'Share of the month\'s gallons that are hedged. This is the cell Solver changes.',
   cost: 'Cost per gallon = (1 − coverage) × spot price + coverage × hedge price.',
-  actual: 'The coverage MTA actually reported, shown for comparison. Not part of the model.',
+  actual: 'The coverage MTA reportedly reported, shown for comparison. Not part of the model.',
   objective: 'Solver minimizes the average cost per gallon over all months.',
 }
 
@@ -73,7 +73,7 @@ export default function Optimization({ data, section, total, setContext, next, o
   const pad = Math.max(0.08, (yMax - yMin) * 0.2)
 
   const sheetCard = (
-        <Card key="sheet" {...views.card('sheet')} title={`Model sheet · all ${months.length} months`} sub="Solver changes the yellow cells to make the blue cell as small as possible, within the green rules. Click a row to select it."
+        <Card key="sheet" {...views.card('sheet')} title={`Model sheet · all ${months.length} months`} sub="Solver changes the yellow cells to make the blue cell as small as possible, within the green rules. Each month is solved on its own; a joint check over all months agrees because nothing links the months. Click a row to select it."
           right={<div className="minilegend"><span className="cellchip c-input">Input</span><span className="cellchip c-decision">Decision</span><span className="cellchip c-constraint">Constraint</span><span className="cellchip c-objective">Objective</span><span className="cellchip c-calc">Calculated</span></div>}>
           <div className="scroll sheet-scroll" ref={sheetRef}>
           <table className="sheet">
@@ -86,7 +86,7 @@ export default function Optimization({ data, section, total, setContext, next, o
                 <th>≥ {pct(lo)}</th>
                 <th>≤ {pct(hi)}</th>
                 <th>Cost / gal<Tip text={TIPS.cost} /></th>
-                <th>MTA actual<Tip text={TIPS.actual} /></th>
+                <th>MTA reported<Tip text={TIPS.actual} /></th>
               </tr>
               <tr className="role"><td>role</td><td className="c-input">input</td><td className="c-input">input</td><td className="c-decision">decision</td>
                 <td className="c-constraint ok">constraint</td><td className="c-constraint ok">constraint</td><td>calculated</td><td>reference</td></tr>
@@ -137,8 +137,8 @@ export default function Optimization({ data, section, total, setContext, next, o
 
           <Chart fill min={70} data={[
             { x: hs, y: hs.map(costAt), type: 'scatter', mode: 'lines', line: { color: SERIES.spot, width: 1.5 }, name: 'Cost', hoverinfo: 'skip' },
-            { x: [m.reported_coverage], y: [m.reported], type: 'scatter', mode: 'markers', name: 'MTA actual',
-              marker: { color: POLICY.reported.color, size: 8 }, hovertemplate: `MTA actual ${pct(m.reported_coverage)}: %{y:$.3f}<extra></extra>` },
+            { x: [m.reported_coverage], y: [m.reported], type: 'scatter', mode: 'markers', name: 'MTA reported',
+              marker: { color: POLICY.reported.color, size: 8 }, hovertemplate: `MTA reported ${pct(m.reported_coverage)}: %{y:$.3f}<extra></extra>` },
             { x: [m.optimum_coverage], y: [m.optimum], type: 'scatter', mode: 'markers', name: 'Solver',
               marker: { color: '#FCCC0A', size: 12, line: { color: INK.text, width: 1.5 } }, hovertemplate: `Solver ${pct(m.optimum_coverage)}: %{y:$.3f}<extra></extra>` },
           ]} layout={{ hovermode: 'closest', margin: { l: 44, r: 12, t: 10, b: 30 },
@@ -146,7 +146,7 @@ export default function Optimization({ data, section, total, setContext, next, o
             yaxis: { tickprefix: '$', tickformat: '.2f', range: [yMin - pad, yMax + pad], nticks: 4 } }} />
           <div className="vs" style={{ marginTop: 6 }}>
             <div>Solver ({pct(m.optimum_coverage)})<b>{usd(m.optimum, 3)}</b></div>
-            <div>MTA actual ({pct(m.reported_coverage)})<b>{usd(m.reported, 3)} <span style={{ fontSize: 12, color: INK.muted, fontWeight: 500 }}>+{usd(m.reported - m.optimum, 3)}</span></b></div>
+            <div>MTA reported ({pct(m.reported_coverage)})<b>{usd(m.reported, 3)} <span style={{ fontSize: 12, color: INK.muted, fontWeight: 500 }}>+{usd(m.reported - m.optimum, 3)}</span></b></div>
           </div>
           <p className="sub fine-print" style={{ marginTop: 6, marginBottom: 0 }}>{paid ? `Spot was above the hedge price, so every hedged gallon saved money.` : `Spot was below the hedge price, so every hedged gallon cost extra.`} Ask the assistant why the answer is always an end point.</p>
         </Card>

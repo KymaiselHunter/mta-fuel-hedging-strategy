@@ -146,7 +146,7 @@ export default function HeadToHead({ data, section, total, next, onNext, setCont
     diff: (
       <Card key="diff" {...views.card('diff')} title="Monthly savings difference"
         sub={`Advantage of A each month = cost of B − cost of A · above zero: ${short(a)} was cheaper · below zero: ${short(b)} was cheaper`}>
-        <Legend items={[{ label: `A cheaper (${winsA} months)`, color: COL_A, box: true }, { label: `B cheaper (${winsB} months)`, color: COL_B, box: true }, ...(ties ? [{ label: `${ties} within $5k (tie)`, color: INK.faint, box: true }] : [])]} />
+        <Legend items={[{ label: `A cheaper (${winsA} ${winsA === 1 ? 'month' : 'months'})`, color: COL_A, box: true }, { label: `B cheaper (${winsB} ${winsB === 1 ? 'month' : 'months'})`, color: COL_B, box: true }, ...(ties ? [{ label: `${ties} within $5k (${ties === 1 ? 'tie' : 'ties'})`, color: INK.faint, box: true }] : [])]} />
         <Chart fill min={100} onRange={time.onRelayout} data={[{
           x, y: adv, type: 'bar', marker: { color: adv.map((v) => (v > TIE ? COL_A : v < -TIE ? COL_B : INK.faint)) },
           customdata: adv.map((v) => (v > TIE ? `${short(a)} cheaper` : v < -TIE ? `${short(b)} cheaper` : 'tie')),
@@ -188,7 +188,7 @@ export default function HeadToHead({ data, section, total, next, onNext, setCont
 
   return (
     <>
-      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Part 8 · same months, fuel and rule</span>}
+      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Section 11 · same months, fuel and rule</span>}
         lede="Any two methods on the same months, the same fuel demand and the same hedge rule: where their hedging differed, and when that saved or cost money. MTA as reported is the default comparison."
         right={stop(<div className="h2h-pick">
           {pickSel(a, setA, b, 'A', COL_A)}
@@ -230,7 +230,7 @@ export default function HeadToHead({ data, section, total, next, onNext, setCont
       )}
       <Takeaway next={next} onNext={onNext}>
         <b>Takeaway.</b> {periodLabel}, {TRACK_NAME[track].toLowerCase()}: {better
-          ? <>{nameOf[better]} cost {fmtM(Math.abs(net))} less ({fmtM(better === 'A' ? totA : totB)} vs {fmtM(better === 'A' ? totB : totA)}) and was cheaper in {better === 'A' ? winsA : winsB} of {idx.length} months ({better === 'A' ? winsB : winsA} went the other way{ties ? `, ${ties} were within $5k` : ''}).</>
+          ? <>{nameOf[better]} cost {fmtM(Math.abs(net))} less ({fmtM(better === 'A' ? totA : totB)} vs {fmtM(better === 'A' ? totB : totA)}) and was cheaper in {better === 'A' ? winsA : winsB} of {idx.length} {idx.length === 1 ? 'month' : 'months'} ({better === 'A' ? winsB : winsA} went the other way{ties ? `, ${ties} ${ties === 1 ? 'was' : 'were'} within $5k` : ''}).</>
           : <>the two methods cost about the same ({fmtM(totA)} vs {fmtM(totB)}).</>}{' '}
         {short(a)} hedged {pct(covA)} of the fuel on average and {short(b)} {pct(covB)}.{' '}
         {better && top3.length ? <>The three best months for {nameOf[better]} ({top3.map(([, j]) => monthLabel(keys[idx[j]])).join(', ')}) account for {fmtM(top3Sum)}{Math.abs(net) > 0 ? `, ${Math.round((top3Sum / Math.abs(net)) * 100)}% of the net difference` : ''}{years.length > 1 ? `; by year the largest share came in ${topYear[0]} (${signM(topYear[1] * lead)})` : ''}, so {top3Sum / Math.abs(net) > 0.6 ? 'the advantage was concentrated in a few months.' : 'the advantage was spread across many months.'}</> : null}

@@ -13,7 +13,7 @@ import { VIEW } from '../questions'
 // Dashboard filters (see components/Filters): one month range for every view (drag across a monthly chart,
 // or the dropdowns), and a policy selection (chips, legend items or bars; several at once) that every view
 // follows. The filters only choose which months and policies are shown; no number is recomputed differently.
-const SHORT = { unhedged: 'Unhedged', reported: 'MTA actual', constant_50: 'Constant 50%', optimum: 'Perfect foresight' }
+const SHORT = { unhedged: 'Unhedged', reported: 'MTA reported', constant_50: 'Constant 50%', optimum: 'Perfect foresight' }
 const HEDGED = ['reported', 'constant_50', 'optimum']
 const BARX = { unhedged: 'Unhedged', reported: 'MTA<br>actual', constant_50: 'Constant<br>50%', optimum: 'Perfect<br>foresight' }
 // Share of each month's fuel each policy locks in: MTA's reported coverage, the optimum's 0%/100%, or the rule's fixed share.
@@ -109,7 +109,7 @@ export default function Result({ data, section, total, setContext, next, onNext 
       })()} />
     </Card>
   )
-  const covName = { unhedged: 'Unhedged (0%)', reported: 'MTA actual', constant_50: 'Constant 50%', optimum: 'Perfect foresight' }
+  const covName = { unhedged: 'Unhedged (0%)', reported: 'MTA reported', constant_50: 'Constant 50%', optimum: 'Perfect foresight' }
   const hedgedCard = (
     <Card key="hedged" title="How much was hedged each month"
       sub={covUnit === 'pct'

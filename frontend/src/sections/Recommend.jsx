@@ -90,9 +90,9 @@ export default function Recommend({ data, section, total, setContext, onRestart,
   // ---------- Top left: the strategy ----------
   const why = (
     <Card key="why" {...views.card('why')} className="rec-why" title="Recommended hedging strategy"
-      sub={`${track === 'B' ? 'Hedge rule: keep MTA’s 50% floor and add 0 to 20 points' : 'Hedge rule: free hedge, any coverage from 0% to 95%'} · ${m === valPick ? 'chosen on validation 2021–24 only (most saved against MTA under this rule)' : 'an alternative; the validation choice is marked ★ in the list'}`}>
+      sub={`${track === 'B' ? 'Hedge rule: keep MTA’s 50% floor and add 0 to 20 points' : 'Hedge rule: free hedge, any coverage from 0% to 95%'} · ${m === valPick ? 'chosen on validation 2021–24 only (most saved against modeled MTA coverage under this rule)' : 'exploring an alternative, not the recommendation; the validation pick is marked ★ in the list'}`}>
       <div className="rec-body">
-        <div className="rec-name"><span className="fdot" style={{ background: COL }} /><b>{name}</b>{m === valPick && <span className="rec-star">★ validation choice</span>}</div>
+        <div className="rec-name"><span className="fdot" style={{ background: COL }} /><b>{name}</b>{m === valPick && <span className="rec-star">★ validation pick</span>}</div>
         <div className="rec-stats">
           <div><span>Coverage, next 12 months</span><b>{pct(cov0)} → <em style={{ color: COL }}>{pct(cov1)}</em></b><i>already hedged → proposed</i></div>
           <div><span>Additional fuel to hedge now</span><b>{mgal(addNow)} gal</b><i>{horizon}</i></div>
@@ -102,7 +102,7 @@ export default function Recommend({ data, section, total, setContext, onRestart,
           <dt>How it decides</dt><dd>{HOW(m, fam)}</dd>
           <dt>Why management might choose it</dt>
           <dd>{m === MTA ? 'It changes nothing: no new process and no new exposure to falling prices, but no extra protection either.' : <>
-            On validation 2021–24 it ranked <b>#{valRank} of {contenders.length}</b>, {signM(r['saved 2021-24'])} against MTA; on the 2026 test, never used to choose, {signM(r['saved 2026'])}.
+            On validation 2021–24 it ranked <b>#{valRank} of {contenders.length}</b> eligible fixed and adaptive policies, {signM(r['saved 2021-24'])} against modeled MTA coverage; on the Jan–Oct 2026 test, never used to choose, {signM(r['saved 2026'])}{r['saved 2026'] < -5e4 ? <b style={{ color: BAD }}> (a test loss)</b> : null}.
             {k ? ` Worst calendar year against MTA: ${signM(k.worstYear)} (${k.worstYearLabel}).` : ''}
             {fam === 'reference' ? ' It is simple to explain, audit and follow.' : fam === 'optimization' ? ' It responds to the market but needs scenarios to be rebuilt each report.' : ' It responds to the market but depends on a model trained on 2012–2020.'}
           </>}</dd>
@@ -115,7 +115,7 @@ export default function Recommend({ data, section, total, setContext, onRestart,
   const metr = [
     { label: 'Expected 12-month fuel bill', a: M.expected, b: none.expected, money: true },
     { label: 'Worst-5% average (CVaR 95)', a: M.cvar, b: none.cvar, money: true },
-    { label: 'Worst-5% bill above the estimated budget', a: M.cvar - budget, b: none.cvar - budget, money: true },
+    { label: 'Worst-5% average above the budget proxy', a: M.cvar - budget, b: none.cvar - budget, money: true },
     { label: 'Fuel protected (coverage)', a: cov1, b: cov0, pctRow: true },
     { label: 'Gallons still at market prices', a: open1, b: open0, gal: true },
   ]
@@ -133,13 +133,13 @@ export default function Recommend({ data, section, total, setContext, onRestart,
           ))}</tbody>
         </table>
       </div>
-      <div className="note rec-note">Estimated budget = MTA’s budget price × expected gallons ({fmtM(budget)}). Worst-5% average = mean of the 100 most expensive of the 2,000 simulated years. Swap fees and collateral are not included. Pages 07–08’s joint 12-month optimization ({prefTech(prefIn || DEFAULT_PREF)}{lpCov != null ? `, ${pct(lpCov)} covered` : ''}) is a separate model; the methods here are month-by-month rules run forward from today.</div>
+      <div className="note rec-note">Budget proxy = MTA’s budget price × expected gallons ({fmtM(budget)}); check its scope before reading a shortfall into it. Worst-5% average = mean of the 100 most expensive of the 2,000 simulated years. Swap fees and collateral are not included. Pages 07–08’s joint 12-month optimization ({prefTech(prefIn || DEFAULT_PREF)}{lpCov != null ? `, ${pct(lpCov)} covered` : ''}) is a separate model. Here, rules set a target for each month; the optimization options solve the {N} upcoming months jointly and are clipped to the selected rule; only the first {n12} months enter this cost comparison.</div>
     </Card>
   )
 
   // ---------- Bottom left: what to lock in, now and later (unchanged from the former Impact page) ----------
   const plan = (
-    <Card key="plan" {...views.card('plan')} title={`What to lock in now, ${monthLabel(months[0].month)} – ${monthLabel(months.at(-1).month)}`}
+    <Card key="plan" {...views.card('plan')} title={`What to lock in: now for ${horizon}, later through ${monthLabel(months.at(-1).month)}`}
       sub="Every fuel month in MTA’s latest report · hover a month for the price of a new hedge today · the next 12 months are the decision now; later months are topped up report by report, as MTA does today">
       <Legend items={[{ label: 'Already hedged', color: SERIES.budget, box: true }, { label: 'Add now', color: COL, box: true }, { label: 'Buy in later reports', color: rgba(COL, 0.3), box: true }, { label: 'MTA’s usual buying', color: POLICY.constant_50.color }]} />
       <Chart fill min={130} data={[
@@ -173,7 +173,7 @@ export default function Recommend({ data, section, total, setContext, onRestart,
     <Card key="wrong" {...views.card('wrong')} title={<><span className="when fut">Simulated future</span>What happens if we’re wrong?</>}
       sub={`Next 12 months in each price scenario · ${scen === 'avg' ? 'scenario average: the mean of its 500 simulated years' : 'worst 5%: the mean of its 25 most expensive simulated years'} · label = selected strategy vs existing hedges only`}
       right={stop(<Chips value={scen} onChange={setScen} options={[{ value: 'avg', label: 'Scenario average' }, { value: 'cvar', label: 'Worst 5%' }]} />)}>
-      <Legend items={[...bars.map((q) => ({ label: q.name, color: q.color, box: true })), { label: `Estimated budget ${fmtM(budget)}`, color: INK.text, dash: true }]} />
+      <Legend items={[...bars.map((q) => ({ label: q.name, color: q.color, box: true })), { label: `Budget proxy ${fmtM(budget)}`, color: INK.text, dash: true }]} />
       <Chart fill locked min={120} data={bars.map((q) => ({ x: FUT.map((f) => f.label), y: FUT.map((f) => q.v(f.k) / 1e6), type: 'bar', name: q.name, marker: { color: q.color },
         ...(q.sel ? { text: FUT.map((f) => `<b>${signM(dS(f.k), 0)}</b>`), textposition: 'outside', cliponaxis: false, textfont: { size: 12, color: FUT.map((f) => (dS(f.k) <= 0 ? GOOD : BAD)) } } : {}),
         hovertemplate: `${q.name}: $%{y:,.0f}M<extra></extra>` }))}
@@ -186,10 +186,21 @@ export default function Recommend({ data, section, total, setContext, onRestart,
   const cards = { why, money, plan, wrong }
 
   const bull = M.by_scenario.Bull.expected - none.by_scenario.Bull.expected, bear = M.by_scenario.Bear.expected - none.by_scenario.Bear.expected
+  // 70% vs the page 07 joint plan at the default preferences (a different model that allows up to 95%).
+  const lp0 = planFor(rm, DEFAULT_PREF)
+  const lp0Cov = lp0 ? (months.slice(0, n12).reduce((a, v) => a + v.hedged, 0) + lp0.x.reduce((a, v) => a + v, 0)) / Q12 : null
+  const isFixed70 = m === 'Fixed +20% margin' && track === 'B'
+  const banner = isFixed70 && lp0 ? (
+    <div className="banner rec-banner">
+      <b>Decision.</b> Evaluate a 70% target within the 50%–70% policy range: the strongest validation choice and the highest coverage tested in that range. <b>Downside:</b> if diesel falls (Bear) it costs about {fmtM(bear)} more than keeping existing hedges; if it rises (Bull) it saves about {fmtM(-bull)}. <b>Why not {pct(lp0Cov)}?</b> The page 07 joint plan at default preferences allows up to 95%: it lowers the simulated mean by another {fmtM(M.expected - lp0.expected)} and the worst-5% average by {fmtM(M.cvar - lp0.cvar)}, but adds about {mgal(lp0.x.reduce((a, v) => a + v, 0) - addNow)} more gallons and costs {fmtM(lp0.by_scenario.Bear.expected - M.by_scenario.Bear.expected)} more on average if prices fall. That is a decision about the cap, which the historical test cannot settle. Before changing policy, confirm swap quotes, expected volumes and approved limits.
+    </div>
+  ) : m === valPick && r['saved 2026'] < -5e4 ? (
+    <div className="banner rec-banner"><b>Validation pick, not an endorsement.</b> {name} led this rule on 2021–24 but cost {fmtM(-r['saved 2026'])} more than modeled MTA coverage on the Jan–Oct 2026 test.</div>
+  ) : null
   const bullC = M.by_scenario.Bull.cvar - none.by_scenario.Bull.cvar
   return (
     <>
-      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Parts 3–8 · forward-looking</span>}
+      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Section 12 · forward-looking</span>}
         keepLede lede="Given everything the earlier pages showed, what could MTA do next, and what would it cost or protect? The default is chosen on validation 2021–24 only; pick any other method to see its consequences."
         right={stop(<span className="imp-pick">
           <Chips value={track} onChange={(v) => { setTrack(v); setPick(null) }} options={[{ value: 'A', label: 'Free hedge' }, { value: 'B', label: '50% floor + margin' }]} />
@@ -197,6 +208,7 @@ export default function Recommend({ data, section, total, setContext, onRestart,
             {[MTA, ...valOrder].map((q) => <option key={q} value={q}>{`${nm(q)}${q === valPick ? '  ★ validation choice' : ''}`}</option>)}
             <option disabled value="__pf">Perfect foresight: historical benchmark only</option>
           </select></span></span>)} />
+      {!focus && banner}
       {focus ? <div className="grid fill">{cards[focus]}</div> : (
         <>
           <div className="grid fill rec-top">{why}{money}</div>
@@ -208,7 +220,7 @@ export default function Recommend({ data, section, total, setContext, onRestart,
         Modeled over 2,000 simulated futures, the expected 12-month bill is {fmtM(M.expected)} ({signM(M.expected - none.expected)} vs existing hedges only) and the worst-5% average {fmtM(M.cvar)} ({signM(M.cvar - none.cvar)}).{' '}
         If diesel prices rise (Bull) it {bull <= 0 ? `saves about ${fmtM(-bull)}` : `costs about ${fmtM(bull)} more`} on average and {bullC <= 0 ? `cuts the worst 5% by ${fmtM(-bullC)}` : `raises the worst 5% by ${fmtM(bullC)}`}; if they fall (Bear) it {bear > 0 ? `costs about ${fmtM(bear)} more` : `saves about ${fmtM(-bear)}`}, the price of the protection.{' '}
         {alike.length ? <>{alike.length} other method{alike.length > 1 ? 's' : ''} ({alike.map(nm).join(', ')}) would hedge within 2 points of this today, so the choice is less about today’s coverage than how each reacts when prices change. </> : null}
-        The trade-off: a lower expected bill and protection against expensive years, in exchange for less flexibility if prices fall. Limits: 2021–26 had two price spikes that rewarded hedging more, the scenarios are equally weighted, and fees, collateral and volume changes are not modeled.
+        Limits: 2021–26 had two price spikes that rewarded hedging more, the scenarios are equally weighted assumptions, and fees, collateral and volume changes are not modeled.
       </Takeaway>
     </>
   )

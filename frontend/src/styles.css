@@ -1587,3 +1587,23 @@ table.rec-table th { white-space: nowrap; }
 .imp-pick select { width: 330px; max-width: none; }
 @media (max-width: 1360px) { .h2h-sel select { width: 205px; } .imp-pick select { width: 290px; } }
 @media (max-width: 1080px) { .h2h-sel select { width: 100%; } .imp-pick select { width: 100%; } }
+
+/* ---------- Submission polish: let short windows scroll before charts get too small ---------- */
+/* 10 Scoreboard: 16 method names need about 22px each; below that the page scrolls instead of squeezing the chart. */
+@media (min-width: 1081px) { .main > .grid.fill.sb-grid { min-height: 540px; } }
+/* 12 Recommendation: the decision, its downside and 70% vs the joint plan sit above the charts. */
+.rec-banner { line-height: 1.5; }
+@media (min-width: 1081px) { .main > .grid.fill.rec-top, .main > .grid.fill.rec-bottom { min-height: 250px; } }
+/* 10 Scoreboard on laptops: keep every financial column in view (the savings bars get narrower first). */
+@media (min-width: 1081px) and (max-width: 1500px) {
+  table.fin td.dcell { min-width: 104px; }
+  table.fin .dtrack { min-width: 36px; }
+  table.fin .dval { width: 58px; }
+  table.fin td .fam { margin-left: 4px; font-size: 9px; }
+}
+/* Phones and tablets: wide tables scroll sideways with the method name kept in view. */
+@media (max-width: 1080px) {
+  table.fin td:nth-child(2), table.fin th:nth-child(2) { position: sticky; left: 0; background: var(--card); z-index: 1; }
+}
+/* 06 Risk set-up: all four market conditions stay visible on laptops (the page scrolls instead). */
+@media (min-width: 1081px) { .main > .grid.fill.setup-top { min-height: 305px; } }

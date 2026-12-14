@@ -70,6 +70,7 @@ export default function Market({ data, section, total, next, onNext, setContext 
   // 3 · The bill for the next 12 months with no new hedges, per scenario.
   const bills = SCEN.map((n) => none.by_scenario[n])
 
+  const nInterp = rm.months.filter((m) => m.price_source === 'interpolated').length
   const views = usePageViews({ setContext, page: 'market', names: { held: 'What MTA already holds', futures: 'Where prices could go', prices: 'Existing vs new hedge prices', bill: 'Baseline: no new hedges' } })
   const focus = views.focus
   const stop = (el) => <span onClick={(e) => e.stopPropagation()}>{el}</span>
@@ -130,14 +131,14 @@ export default function Market({ data, section, total, next, onNext, setContext 
     prices: (
       <Card key="prices" {...views.card('prices')} title="Prices: what MTA locked in before vs what a new hedge costs today"
         sub="Per delivery month · existing hedge price K = MTA’s average on gallons already held · new hedge price F = estimated price to lock in more today">
-        <Legend items={[{ label: 'Existing hedge price (K)', color: POLICY.reported.color }, { label: 'New hedge price (F), estimated', color: INK.text }, { label: 'hollow: interpolated toward spot', color: INK.faint, box: true }]} />
+        <Legend items={[{ label: 'Existing hedge price (K)', color: POLICY.reported.color }, { label: 'New hedge price (F), estimated', color: INK.text }, { label: `hollow: interpolated toward spot (${nInterp} of ${prices.length})`, color: INK.faint, box: true }]} />
         <Chart fill min={110} data={[
           { x: rm.months.map((m) => monthLabel(m.month)), y: rm.months.map((m) => m.existing_price), type: 'bar', marker: { color: rgba(POLICY.reported.color, 0.75) }, hovertemplate: 'existing hedges %{y:$.2f}/gal<extra></extra>' },
           { x: rm.months.map((m) => monthLabel(m.month)), y: prices, type: 'scatter', mode: 'lines+markers', line: { color: INK.text, width: 2 },
             marker: { size: 8, color: rm.months.map((m) => (m.price_source === 'interpolated' ? INK.card : INK.text)), line: { color: INK.text, width: 2 } },
             customdata: rm.months.map((m) => m.price_source), hovertemplate: 'new hedge %{y:$.2f}/gal (%{customdata})<extra></extra>' },
         ]} layout={{ hovermode: 'x unified', bargap: 0.35, xaxis: { type: 'category', tickvals: rm.months.filter((_, i) => i % 2 === 0).map((m) => monthLabel(m.month)) }, yaxis: { tickprefix: '$', tickformat: '.2f', rangemode: 'tozero' } }} />
-        <div className="note" style={{ marginTop: 4 }}>Existing hedges were bought at {usd(Math.min(...rm.months.map((m) => m.existing_price)))}–{usd(Math.max(...rm.months.map((m) => m.existing_price)))}; new ones would cost {usd(Math.min(...prices))}–{usd(Math.max(...prices))}. F comes from MTA’s own recent purchases (no live exchange prices).</div>
+        <div className="note" style={{ marginTop: 4 }}>Existing hedges were bought at {usd(Math.min(...rm.months.map((m) => m.existing_price)))}–{usd(Math.max(...rm.months.map((m) => m.existing_price)))}; new ones would cost {usd(Math.min(...prices))}–{usd(Math.max(...prices))}. F is an estimate: {nInterp} months are interpolated toward spot and {prices.length - nInterp} are inferred from MTA’s own recent purchases (no live exchange prices).</div>
       </Card>
     ),
   }
@@ -147,9 +148,9 @@ export default function Market({ data, section, total, next, onNext, setContext 
       <SectionHead section={section} total={total} lede="Where MTA stands today: what it already holds, what it still has to buy, what new hedges cost, and what the next 12 months cost if it adds nothing."
         right={<span className="pill">Next {s.horizon_months} months · {monthLabel(rm.months[0].month)} – {monthLabel(rm.months.at(-1).month)}</span>} />
       <div className="kpis">
-        <Kpi label="Spot diesel today" value={`${usd(s.spot)}/gal`} foot={`NY Harbor, ${monthLong(s.spot_month)}`} color={SERIES.spot} highlight />
-        <Kpi label={`Already locked in, next ${s.horizon_months} months`} value={pct(t.existing)} foot={`${mgal(t.Q - t.H)} gal still open`} color={POLICY.reported.color} />
-        <Kpi label="Price to lock in a new hedge" value={`${usd(Math.min(...prices))}–${usd(Math.max(...prices))}`} foot="per gal, depends on the fuel month" />
+        <Kpi label={`Latest spot · ${monthLabel(s.spot_month)}`} value={`${usd(s.spot)}/gal`} foot="NY Harbor ULSD (FRED)" color={SERIES.spot} highlight />
+        <Kpi label={`Positions · ${monthLabel(data.meta.latest_report)}`} value={pct(t.existing)} foot={`locked in, next ${s.horizon_months} months · ${mgal(t.Q - t.H)} gal open`} color={POLICY.reported.color} />
+        <Kpi label="New hedge price (estimated)" value={`${usd(Math.min(...prices))}–${usd(Math.max(...prices))}`} foot={`per gal · ${nInterp} of ${prices.length} interpolated, ${prices.length - nInterp} from purchases`} />
         <Kpi label="If diesel moves $1.00/gal" value={`±${fmtM(t.Q - t.H)}`} foot={`on the open gallons, next ${s.horizon_months} months`} />
         <Kpi label="No new hedges · bad-year bill" value={fmtM(none.cvar)} foot="worst 1 in 20 years, all four scenarios" />
       </div>

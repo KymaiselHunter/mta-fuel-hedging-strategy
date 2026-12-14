@@ -125,7 +125,7 @@ export default function RiskResult({ data, section, total, next, onNext, setCont
   const covGap = months.map((mo) => [COVER.risk(mo), COVER.reported(mo)])
   const hedgedCard = (
     <Card key="beat" {...views.card('beat')} title={<>{when(false)} When did the risk-aware optimization beat MTA?</>}
-      sub={`Bar = what the risk-aware replay saved (green) or cost (red) against MTA’s actual hedging that month · ${range} · net ${vsMtaLabel()}`}>
+      sub={`Historical monthly replay · bar = what it saved (green) or cost (red) against modeled MTA coverage that month · ${nWin} cheaper, ${nLose} dearer, ${nTie} within $5,000 (tie) · ${range} · net ${vsMtaLabel()}`}>
       <Legend items={[{ label: `Risk-aware cheaper · ${nWin} months`, color: GOOD, box: true }, { label: `MTA cheaper · ${nLose} months`, color: BAD, box: true }, ...(nTie ? [{ label: `${nTie} within $5k`, color: INK.faint, box: true }] : [])]} />
       <Chart fill min={100} onRange={time.onRelayout} data={[{
         x, y: beat, type: 'bar', marker: { color: beat.map((v) => (v > BEAT_TIE ? GOOD : v < -BEAT_TIE ? BAD : INK.faint)) },
@@ -150,8 +150,8 @@ export default function RiskResult({ data, section, total, next, onNext, setCont
 
   return (
     <>
-      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Parts 5–6</span>}
-        lede="Page 04 with the risk-aware optimization added: how close a method that does not know the future gets to perfect foresight."
+      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Section 8</span>}
+        lede="Page 04 with the risk-aware optimization added. Left and bottom: a historical monthly replay on 2021–26. Top right: the joint 12-month forward plan on simulated futures, against keeping existing hedges only."
         right={<PrefStrip pref={pref} setPref={setPref} F0={rm.months[0].new_hedge_price} />} />
       <div className="res-bar">
         <div className="res-kpis">

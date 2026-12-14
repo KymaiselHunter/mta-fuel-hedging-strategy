@@ -91,7 +91,7 @@ export default function Toolkit({ data, section, total, next, onNext, setContext
 
   return (
     <>
-      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Part 9 · class toolkit</span>}
+      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Section 9 · class toolkit</span>}
         lede={`Each technique from class, tuned and inspected the way the course notebooks do it. Train = 2012–${C.train_end} (${C.train_n} months), validation = 2021–2024 (${C.val_n} months; 2026 is kept as the test year).`}
         right={<span className="pill">5 signals · target: diesel vs hedge price</span>} />
       <div className="kpis">

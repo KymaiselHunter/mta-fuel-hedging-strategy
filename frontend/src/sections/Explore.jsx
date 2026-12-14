@@ -163,6 +163,8 @@ export default function Explore({ data, section, total, setContext, next, onNext
           annotations: [{ x: toDate(keys[0]), yref: 'paper', y: 1, text: 'Hedge data', showarrow: false, xanchor: 'left', yanchor: 'top', xshift: 2, font: { size: 10, color: INK.muted } }] }} />
     </Card>
   )
+  // Delivery months whose immediately preceding monthly report is unavailable (an older position is used).
+  const gapN = months.filter((m) => (hind[m.month]?.gap_months || 0) > 0).length
   const cards = { price: priceCard, help: helpCard, cov: covCard, fred: fredCard }
 
   return (
@@ -175,7 +177,7 @@ export default function Explore({ data, section, total, setContext, next, onNext
           </FilterBar>
         } />
       <div className="kpis">
-        <Kpi label="Evaluated fuel months" value={months.length} foot={rangeText} />
+        <Kpi label="Evaluated fuel months" value={months.length} foot={`${rangeText}${gapN ? ` · ${gapN} use an older report` : ''}`} />
         <Kpi label="Avg NY Harbor spot" value={usd(kpis.avg_spot)} foot={time.isAll ? 'per gallon, equal-month' : `per gallon · ${time.label}`} color={SERIES.spot} />
         <Kpi label="Avg MTA hedge price" value={usd(kpis.avg_hedge)} color={SERIES.hedge}
           foot={!time.isAll ? `per gallon · ${time.label}` : `per gallon, equal-month${kpis.last_hedge != null ? ` · ${monthLabel(kpis.last_hedge_month)}: ${usd(kpis.last_hedge)}` : ''}`} />

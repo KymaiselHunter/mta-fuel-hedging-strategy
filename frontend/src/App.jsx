@@ -116,7 +116,7 @@ export default function App() {
           )}
         </main>
         <Assistant section={section} context={pref && (section.id === 'riskresult' || section.id === 'riskopt') ? { ...(context || {}), label: [context?.label, `selected plan: ${prefLabel(pref)} (${prefTech(pref)})`].filter(Boolean).join(' · ') } : section.model && model ? { ...(context || {}), label: [context?.label, (() => { const g = marginAt(payload.risk_model, model); return `plan: 50% + ${signPct(g.margin)} margin = ${Math.round(g.total * 100)}% locked in` })()].filter(Boolean).join(' · ') } : context} history={history} setHistory={setHistory} data={payload} slotRef={setGuideSlot} open={chatOpen} onClose={() => setChatOpen(false)} />
-        <button className="chat-fab" onClick={() => setChatOpen(true)} aria-label="Open the hedging assistant"><span className="bullet yellow">AI</span>Ask</button>
+        <button className="chat-fab" onClick={() => setChatOpen(true)} aria-label="Open the dashboard guide"><span className="bullet yellow">?</span>Guide</button>
       </div>
     </>
   )

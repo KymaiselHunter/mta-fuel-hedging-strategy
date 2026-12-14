@@ -47,7 +47,7 @@ export default function RiskSetup({ data, section, total, next, onNext, setConte
   ]
   const condCard = (
     <Card key="conds" {...views.card('conds')} title="Step 1 · Four possible market conditions"
-      sub={`Each condition is a line of monthly prices for the next ${s.horizon_months} months · all four get an equal 25% weight in the risk model (a modeling assumption)`}>
+      sub={`Four assumed conditions: rising prices (Bull), falling prices (Bear), flat prices and the hedge-price path · each a line of monthly prices for the next ${s.horizon_months} months · equal 25% weights (an assumption)`}>
       <div className="scroll">
         <table className="t conds">
           <thead><tr><th>Condition</th><th>In plain English</th><th>Based on</th><th>{monthLabel(rm.months.at(-1).month)} price</th><th>Weight</th></tr></thead>
@@ -168,7 +168,7 @@ export default function RiskSetup({ data, section, total, next, onNext, setConte
   const aboveAll = colAll.filter((v) => v > F).length / colAll.length
   const sampleCard = (
     <Card key="sample" {...views.card('sample')} title="Step 3 · What enters the optimization: the S matrix (an example)"
-      sub={`One simulated future from each scenario, out of ${N}. Click a month to compare F with all ${N} values of S for it.`}>
+      sub={`Each row is one possible year; each column is one delivery month. One row from each scenario is shown, out of ${N} (${per} per scenario). Click a month to compare F with all ${N} values of S for it.`}>
       <div className="fs-def">
         <div><span className="cellchip c-input">F</span> <b>Price we can lock in today</b> for that delivery month (one number)</div>
         <div><span className="cellchip c-input">S</span> <b>Possible market price we would pay later</b> if we wait ({N} numbers per month)</div>
@@ -209,7 +209,7 @@ export default function RiskSetup({ data, section, total, next, onNext, setConte
   const bull12 = end('Bull'), bear12 = end('Bear')
   return (
     <>
-      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Part 4</span>}
+      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Section 6</span>}
         lede="We do not know what diesel will cost. So one hedging decision is tested against 2,000 possible futures, built in three steps."
         right={<span className="pill">Next 12 months · {monthLabel(rm.months[0].month)} – {monthLabel(rm.months.at(-1).month)}</span>} />
       {focus ? <div className="grid fill">{cards[focus]}</div> : (<>

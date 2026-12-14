@@ -9,7 +9,7 @@ import { roadFacts } from '../road'
 // and the original datasets (click one for a spreadsheet view of its first rows).
 const SHORT = {
   overview: 'This page', explore: 'What MTA hedged and what diesel cost', optimization: 'The best possible, with hindsight',
-  result: 'MTA vs no hedge, 50% and perfect foresight', market: 'Holdings, hedge prices, exposure',
+  result: 'MTA’s coverage vs no hedge, 50% and hindsight', market: 'Holdings, hedge prices, exposure',
   models: 'Can models predict the price?', risksetup: 'What could diesel cost? 2,000 futures', riskopt: 'How much fuel should MTA hedge?', riskresult: 'What the plan protects and costs', scoreboard: 'Which methods performed best?',
   compare: 'How and why two methods differ',
   recommend: 'What should MTA do next?',
@@ -70,17 +70,17 @@ export default function Overview({ data, section, total, next, onNext, onGo }) {
   return (
     <>
       <SectionHead section={section} total={total}
-        lede="MTA buys diesel for its buses every month. Should it lock in more of the price ahead of time, less, or keep doing what it does? Twelve pages answer that, from MTA’s own hedge reports and market prices."
+        lede="How much diesel should MTA protect against a price spike, and how much flexibility should it keep if prices fall? Short answer: higher coverage helped most in spikes, and we found little evidence of reliable market timing."
         right={<span className="pill">NYIT BUSA 630 · Decision making &amp; prediction</span>} />
       <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.05fr) minmax(0,1.55fr) minmax(0,0.85fr)' }}>
         <Card title="What this dashboard is for" sub="Start here">
           <div className="intro">
             <section><h4>The question</h4>
               <p>MTA runs thousands of diesel buses. To keep its fuel budget steady it <b>hedges</b>: months ahead, it locks in the price of part of the fuel it will burn, about <b>half</b> of each month. If diesel then rises, the locked price saves money; if it falls, MTA pays more than it had to. Would a different rule have saved MTA money, and how much should it lock in next?</p></section>
-            <section><h4>How the pages answer it</h4>
-              <p><b>Past:</b> what MTA did, and the best it could have done with hindsight. <b>Today:</b> what MTA holds and what diesel could cost. <b>Risk-aware:</b> the hindsight model without knowing the future. <b>Prediction:</b> can models forecast the price? <b>Decision making:</b> one method in depth, every method side by side, then what the pick means for MTA’s budget.</p></section>
+            <section><h4>The short answer</h4>
+              <p>Within our assumed 50%–70% coverage band, a <b>fixed 70% target</b> was the strongest choice on 2021–24 validation and cost {signM(fixedB['saved 2026']).replace('+', '')} less than modeled MTA coverage on the Jan–Oct 2026 test. All ten test months rewarded more hedging, so the test says little about a falling market, where 70% would cost more.</p></section>
             <section><h4>How to read the numbers</h4>
-              <p>Every “saved” figure is what MTA actually paid minus what a method would have paid, on MTA’s 2021–2026 months, so MTA itself is <b>$0</b>. <b>Perfect foresight</b> knows the future and is shown only as the ceiling. Models learned from 2012–2020. Methods and the margin are picked on 2021–24 (prices known before the first 2026 decision) and judged once on the 2026 test; every policy starts from what MTA held at its decision report.</p></section>
+              <p>Historical costs are <b>modeled</b> from MTA’s reported positions and NY Harbor prices, not invoices. Every savings figure names its baseline: <b>not hedging</b> (pages 04 and 08), <b>modeled MTA coverage</b> (MTA = $0) or not hedging (10 and 11), or <b>keeping existing hedges only</b> (12). <b>Perfect foresight</b> is a benchmark, not a strategy. Methods are picked on 2021–24 and judged once on Jan–Oct 2026.</p></section>
           </div>
         </Card>
         <div className="ov-mid">
@@ -102,8 +102,8 @@ export default function Overview({ data, section, total, next, onNext, onGo }) {
             <Kpi label="Diesel, next 12 months" value={`${mgal(gallons, 0)} gal`} foot="what MTA expects to burn" color={SERIES.spot} highlight />
             <Kpi label="MTA’s policy" value="≈ 50%" foot="of each month’s fuel locked in" />
             <Kpi label="Spot diesel today" value={`${usd(rm.settings.spot)}/gal`} foot="NY Harbor, the price MTA is exposed to" />
-            <Kpi label="Fixed rule vs MTA" value={`${signM(fixedB['saved 2021-24'])} → ${signM(fixedB['saved 2026'])}`} foot="50% + 20% · validation 2021–24 → test 2026" color="#64748b" />
-            <Kpi label="Best adaptive vs MTA" value={`${signM(bestB['saved 2021-24'])} → ${signM(bestB['saved 2026'])}`} foot={`${bestB.method} · validation → test`} color="#7c3aed" />
+            <Kpi label="Fixed 70% target vs MTA" value={signM(fixedB['saved 2021-24'])} foot={`validation 2021–24 (4 years) · test Jan–Oct 2026: ${signM(fixedB['saved 2026'])}`} color="#64748b" />
+            <Kpi label="Best adaptive vs MTA" value={signM(bestB['saved 2021-24'])} foot={`${bestB.method} · validation 2021–24 · test: ${signM(bestB['saved 2026'])}`} color="#7c3aed" />
           </div>
         </Card>
         </div>
@@ -124,7 +124,7 @@ export default function Overview({ data, section, total, next, onNext, onGo }) {
       </div>
       {open && <Sheet ds={open} onClose={() => setOpen(null)} />}
       <Takeaway next={next} onNext={onNext}>
-        <b>The short answer.</b> {forecastLine}, so better guessing is not a reliable way to save. Locking in more than MTA’s 50% did save: the fixed 50% + 20% rule beat MTA by {signM(fixedB['saved 2021-24'])} on 2021–24 and {signM(fixedB['saved 2026'])} on the 2026 test, out of a possible {signM(ceilB['saved 2021-24'])} and {signM(ceilB['saved 2026'])} with perfect foresight. Both periods were mostly rising-price years; all ten 2026 months favoured hedging more, so the test says little about a falling market.
+        <b>Takeaway.</b> Forecasts did not reliably time the market. Holding more coverage did pay in these mostly rising-price years: the fixed 70% target saved {signM(fixedB['saved 2021-24'])} on 2021–24 and {signM(fixedB['saved 2026'])} on the Jan–Oct 2026 test against modeled MTA coverage (perfect foresight within the same band: {signM(ceilB['saved 2021-24'])} and {signM(ceilB['saved 2026'])}).
       </Takeaway>
     </>
   )

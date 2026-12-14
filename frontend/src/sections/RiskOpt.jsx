@@ -227,21 +227,21 @@ export default function RiskOpt({ data, section, total, next, onNext, setContext
   const cards = { sheet: sheetCard, selected: selCard, cvar: cvarCard }
   return (
     <>
-      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Part 5</span>}
-        lede="The page 03 Solver model with the future price unknown: the same inputs, decision, constraints and objective, plus two risk preferences (purple) management chooses."
+      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Section 7</span>}
+        lede="Choose new gallons now to balance the average bill, expensive years and overpaying if prices fall. Same Solver layout as page 03, plus two preferences (purple): λ, the weight on the worst-5% average, and regret, a penalty for locking in too much."
         right={<PrefStrip pref={pref} setPref={setPref} F0={rows[0].F} />} />
       <div className="kpis risk-kpis">
         <Kpi label="Hedged, next 12 months" value={`${pct(Hs / Qs)} → ${pct((Hs + Xs) / Qs)}`} foot={`+${mgal(Xs)} gal locked in today`} />
         <Kpi label="Expected annual bill" value={fmtM(avg)} foot={`average of ${N} futures · was ${fmtM(rm.today.benchmarks['No new hedges'].expected)}`} highlight />
         <Kpi label="Worst-5% average" value={fmtM(bad)} foot={`most expensive ${nTail} futures · was ${fmtM(rm.today.benchmarks['No new hedges'].cvar)}`} color={BAD} />
         <div className="kpi score"><div className="k-label">Regret penalty</div><div className="k-value">{fmtM(pen)}</div><div className="k-foot">steers the solver · not spending</div></div>
-        <div className="kpi score"><div className="k-label">Objective score</div><div className="k-value">{fmtM(score)}</div><div className="k-foot">ranks plans · not spending</div></div>
+        <div className="kpi score"><div className="k-label">Objective score</div><div className="k-value">{fmtM(score)}</div><div className="k-foot">includes the regret penalty · not a bill</div></div>
       </div>
       {focus ? <div className="grid fill">{cards[focus]}</div>
         : <div className="grid fill risk-main">{sheetCard}<div className="col">{selCard}{cvarCard}</div></div>}
       {math && <MathPanel rm={rm} pref={pref} plan={plan} N={N} nTail={nTail} onClose={() => setMath(false)} />}
       <Takeaway next={next} onNext={onNext}>
-        <b>Takeaway.</b> With a {prefLabel(pref).toLowerCase()} ({prefTech(pref)}), the solver adds {mgal(Xs)} gallons across the 12 months, taking coverage from {pct(Hs / Qs)} to {pct((Hs + Xs) / Qs)}. Expected bill {fmtM(avg)}, bad-year bill {fmtM(bad)} (existing hedges only: {fmtM(rm.today.benchmarks['No new hedges'].expected)} and {fmtM(rm.today.benchmarks['No new hedges'].cvar)}). Next: what this plan protects against and what it gives up.
+        <b>Takeaway.</b> With a {prefLabel(pref).toLowerCase()} ({prefTech(pref)}), the solver adds {mgal(Xs)} gallons across the 12 months, taking coverage from {pct(Hs / Qs)} to {pct((Hs + Xs) / Qs)}. Mean fuel bill {fmtM(avg)}, worst-5% average {fmtM(bad)}; the objective score {fmtM(score)} adds the {fmtM(pen)} regret penalty and is not a bill (existing hedges only: {fmtM(rm.today.benchmarks['No new hedges'].expected)} and {fmtM(rm.today.benchmarks['No new hedges'].cvar)}). Next: what this plan protects against and what it gives up.
       </Takeaway>
     </>
   )

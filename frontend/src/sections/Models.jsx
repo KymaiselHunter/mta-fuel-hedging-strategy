@@ -34,6 +34,8 @@ export default function Models({ data, section, total, next, onNext, setContext 
   const bestHit = rows.filter((r) => r.family !== 'baseline').reduce((a, r) => (r['val hit'] > a['val hit'] ? r : a))
   const nn = rows.find((r) => r.model === 'Neural network')
   const beatBase = mlReg.filter((r) => r['val rmse'] < base['val rmse']).length
+  const beatTest = mlReg.filter((r) => r['test rmse'] < base['test rmse']).map((r) => r.model)
+  const nVal = (T.select || []).filter(Boolean).length, nTest = T.months.filter((m) => m >= T.test_from).length
   const [pick, setPick] = useState(bestVal.model)
   const [view, setView] = useState('line')
   const sel = P.pred[pick] ? pick : bestVal.model
@@ -146,15 +148,15 @@ export default function Models({ data, section, total, next, onNext, setContext 
 
   return (
     <>
-      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Part 8 · train / validation / test</span>}
-        lede={`How good is each price forecast? Every model learns from 2012–${P.train_end} (train) and is judged on MTA’s 2021–2024 months (validation) and once on 2026 (test), in $/gal.`}
+      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Section 9 · train / validation / test</span>}
+        lede={`How good is each price forecast? Every model learns from 2012–${P.train_end} (train) and is judged on MTA’s 2021–2024 months (validation) and once on Jan–Oct 2026 (test), in $/gal.`}
         right={<span className="pill">train {P.train_months.length} · validation {(T.select || []).filter(Boolean).length} · test {T.months.filter((m) => m >= T.test_from).length} months</span>} />
       <div className="kpis">
         <Kpi label="Baseline: market’s hedge price" value={`${usd(base['val rmse'], 2)}/gal`} foot="average miss on validation" color={INK.muted} highlight />
         <Kpi label="Best model, validation" value={`${usd(bestVal['val rmse'], 2)}/gal`} foot={`${short(bestVal.model)} · test 2026 ${usd(bestVal['test rmse'], 2)} · baseline ${usd(base['test rmse'], 2)}`} color={col(bestVal)} />
         <Kpi label="Models that beat the baseline" value={`${beatBase} of ${mlReg.length}`} foot="on validation error" />
         <Kpi label="Neural network overfits" value={`R² ${r2(nn['train r2'])} → ${r2(nn['val r2'])}`} foot="train → validation" color={FAM_COLOR['machine learning']} />
-        <Kpi label="Best at direction" value={pc(bestHit['val hit'])} foot={`${short(bestHit.model)} · up or down, validation`} color={col(bestHit)} />
+        <Kpi label="Best at direction, validation → test" value={`${pc(bestHit['val hit'])} → ${pc(bestHit['test hit'])}`} foot={`${short(bestHit.model)} · ${Math.round(bestHit['val hit'] * nVal)}/${nVal} → ${Math.round(bestHit['test hit'] * nTest)}/${nTest} months`} color={col(bestHit)} />
       </div>
 
       {focus ? <div className="grid fill">{cards[focus]}</div> : (
@@ -162,7 +164,7 @@ export default function Models({ data, section, total, next, onNext, setContext 
       )}
 
       <Takeaway next={next} onNext={onNext}>
-        <b>Takeaway.</b> {beatBase === 0 ? 'No model forecast the price better than simply trusting the market’s hedge price' : `${beatBase} of ${mlReg.length} models forecast the price better than trusting the hedge price`} ({usd(base['val rmse'], 2)}/gal miss on validation). The models fit their training months well and then miss on new ones: the neural network goes from R² {r2(nn['train r2'])} to {r2(nn['val r2'])}. Calling the direction is easier: {short(bestHit.model)} got {pc(bestHit['val hit'])} right.
+        <b>Takeaway.</b> Forecast performance changed across periods. {short(bestVal.model)} beat the hedge-price baseline on validation ({usd(bestVal['val rmse'], 2)} vs {usd(base['val rmse'], 2)}/gal) but trailed it on the test ({usd(bestVal['test rmse'], 2)} vs {usd(base['test rmse'], 2)}){beatTest.length ? <>; {beatTest.map(short).join(' and ')} beat it on the test</> : null}. {short(bestHit.model)} called the direction right in {Math.round(bestHit['val hit'] * nVal)} of {nVal} validation months but {Math.round(bestHit['test hit'] * nTest)} of {nTest} test months: all {nTest} test prices ended above the estimated new-hedge price.
       </Takeaway>
     </>
   )

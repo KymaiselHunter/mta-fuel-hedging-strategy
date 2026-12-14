@@ -104,7 +104,7 @@ export default function Classify({ data, section, total, next, onNext, setContex
 
   return (
     <>
-      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Part 9 · classification</span>}
+      <SectionHead section={section} total={total} tag={<span className="tag illus">Notebook Section 9 · classification</span>}
         lede="A hedge only needs the direction: lock in if diesel will end above the hedge price. Here every forecast becomes an up/down call and is scored the classification way."
         right={<span className="pill">validation: {pct(C.val_up)} of months were “up”</span>} />
       <div className="kpis">

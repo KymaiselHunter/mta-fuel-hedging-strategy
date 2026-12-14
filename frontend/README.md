@@ -1,20 +1,34 @@
 # React dashboard
 
-The notebook serves this page. You do not need Node.js to use it:
+The published dashboard uses React and Plotly. Its 12 pages follow Sections 1–12 of the notebook
+(`MTA_Fuel_Data_Prep_and_EDA.ipynb`). The notebook builds the dashboard data and solves the supported risk settings
+in advance. The public site loads these results, compares policies and displays prepared answers. The optional local
+server and Gradio interface are separate from the public deployment.
 
-1. Open `MTA_Fuel_Data_Prep_and_EDA.ipynb` and Run All.
+## Public copy (GitHub Pages)
+
+The website at https://kymaiselhunter.github.io/mta-fuel-hedging-strategy/ is rebuilt by
+`.github/workflows/pages.yml` on every push to `main` that changes `frontend/`. Its numbers come from
+`frontend/public/payload.json`, which the notebook's last cell writes on every run. To update the site: run the
+notebook, commit `frontend/public/payload.json` (and any app changes), and push to `main`. Never edit the JSON by
+hand.
+
+`VITE_STATIC=1 npx vite build` makes that copy locally: relative paths, the bundled `payload.json`, and no notebook
+server. The side panel ("Dashboard guide") shows page explanations and prepared answers to suggested questions; the
+public site has no free-form chat.
+
+## Local copy from the notebook
+
+1. Open the notebook and Run All.
 2. Open the link printed by the last cell (<http://127.0.0.1:8765>).
 
-`dist/` is the prebuilt page and is committed on purpose. The server reads one JSON payload built
-from the notebook's in-memory results (`/api/payload`); no CSV or PNG is read.
+`dist/` is the prebuilt page and is committed on purpose. The local server reads one JSON payload built from the
+notebook's in-memory results (`/api/payload`).
 
-## Assistant
-
-The assistant panel calls Claude (Anthropic, default) or GPT (OpenAI) through the notebook's server.
-Models are set in `ASSISTANT_MODELS` in the dashboard cell. Either set up this computer (`ant auth login`
-or `ANTHROPIC_API_KEY`; `OPENAI_API_KEY` plus `pip install openai` for GPT) and rerun the dashboard cell,
-or paste a key into the panel: it is held only in the kernel's memory. Without a key, the suggested
-questions get prepared answers and everything else still works.
+Optional: with the notebook running locally, the side panel can also answer typed questions with Claude
+(Anthropic) or GPT (OpenAI) if this computer is set up (`ANTHROPIC_API_KEY`, or `OPENAI_API_KEY` plus
+`pip install openai`). Models are set in `ASSISTANT_MODELS` in the dashboard cell. Without a key, the suggested
+questions get prepared answers and everything else works the same.
 
 ## Editing the page
 
@@ -29,28 +43,12 @@ npm run build    # refresh dist/ before committing
 
 | File | What it holds |
 | --- | --- |
-| `src/sections.js` | The seven stations on the timeline (Data, Past, Present, Future, Verdict) |
-| `src/theme.js` | The one palette (policies, series, scenarios), light and dark |
-| `src/sections/Optimization.jsx` | 02, the hindsight model in the class Excel colors with a month picker |
-| `src/sections/Result.jsx` | 03, the policy comparison (unhedged, constant 50%, MTA actual, perfect foresight) |
-| `src/sections/Backtest.jsx` | 07, the closing verdict |
-| `src/sections/*.jsx` | One file per page |
-| `src/components/Assistant.jsx` | Page-aware chat; one conversation for the whole visit |
-| `src/placeholders.js` | **Illustrative** futures curve, scenarios and the toy model for pages 05–06, and the stand-in risk-aware rule on 07 |
-
-Pages 05 and 06 (and the purple line on 07) use placeholders until the scenario model and the walk-forward
-backtest are built in the notebook; then the notebook adds those results to the payload and `placeholders.js` goes away.
+| `src/sections.js` | The 12 pages, in order, and their timeline groups |
+| `src/sections/*.jsx` | One file per page (for example `Optimization.jsx` is 03, `RiskOpt.jsx` is 07, `Scoreboard.jsx` is 10, `Recommend.jsx` is 12) |
+| `src/guide.jsx` | "About this dashboard": what each page shows, its data and its limits |
+| `src/questions.js` | Suggested questions and their prepared answers, computed from the payload |
+| `src/theme.js` | The palette (policies, series, scenarios), light and dark |
+| `src/components/Assistant.jsx` | The side panel (dashboard guide and prepared answers) |
+| `src/api.js` | Loads the payload (bundled on the public site, from the notebook server locally) |
 
 The navbar switch picks Auto (follows the system setting), Light or Dark; the choice is remembered in the browser.
-
-## Public copy (GitHub Pages)
-
-The website at https://kymaiselhunter.github.io/mta-fuel-hedging-strategy/ is rebuilt by
-`.github/workflows/pages.yml` on every push to `main` that changes `frontend/`. Its numbers come from
-`frontend/public/payload.json`, which the notebook's last cell writes on every run. To update the site:
-run the notebook, commit `frontend/public/payload.json` (and any app changes), and push to `main`.
-
-`VITE_STATIC=1 npx vite build` makes that copy locally: relative paths, the bundled `payload.json`, and no
-notebook server. Its assistant gives the prepared answers; if the key box is turned on, visitors who paste their
-own Anthropic or OpenAI key get live answers sent straight from their browser to that company (`src/api.js`).
-No key ships with the site.

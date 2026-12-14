@@ -170,8 +170,8 @@ export default function Assistant({ section, data, context, history, setHistory,
     <aside className={`chat${open ? ' open' : ''}`} aria-label="Hedging assistant">
       <div className="chat-head">
         <div className="chat-title">
-          <span className="bullet yellow">AI</span>
-          <div><b>Hedging assistant</b><span>Explains each dashboard and answers questions</span></div>
+          <span className="bullet yellow">{ai ? 'AI' : '?'}</span>
+          <div><b>{ai ? 'Hedging assistant' : 'Dashboard guide'}</b><span>{ai ? 'Explains each page and answers questions' : 'Explains each page · suggested questions with prepared answers'}</span></div>
           {/* Phones and tablets: the assistant is a full-screen sheet; this closes it. */}
           <button className="chat-close" onClick={onClose} aria-label="Close the assistant">✕</button>
         </div>
@@ -192,14 +192,14 @@ export default function Assistant({ section, data, context, history, setHistory,
         </div>
       </div>
       <div className={`chat-foot${ai === false ? ' no-ai' : ''}`}>
-        <form className="input" onSubmit={(e) => { e.preventDefault(); ask(text) }}>
+        {ai !== false && <form className="input" onSubmit={(e) => { e.preventDefault(); ask(text) }}>
           {/* Grows with the question (up to ~5 lines, then scrolls). Enter sends, Shift+Enter starts a new line. */}
           <textarea rows={1} value={text} disabled={ai === false} aria-label="Ask the assistant"
-            placeholder={ai === false ? 'Not yet supported' : PLACEHOLDER[section.id]}
+            placeholder={PLACEHOLDER[section.id]}
             onChange={(e) => { setText(e.target.value); e.target.style.height = 'auto'; e.target.style.height = `${e.target.scrollHeight}px` }}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!pending) { ask(text); e.target.style.height = 'auto' } } }} />
           <button className="send" disabled={pending || !ai || !text.trim()} aria-label="Send">↑</button>
-        </form>
+        </form>}
         {keyOpen ? (
           <form className="key-form" onSubmit={sendKey}>
             <input ref={keyRef} type="password" autoComplete="off" spellCheck={false} aria-label="API key" placeholder="Paste an Anthropic or OpenAI API key" autoFocus />
@@ -211,7 +211,7 @@ export default function Assistant({ section, data, context, history, setHistory,
           </form>
         ) : (
           <div className="disclaimer">{ai === false
-            ? <>Custom questions not yet supported.</>
+            ? <>Prepared answers built from the notebook’s results. Typed questions are available only when the notebook runs locally with an API key.</>
             : <>{model ? `Answers by ${model}, using` : 'Uses'} only numbers from this notebook run.{pasted && <> Using the key pasted here. <button className="link" onClick={clearKey}>Remove key</button></>}</>}</div>
         )}
       </div>
