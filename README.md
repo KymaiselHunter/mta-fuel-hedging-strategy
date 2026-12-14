@@ -42,9 +42,9 @@ Each page ends with a one-line takeaway and a **Next** button.
 | 07 | Risk model | The hindsight Solver model rebuilt with those futures: new gallons per month, limits, average bill vs bad year |
 | 08 | Risk result | What that model would have saved on 2021–26, re-solved with only the prices known at each report |
 | 09 | Forecasts | Can models predict the price better than the market does? |
-| 10 | Method deep dive | One strategy against MTA, month by month: what it locked in and what each gallon cost |
-| 11 | Scoreboard | Every strategy side by side, in dollars, with running totals and downside risk |
-| 12 | Impact | What any method (the winner by default) means for MTA: what to lock in through Sep 2028, the budget a spike needs, the 2021–26 fuel bill |
+| 10 | Scoreboard | Which methods performed best? Every strategy side by side, in dollars, with downside risk and forecast skill |
+| 11 | Head-to-head | How and why do two methods perform differently? Coverage, cost and the monthly and cumulative difference |
+| 12 | Recommendation | What should MTA do with these findings? A strategy chosen on validation, what to lock in through Sep 2028, its modeled cost and what happens if prices move |
 
 ![Risk-aware](docs/img/riskopt.png)
 
@@ -54,22 +54,24 @@ months, and 2,000 simulated futures are spread around them. The model page is th
 those futures in the spot column and an objective that weighs the average bill against a bad year (the worst 5%).
 The result page shows what it would have saved on 2021–26, re-solved at every MTA report.
 
-![Method deep dive](docs/img/deepdive.png)
-
-**Method deep dive** puts one strategy next to MTA's real hedging. You can see how much it locked in, when that
-paid off, and what each gallon cost.
-
 ![Scoreboard](docs/img/scoreboard.png)
 
-**Scoreboard** ranks every strategy: optimization settings, fixed rules, smoothing forecasts and five
-machine-learning models. It shows how much each locked in and how far ahead of or behind MTA it was at every
-point.
+**Scoreboard** ranks every strategy: optimization settings, scenario rules, fixed rules, smoothing forecasts and
+five machine-learning models, picked on validation (2021–24) and judged once on the 2026 test. Pick two methods and
+press **Compare methods** to open them on the next page with the same hedge rule and period.
 
-![Impact](docs/img/impact.png)
+![Head-to-head](docs/img/headtohead.png)
 
-**Impact** turns any method into budget terms, starting on the winner. It shows what to lock in for every
-fuel month in MTA's latest report (the next 12 months now, the rest built up as they come closer), the budget
-a price spike would need against MTA's adopted budget, and MTA's fuel bill each year with and without it.
+**Head-to-head** puts any two methods on the same months, fuel and hedge rule (MTA as reported by default): how
+much each locked in, what each paid, the monthly difference and its running total, which ends at the difference in
+total cost.
+
+![Recommendation](docs/img/recommendation.png)
+
+**Recommendation** is the conclusion. It starts on the strategy chosen on validation 2021–24 (never on the test),
+explains how it decides, shows what to lock in now and in later reports through Sep 2028, its modeled 12-month bill
+and worst-5% bill against keeping existing hedges only, and what happens if diesel rises, falls, stays flat or
+follows the hedge curve. Any other forward-looking method can be picked; perfect foresight stays a benchmark.
 
 ### The hedging assistant
 
@@ -89,7 +91,7 @@ without scrolling, and has a phone layout.
 | MTA Fuel Hedge Program reports | 42 MTA board-book PDFs | The same table for December 2020 to February 2025 |
 | NY Harbor diesel spot price | FRED, St. Louis Fed | What diesel actually cost each month, 2006–2026 |
 | NY Harbor diesel futures | U.S. Energy Information Administration | Market prices to lock in diesel 1–4 months ahead, 1994–2024, used as the hedge price for the models' 2012–2020 training years |
-| MTA Statement of Operations | MTA open data (data.ny.gov) | MTA's adopted fuel budget |
+| MTA Statement of Operations | MTA open data (data.ny.gov) | Context only: MTA's operating budget, shown on Overview and Data. No result uses it; future work could fit hedging decisions within MTA's budget. (The budget line on the charts comes from the hedging dataset's adopted budget price × estimated gallons.) |
 
 The Overview page opens each original file as a spreadsheet. The files themselves are never edited.
 

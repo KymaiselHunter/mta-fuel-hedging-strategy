@@ -36,8 +36,8 @@ export function roadAnswers(d) {
     risksetup: 'We do not know what diesel will cost, so one decision is tested against 2,000 simulated futures: four market conditions (Hedge price, Bear, Bull, Flat; Bear and Bull from the 10th and 90th percentile of past outcomes), 500 paths each. That matrix is the S column of the model.',
     riskopt: 'The page 03 Solver model with the future price unknown: 12 yellow new-gallon cells, green limits, and a blue objective that adds the average bill, the bad-year bill and a regret penalty, weighted by two preferences management sets (λ and regret).',
     riskresult: 'The chosen plan against existing hedges only, MTA’s usual buying and three risk preferences on the same 2,000 futures, and, separately, the same method replayed on MTA’s 2021–26 months.',
-    impact: 'What any method means for MTA: what to lock in for every month MTA has hedges for, the budget a price spike would need, and MTA’s 2021–26 fuel bill with it.',
+    recommend: 'What MTA could do next: a strategy chosen on 2021–24 (or any other), how much more fuel to lock in now and later, its modeled 12-month bill and worst-5% bill against existing hedges only, and what happens if diesel rises, falls, stays flat or follows the hedge curve.',
     scoreboard: `Every method against MTA, picked on 2021–24 and judged once on 2026, all starting from MTA’s holdings at the decision report. Fixed +20%: ${signM(fixedB['saved 2021-24'])} then ${signM(fixedB['saved 2026'])}; best adaptive (${bestB.method.toLowerCase()}): ${signM(bestB['saved 2021-24'])} then ${signM(bestB['saved 2026'])}.`,
-    plan: 'One method in depth: how much it locked in each month compared with MTA, what each gallon cost, and when it helped or cost money.',
+    compare: 'Any two methods on the same months, fuel and hedge rule: coverage and cost each month, the monthly and cumulative difference, and whether one method’s advantage was steady or came from a few months.',
   }
 }

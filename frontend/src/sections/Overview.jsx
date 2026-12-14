@@ -10,17 +10,17 @@ import { roadFacts } from '../road'
 const SHORT = {
   overview: 'This page', explore: 'What MTA hedged and what diesel cost', optimization: 'The best possible, with hindsight',
   result: 'MTA vs no hedge, 50% and perfect foresight', market: 'Holdings, hedge prices, exposure',
-  models: 'Can models predict the price?', risksetup: 'What could diesel cost? 2,000 futures', riskopt: 'How much fuel should MTA hedge?', riskresult: 'What the plan protects and costs', scoreboard: 'Every method vs MTA, in dollars',
-  plan: 'One method vs MTA, month by month',
-  impact: 'What it means for MTA’s budget',
+  models: 'Can models predict the price?', risksetup: 'What could diesel cost? 2,000 futures', riskopt: 'How much fuel should MTA hedge?', riskresult: 'What the plan protects and costs', scoreboard: 'Which methods performed best?',
+  compare: 'How and why two methods differ',
+  recommend: 'What should MTA do next?',
 }
 // Why each file is in the project and which pages use it (short; the notebook's longer note is in the spreadsheet view).
 const WHY = {
-  hedges: 'MTA’s real hedges and locked-in prices, Mar 2025 on · Data, Result, Market today, Scoreboard',
+  hedges: 'MTA’s real hedges and locked-in prices, Mar 2025 on · Data, Result, Market today, Scoreboard, Head-to-head',
   older: 'The same hedges back to Dec 2020, so 2021–26 can be scored · Data, Result, Scoreboard',
   prices: 'The price MTA pays on fuel it did not hedge, and what every forecast is scored against · all pages',
   futures: 'The hedge price for 2012–2020, so the forecast models can be trained before MTA’s reports start · Forecasts',
-  operations: 'MTA’s adopted fuel budget, to compare against what a bad year would need · Impact',
+  operations: 'Context only: MTA’s operating budget, shown for reference; no result uses it. Future work could fit hedging decisions within MTA’s budget',
 }
 const COLS = (n) => Array.from({ length: n }, (_, i) => (i < 26 ? '' : String.fromCharCode(64 + Math.floor(i / 26))) + String.fromCharCode(65 + (i % 26)))
 

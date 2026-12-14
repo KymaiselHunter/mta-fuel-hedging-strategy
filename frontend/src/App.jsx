@@ -9,7 +9,6 @@ import Explore from './sections/Explore'
 import Optimization from './sections/Optimization'
 import Result from './sections/Result'
 import Market from './sections/Market'
-import Plan from './sections/Plan'
 import { TrackA, TrackB } from './sections/Tracks'
 import Verdict from './sections/Verdict'
 import Models from './sections/Models'
@@ -18,14 +17,14 @@ import Overview from './sections/Overview'
 import RiskOpt from './sections/RiskOpt'
 import RiskSetup from './sections/RiskSetup'
 import RiskResult from './sections/RiskResult'
-import Choose from './sections/Choose'
-import Impact from './sections/Impact'
+import HeadToHead from './sections/HeadToHead'
+import Recommend from './sections/Recommend'
 import ModelStrip from './components/ModelStrip'
 import { GuideSlot } from './components/ui'
 import { defaultModel, marginAt, signPct } from './riskModel'
 import { loadPref, savePref, notebookPref, prefLabel, prefTech } from './riskPrefs'
 
-const VIEWS = { overview: Overview, explore: Explore, optimization: Optimization, result: Result, market: Market, risksetup: RiskSetup, riskopt: RiskOpt, riskresult: RiskResult, plan: Choose, impact: Impact, models: Models, scoreboard: Scoreboard, trackA: TrackA, trackB: TrackB, verdict: Verdict }
+const VIEWS = { overview: Overview, explore: Explore, optimization: Optimization, result: Result, market: Market, risksetup: RiskSetup, riskopt: RiskOpt, riskresult: RiskResult, compare: HeadToHead, recommend: Recommend, models: Models, scoreboard: Scoreboard, trackA: TrackA, trackB: TrackB, verdict: Verdict }
 const THEME_KEY = 'fh-theme'
 const CHAT_KEY = 'fh-chat' // the conversation survives a reload of this tab (sessionStorage), not a new tab
 
@@ -64,6 +63,8 @@ export default function App() {
   // Risk preference (λ) and regret preference picked on 07 Risk model, carried to 08 Risk result and back.
   // Kept for this tab (sessionStorage) so moving between pages or reloading never silently resets it.
   const [pref, setPrefState] = useState(null)
+  // Two methods, hedge rule and period handed from 10 Scoreboard ("Compare methods") to 11 Head-to-head.
+  const [compare, setCompare] = useState(null)
   const setPref = (p) => setPrefState((cur) => { const next = typeof p === 'function' ? p(cur) : p; savePref(sessionStorage, next); return loadPref(sessionStorage) })
   // ≤1599px (phones, tablets, projectors): the assistant is a sheet/drawer opened from the floating button.
   const [chatOpen, setChatOpen] = useState(false)
@@ -89,6 +90,7 @@ export default function App() {
 
   const go = (i) => { setActive(i); setContext(null); setChatOpen(false); window.location.hash = SECTIONS[i].id; window.scrollTo({ top: 0, behavior: 'smooth' }) }
   const section = SECTIONS[active]
+  const openCompare = (c) => { setCompare({ ...c, at: Date.now() }); go(SECTIONS.findIndex((s) => s.id === 'compare')) }
   // The story runs left to right: a page slides in from the right going forward and from the left going back
   // (styles.css; prefers-reduced-motion switches instantly). Between Plan, Scenarios and Backtest the
   // "Your model" strip stays still, so the shared model reads as the same thing on all three.
@@ -108,7 +110,7 @@ export default function App() {
           {error && <div className="loading">{error}</div>}
           {!error && !payload && <div className="loading">Loading the notebook's results…</div>}
           {payload && (
-            <GuideSlot.Provider value={guideSlot}><View data={payload} section={section} total={SECTIONS.length} setContext={setContext} model={model} setModel={setModel} pref={pref} setPref={setPref}
+            <GuideSlot.Provider value={guideSlot}><View data={payload} section={section} total={SECTIONS.length} setContext={setContext} model={model} setModel={setModel} pref={pref} setPref={setPref} compare={compare} openCompare={openCompare}
               strip={section.model && model ? <ModelStrip rm={payload.risk_model} model={model} setModel={setModel} /> : null}
               next={SECTIONS[active + 1]?.name} onNext={() => go(active + 1)} onRestart={() => go(0)} onGo={go} /></GuideSlot.Provider>
           )}

@@ -55,7 +55,7 @@ export default function Nav({ active, onGo, latestReport, theme, onTheme }) {
             <button key={s.id} className={`station ${state}`} style={{ left: `${POS[i]}%` }} onClick={() => onGo(i)}
               aria-current={i === active ? 'step' : undefined}>
               <span className="dot">{i === active ? s.num : ''}</span>
-              <span className="name">{s.name}</span>
+              <span className="name">{s.nav || s.name}</span>
             </button>
           )
         })}
