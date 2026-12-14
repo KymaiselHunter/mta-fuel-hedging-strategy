@@ -106,6 +106,10 @@ One Jupyter notebook does all the analysis and serves the dashboard from the sam
 - forecasting models trained on 2012–2020 and judged on 2021–2026: moving average, exponential smoothing,
   linear and logistic regression, k-nearest neighbours, a decision tree and a neural network.
 
+The notebook (`MTA_Fuel_Data_Prep_and_EDA.ipynb`) follows the dashboard: one section per page (1 Overview to
+12 Recommendation), each with its own charts and tables, then Appendix A (model checks) and Appendix B (exports and the
+dashboard build). Its interactive charts also carry a static image, so they display on GitHub.
+
 The dashboard itself is React with Plotly charts.
 
 ## Limits
