@@ -5,6 +5,13 @@ import { usd, mgal } from '../format'
 import { SECTIONS } from '../sections'
 import { roadFacts } from '../road'
 
+// The written report (PDF). The GitHub Pages copy serves it next to the site (report/, copied by the Pages
+// workflow from the repository's report/ folder); the notebook's local server links to the published copy.
+const REPORT_FILE = 'BUSA630_MTA_Diesel_Fuel_Hedging_Report_Bautista_Kyawswar.pdf'
+const REPORT_URL = import.meta.env.VITE_STATIC === '1'
+  ? `${import.meta.env.BASE_URL}report/${REPORT_FILE}`
+  : `https://kymaiselhunter.github.io/mta-fuel-hedging-strategy/report/${REPORT_FILE}`
+
 // Overview: the cover page. What hedging is and how to read the numbers, every page by its station number,
 // and the original datasets (click one for a spreadsheet view of its first rows).
 const SHORT = {
@@ -71,7 +78,10 @@ export default function Overview({ data, section, total, next, onNext, onGo }) {
     <>
       <SectionHead section={section} total={total}
         lede="How much diesel should MTA protect against a price spike, and how much flexibility should it keep if prices fall? Short answer: higher coverage helped most in spikes, and we found little evidence of reliable market timing."
-        right={<span className="pill">NYIT BUSA 630 · Decision making &amp; prediction</span>} />
+        right={<div className="ov-head-right">
+          <a className="pill report-link" href={REPORT_URL} target="_blank" rel="noopener noreferrer" title="Open the written report (PDF, 5 pages) in a new tab">View report ↗</a>
+          <span className="pill">NYIT BUSA 630 · Decision making &amp; prediction</span>
+        </div>} />
       <div className="grid fill" style={{ gridTemplateColumns: 'minmax(0,1.05fr) minmax(0,1.55fr) minmax(0,0.85fr)' }}>
         <Card title="What this dashboard is for" sub="Start here">
           <div className="intro">

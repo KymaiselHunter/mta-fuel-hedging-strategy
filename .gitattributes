@@ -9,3 +9,7 @@
 
 # Preserve original spreadsheet bytes
 *.xlsx binary
+
+# Report files: keep exact bytes
+*.pdf binary
+*.docx binary

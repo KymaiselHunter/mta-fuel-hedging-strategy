@@ -7,7 +7,7 @@ name: Publish website
 on:
   push:
     branches: [main]
-    paths: ['frontend/**', '.github/workflows/pages.yml']
+    paths: ['frontend/**', 'report/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -39,6 +39,8 @@ jobs:
           VITE_STATIC: '1'
       - name: Check the data file made it in
         run: test -s site/payload.json && touch site/.nojekyll
+      - name: Publish the written report next to the site
+        run: mkdir -p site/report && cp ../report/*.pdf site/report/ && ls -l site/report
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/site
