@@ -21,7 +21,7 @@ import pandas as pd
 from scipy.optimize import linprog
 
 ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOK_PATH = ROOT / 'MTA_Fuel_Data_Prep_and_EDA.ipynb'
+NOTEBOOK_PATH = ROOT / 'MTA_Diesel_Fuel_Hedging_Optimization.ipynb'
 
 
 def read_notebook():

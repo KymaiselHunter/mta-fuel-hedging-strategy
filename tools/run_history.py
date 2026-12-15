@@ -97,9 +97,9 @@ def save_run(base, prepared, *, source_manifest, notebook_path, method_version,
             cell['outputs'] = []
             cell['execution_count'] = None
     (pending / 'notebook_source.ipynb').write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding='utf-8')
-    for name in ['run_history.py', 'requirements.txt']:
+    for name in ['tools/run_history.py', 'requirements.txt']:
         if (base / name).is_file():
-            shutil.copy2(base / name, pending / name)
+            shutil.copy2(base / name, pending / Path(name).name)
 
     current_outputs = {item['file']: item for item in outputs}
     changes = []

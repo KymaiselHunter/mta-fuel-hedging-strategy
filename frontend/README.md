@@ -1,7 +1,7 @@
 # React dashboard
 
 The published dashboard uses React and Plotly. Its 12 pages follow Sections 1–12 of the notebook
-(`MTA_Fuel_Data_Prep_and_EDA.ipynb`). The notebook builds the dashboard data and solves the supported risk settings
+(`MTA_Diesel_Fuel_Hedging_Optimization.ipynb`). The notebook builds the dashboard data and solves the supported risk settings
 in advance. The public site loads these results, compares policies and displays prepared answers. The optional local
 server and Gradio interface are separate from the public deployment.
 

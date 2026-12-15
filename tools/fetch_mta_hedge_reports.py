@@ -239,7 +239,7 @@ def parse_all() -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------- validation
-OPEN_DATA = ROOT / "raw" / "MTA_Fuel_Hedging_20261113 (1).xlsx"   # data.ny.gov dips-jfpb export
+OPEN_DATA = ROOT / "raw" / "MTA_Fuel_Hedging_20261113.xlsx"   # data.ny.gov dips-jfpb export
 
 
 def validate(df: pd.DataFrame) -> None:
