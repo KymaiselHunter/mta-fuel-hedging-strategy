@@ -1,13 +1,14 @@
-# Rebuilds the public website (GitHub Pages) on every push to main that touches the dashboard.
+# Rebuilds the public website (GitHub Pages) on every push to main that touches the dashboard, the report or the
+# notebook's HTML copy. The site also serves report/*.pdf and docs/notebook/*.html.
 # The numbers come from frontend/public/payload.json, which the notebook writes when its last cell runs:
 # rerun the notebook, commit that file, push, and the site updates in a couple of minutes.
-# The site has no API key: visitors who paste their own get live answers from their browser.
+# The site holds no API key; its side panel shows prepared answers only.
 name: Publish website
 
 on:
   push:
     branches: [main]
-    paths: ['frontend/**', 'report/**', '.github/workflows/pages.yml']
+    paths: ['frontend/**', 'report/**', 'docs/notebook/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -41,6 +42,8 @@ jobs:
         run: test -s site/payload.json && touch site/.nojekyll
       - name: Publish the written report next to the site
         run: mkdir -p site/report && cp ../report/*.pdf site/report/ && ls -l site/report
+      - name: Publish the notebook's HTML copy next to the site
+        run: mkdir -p site/notebook && cp ../docs/notebook/*.html site/notebook/ && ls -l site/notebook
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/site
